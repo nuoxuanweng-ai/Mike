@@ -14,7 +14,7 @@ Each step serves the tests `BRIEF.md` words, and is ticked here once its check p
 - [x] Step 2: Add the sample data and show the sample product to pick
   - Check: Open the app on localhost. See one sample product card for a smart alarm clock. See the word sample on it.
   - Serves: Test 1. Phase: foundation. Touches: sample-data.js, index.html, app.js.
-- [ ] Step 3: Picking the product shows the sample notice of the proposed tariff rise
+- [x] Step 3: Picking the product shows the sample notice of the proposed tariff rise
   - Check: Open the app on localhost. Pick the smart alarm clock. See the notice with the rate going from 37.5% to 45%. See the word sample next to its dates and rates.
   - Serves: Test 1. Phase: core flow. Touches: app.js, index.html.
 - [ ] Step 4: A button on the notice opens the plan with 2 or 3 ways to respond
