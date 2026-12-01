@@ -60,5 +60,26 @@
     section.scrollIntoView({ block: "start" });
   }
 
+  function showPlan() {
+    var list = document.getElementById("plan-list");
+    list.textContent = "";
+    data.plan.forEach(function (way) {
+      var item = el("li", { class: "way" });
+      item.appendChild(el("h3", {}, way.name));
+      item.appendChild(el("p", {}, way.what));
+      var cost = el("p", { class: "cost" });
+      cost.appendChild(el("span", { class: "fact-label" }, "Cost: "));
+      cost.appendChild(el("strong", {}, way.cost));
+      cost.appendChild(el("span", { class: "sample-word" }, " (sample)"));
+      item.appendChild(cost);
+      list.appendChild(item);
+    });
+    var section = document.getElementById("plan-section");
+    section.hidden = false;
+    section.scrollIntoView({ block: "start" });
+  }
+
+  document.getElementById("see-plan").addEventListener("click", showPlan);
+
   renderProduct();
 })();

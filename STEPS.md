@@ -17,7 +17,7 @@ Each step serves the tests `BRIEF.md` words, and is ticked here once its check p
 - [x] Step 3: Picking the product shows the sample notice of the proposed tariff rise
   - Check: Open the app on localhost. Pick the smart alarm clock. See the notice with the rate going from 37.5% to 45%. See the word sample next to its dates and rates.
   - Serves: Test 1. Phase: core flow. Touches: app.js, index.html.
-- [ ] Step 4: A button on the notice opens the plan with 2 or 3 ways to respond
+- [x] Step 4: A button on the notice opens the plan with 2 or 3 ways to respond
   - Check: Open the app on localhost. Pick the clock. Tap the button to see the plan. See 2 or 3 ways to respond, each with a cost marked sample.
   - Serves: Test 2. Phase: core flow. Touches: app.js, index.html.
 - [ ] Step 5: The ask button at the end of the plan shows the not-built-yet message
