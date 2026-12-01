@@ -1,5 +1,6 @@
 (function () {
   var data = window.SAMPLE_DATA;
+  var order = ["product", "notice", "plan"];
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -7,6 +8,29 @@
     if (text) node.textContent = text;
     return node;
   }
+
+  // Show one section at a time and mark it in the progress bar.
+  function showSection(name) {
+    order.forEach(function (key, i) {
+      document.getElementById(key + "-section").hidden = key !== name;
+      var tab = document.querySelector('.progress [data-go="' + key + '"]');
+      if (key === name) {
+        tab.disabled = false;
+        tab.classList.add("reached");
+        tab.setAttribute("aria-current", "step");
+      } else {
+        tab.removeAttribute("aria-current");
+      }
+    });
+    var heading = document.getElementById(name + "-heading");
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll(".progress button").forEach(function (tab) {
+    tab.addEventListener("click", function () { showSection(tab.getAttribute("data-go")); });
+  });
 
   function renderProduct() {
     var p = data.product;
@@ -20,7 +44,7 @@
     facts.appendChild(el("dt", {}, "Made in"));
     facts.appendChild(el("dd", {}, p.madeIn));
     card.appendChild(facts);
-    var pick = el("button", { type: "button", id: "pick-product" }, "Pick this product");
+    var pick = el("button", { type: "button", id: "pick-product", class: "primary" }, "Pick this product");
     pick.addEventListener("click", showNotice);
     card.appendChild(pick);
     document.getElementById("product-list").appendChild(card);
@@ -49,15 +73,18 @@
     rate.appendChild(el("span", { class: "sample-word" }, " (sample rates)"));
     box.appendChild(rate);
 
+    var bar = el("div", { class: "rate-bar", "aria-hidden": "true" });
+    bar.appendChild(el("span", { class: "bar-to" }));
+    bar.appendChild(el("span", { class: "bar-from" }));
+    box.appendChild(bar);
+
     var dates = el("div", { class: "dates" });
     dates.appendChild(sampleLine("Published", n.published));
     dates.appendChild(sampleLine("Comments due", n.commentsDue));
     dates.appendChild(sampleLine("New rate starts", n.startsOn));
     box.appendChild(dates);
 
-    var section = document.getElementById("notice-section");
-    section.hidden = false;
-    section.scrollIntoView({ block: "start" });
+    showSection("notice");
   }
 
   function showPlan() {
@@ -74,9 +101,7 @@
       item.appendChild(cost);
       list.appendChild(item);
     });
-    var section = document.getElementById("plan-section");
-    section.hidden = false;
-    section.scrollIntoView({ block: "start" });
+    showSection("plan");
   }
 
   document.getElementById("see-plan").addEventListener("click", showPlan);

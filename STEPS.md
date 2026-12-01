@@ -23,6 +23,6 @@ Each step serves the tests `BRIEF.md` words, and is ticked here once its check p
 - [x] Step 5: The ask button at the end of the plan shows the not-built-yet message
   - Check: Open the app on localhost. Pick the clock and open the plan. See the button "Get notices for my products". Tap it and see "Notices for your own products aren't built yet." on the page.
   - Serves: Test 3, Test 4. Phase: core flow. Touches: app.js, index.html.
-- [ ] Step 6: Apply the look: green and blue colour coding, organized sections, one section shown at a time
+- [x] Step 6: Apply the look: green and blue colour coding, organized sections, one section shown at a time
   - Check: Open the app on localhost. See green and blue colours. See the product, notice and plan as separate sections, one at a time.
   - Serves: Test 1, Test 2. Phase: polish. Touches: styles.css, index.html.
