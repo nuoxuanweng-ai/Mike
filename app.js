@@ -81,5 +81,9 @@
 
   document.getElementById("see-plan").addEventListener("click", showPlan);
 
+  document.getElementById("get-notices").addEventListener("click", function () {
+    document.getElementById("ask-message").textContent = "Notices for your own products aren't built yet.";
+  });
+
   renderProduct();
 })();
