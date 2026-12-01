@@ -3,7 +3,9 @@ window.SAMPLE_DATA = {
   product: {
     id: "clock",
     name: "Smart alarm clock",
-    maker: "A small sleep brand (sample)",
+    brand: "Dawnly",
+    image: "clock.svg",
+    imageAlt: "Drawing of a round bedside alarm clock showing 6:30",
     madeIn: "China (sample)",
     blurb: "A bedside alarm clock that wakes you with light and sound."
   },

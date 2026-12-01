@@ -35,18 +35,28 @@
   function renderProduct() {
     var p = data.product;
     var card = el("article", { class: "product-card", id: "product-" + p.id });
-    card.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
-    card.appendChild(el("h3", {}, p.name));
-    card.appendChild(el("p", {}, p.blurb));
+
+    var figure = el("figure", { class: "product-image" });
+    figure.appendChild(el("img", { src: p.image, alt: p.imageAlt, width: "320", height: "240" }));
+    figure.appendChild(el("figcaption", {}, "Sample image"));
+    card.appendChild(figure);
+
+    var info = el("div", { class: "product-info" });
+    info.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
+    var brand = el("p", { class: "brand" });
+    brand.appendChild(el("span", {}, p.brand));
+    brand.appendChild(el("span", { class: "sample-word" }, " (sample brand)"));
+    info.appendChild(brand);
+    info.appendChild(el("h3", {}, p.name));
+    info.appendChild(el("p", {}, p.blurb));
     var facts = el("dl", { class: "facts" });
-    facts.appendChild(el("dt", {}, "Made by"));
-    facts.appendChild(el("dd", {}, p.maker));
     facts.appendChild(el("dt", {}, "Made in"));
     facts.appendChild(el("dd", {}, p.madeIn));
-    card.appendChild(facts);
+    info.appendChild(facts);
     var pick = el("button", { type: "button", id: "pick-product", class: "primary" }, "Pick this product");
     pick.addEventListener("click", showNotice);
-    card.appendChild(pick);
+    info.appendChild(pick);
+    card.appendChild(info);
     document.getElementById("product-list").appendChild(card);
   }
 

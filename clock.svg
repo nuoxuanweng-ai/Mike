@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+  <title id="t">Drawing of a round bedside alarm clock (sample image)</title>
+  <rect width="320" height="240" fill="#EEF1F3"/>
+  <!-- nightstand -->
+  <rect x="40" y="196" width="240" height="10" rx="3" fill="#C9CFD4"/>
+  <!-- soft light glow -->
+  <circle cx="160" cy="112" r="92" fill="#F7E9C8" opacity="0.55"/>
+  <!-- clock body -->
+  <rect x="98" y="54" width="124" height="142" rx="62" fill="#2B3440"/>
+  <circle cx="160" cy="112" r="48" fill="#F6F3EC"/>
+  <!-- light ring -->
+  <circle cx="160" cy="112" r="54" fill="none" stroke="#E9D9B0" stroke-width="4"/>
+  <!-- time -->
+  <text x="160" y="121" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#2B3440">6:30</text>
+  <!-- base buttons -->
+  <rect x="140" y="172" width="40" height="6" rx="3" fill="#5C6773"/>
+</svg>
