@@ -8,7 +8,7 @@ Counting the success mark: Counting starts in Session 3 (Launch), when the MVBP 
 
 Each step serves the tests `BRIEF.md` words, and is ticked here once its check passed and it was committed.
 
-- [ ] Step 1: The hello screen runs, and Claude can see it
+- [x] Step 1: The hello screen runs, and Claude can see it
   - Check: Open the app at its localhost address and read the hello screen's heading, word for word.
   - Serves: the hello screen (no criterion). Phase: setup. Touches: index.html.
 - [ ] Step 2: Add the sample data and show the sample product to pick

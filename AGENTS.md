@@ -8,6 +8,7 @@ One feature, built step by step in Session 2 of the AI Build Lab for Founders (B
 - Run kit: Page. Add-ons: none.
 - How it runs: the app: `npx --yes serve@14.2.4 product -l tcp://127.0.0.1:3000 --no-port-switching`, from the idea folder, seen at http://localhost:3000. The student starts it in their own terminal, or the Code tab starts it from .claude/launch.json.
 - Always open the app on localhost, never as a file: browsers block parts of a page opened as a file.
+- Every page keeps this line in its head, the product marker: `<meta name="build-id" content="build-btorxmhpic">`. Before looking, Build checks the address shows it, so another app on the same port is never looked at as this one.
 - Every message is text on the page, never a pop-up (alert, confirm, prompt), and every form has novalidate, so every browser tool can read it.
 
 ## Every builder here
