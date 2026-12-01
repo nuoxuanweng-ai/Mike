@@ -37,18 +37,21 @@
     var card = el("article", { class: "product-card", id: "product-" + p.id });
 
     var figure = el("figure", { class: "product-image" });
-    figure.appendChild(el("img", { src: p.image, alt: p.imageAlt, width: "320", height: "240" }));
-    figure.appendChild(el("figcaption", {}, "Sample image"));
+    figure.appendChild(el("img", { src: p.image, alt: p.imageAlt, width: "800", height: "800" }));
+    figure.appendChild(el("figcaption", {}, p.imageCaption));
     card.appendChild(figure);
 
     var info = el("div", { class: "product-info" });
     info.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
     var brand = el("p", { class: "brand" });
     brand.appendChild(el("span", {}, p.brand));
-    brand.appendChild(el("span", { class: "sample-word" }, " (sample brand)"));
+    brand.appendChild(el("span", { class: "sample-word" }, p.brandNote));
     info.appendChild(brand);
     info.appendChild(el("h3", {}, p.name));
     info.appendChild(el("p", {}, p.blurb));
+    var real = el("p", { class: "real-link" });
+    real.appendChild(el("a", { href: p.realLink, target: "_blank", rel: "noopener noreferrer" }, p.realLinkText));
+    info.appendChild(real);
     var facts = el("dl", { class: "facts" });
     facts.appendChild(el("dt", {}, "Made in"));
     facts.appendChild(el("dd", {}, p.madeIn));

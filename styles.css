@@ -115,6 +115,10 @@ p { margin: 0 0 10px; max-width: 70ch; }
   color: var(--slate);
 }
 
+.real-link { margin: 0 0 4px; font-size: 0.9rem; }
+.real-link a { color: var(--slate); text-underline-offset: 3px; }
+.real-link a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;

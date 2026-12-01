@@ -3,9 +3,13 @@ window.SAMPLE_DATA = {
   product: {
     id: "clock",
     name: "Smart alarm clock",
-    brand: "Dawnly",
-    image: "clock.svg",
-    imageAlt: "Drawing of a round bedside alarm clock showing 6:30",
+    brand: "Loftie",
+    brandNote: " (sample, not affiliated with Loftie)",
+    realLink: "https://loftie.com/products/loftie",
+    realLinkText: "See the real product on loftie.com",
+    image: "https://loftie.com/cdn/shop/files/Midnight_1.jpg?v=1774903752&width=800",
+    imageAlt: "The Loftie alarm clock, black, showing 7:35, with a warm glow at its base",
+    imageCaption: "Photo: loftie.com",
     madeIn: "China (sample)",
     blurb: "A bedside alarm clock that wakes you with light and sound."
   },
