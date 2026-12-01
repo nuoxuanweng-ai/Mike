@@ -1,33 +1,21 @@
 <!doctype html>
-<!-- Build hello screen. Build's page script wrote this file for the eyes check; /build-make builds the product from here. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="build-id" content="build-btorxmhpic">
-<title>Hello</title>
-<style>
-  body { margin: 0; padding: 48px 24px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #fafaf7; }
-  main { max-width: 40rem; margin: 0 auto; }
-  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; }
-  p { line-height: 1.5; margin: 0; }
-</style>
+<title>Tariff notices</title>
 </head>
 <body>
-<main>
-<h1 id="hello">Loading the hello screen</h1>
-<p id="note">If this line stays, the page isn't running on http://localhost:3000: start it with the command Build gave you. Opened as a file, this page never loads.</p>
+<main id="app">
+  <h1>Tariff notices for your products</h1>
+
+  <section id="product-section" aria-labelledby="product-heading">
+    <h2 id="product-heading">Pick a product</h2>
+    <div id="product-list"></div>
+  </section>
 </main>
-<script>
-(function () {
-  if (location.protocol === "file:") return;
-  var code = [119, 149, 157, 158, 162, 96, 85, 168, 159, 166, 164, 83, 149, 165, 159, 80, 163, 167, 161, 167, 111, 79, 150, 150, 164, 161, 84, 152, 158, 157, 150, 166, 83, 107, 108];
-  var shift = (location.protocol.length * 31 + (Number(location.port) || 0)) % 89 + 7;
-  var heading = "";
-  for (var i = 0; i < code.length; i++) heading += String.fromCharCode(code[i] - shift - (i % 7));
-  document.getElementById("hello").textContent = heading;
-  document.getElementById("note").textContent = "The hello screen. Build adds your feature here, one step at a time.";
-})();
-</script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

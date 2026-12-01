@@ -11,7 +11,7 @@ Each step serves the tests `BRIEF.md` words, and is ticked here once its check p
 - [x] Step 1: The hello screen runs, and Claude can see it
   - Check: Open the app at its localhost address and read the hello screen's heading, word for word.
   - Serves: the hello screen (no criterion). Phase: setup. Touches: index.html.
-- [ ] Step 2: Add the sample data and show the sample product to pick
+- [x] Step 2: Add the sample data and show the sample product to pick
   - Check: Open the app on localhost. See one sample product card for a smart alarm clock. See the word sample on it.
   - Serves: Test 1. Phase: foundation. Touches: sample-data.js, index.html, app.js.
 - [ ] Step 3: Picking the product shows the sample notice of the proposed tariff rise
