@@ -128,6 +128,209 @@
     head.appendChild(info);
   }
 
+  // ---------- Your business: details the user types in ----------
+
+  var COUNTRIES = ["China", "Vietnam", "Bangladesh", "India", "Mexico", "Taiwan", "Other"];
+  var FREQUENCIES = [
+    { label: "Every month", perYear: 12 },
+    { label: "Every 2 to 3 months", perYear: 5 },
+    { label: "Twice a year", perYear: 2 },
+    { label: "Once a year", perYear: 1 }
+  ];
+  var SIZES = ["Just me", "2 to 10 people", "11 to 50 people", "51 or more people"];
+  var SHARES = ["Under 25%", "25% to 50%", "Over 50%"];
+  var profiles = {};   // kept per product while the page is open
+  var editing = {};
+
+  function money(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function field(id, labelText, control, hint) {
+    var wrap = el("div", { class: "field" });
+    wrap.appendChild(el("label", { for: id }, labelText));
+    if (hint) wrap.appendChild(el("span", { class: "hint", id: id + "-hint" }, hint));
+    control.id = id;
+    if (hint) control.setAttribute("aria-describedby", id + "-hint");
+    wrap.appendChild(control);
+    wrap.appendChild(el("span", { class: "field-error", id: id + "-error" }));
+    return wrap;
+  }
+
+  function selectOf(options, value) {
+    var s = el("select");
+    options.forEach(function (o) {
+      var label = typeof o === "string" ? o : o.label;
+      var opt = el("option", { value: label }, label);
+      if (label === value) opt.selected = true;
+      s.appendChild(opt);
+    });
+    return s;
+  }
+
+  function numberInput(value, placeholder) {
+    var i = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", placeholder: placeholder });
+    if (value !== undefined && value !== null) i.value = value;
+    return i;
+  }
+
+  function readNumber(form, id) {
+    var raw = form.querySelector("#" + id).value.replace(/[$,\s]/g, "");
+    if (raw === "") return { empty: true };
+    var n = Number(raw);
+    return (isFinite(n) && n >= 0) ? { value: n } : { bad: true };
+  }
+
+  function profileFigures(p, prof) {
+    var freq = FREQUENCIES.filter(function (f) { return f.label === prof.frequency; })[0];
+    var unitsYear = prof.units * freq.perYear;
+    var valueYear = unitsYear * prof.unitCost;
+    var extraDuty = valueYear * (p.notice.toPct - p.notice.fromPct) / 100;
+    var salesYear = prof.monthlySales * 12;
+    return {
+      unitsYear: unitsYear,
+      valueYear: valueYear,
+      extraDuty: extraDuty,
+      salesYear: salesYear,
+      shareOfSales: salesYear > 0 ? extraDuty / salesYear * 100 : null
+    };
+  }
+
+  function renderProfile(p) {
+    var box = document.getElementById("profile");
+    box.textContent = "";
+    var prof = profiles[p.id];
+
+    if (prof && !editing[p.id]) {
+      var top = el("div", { class: "profile-top" });
+      top.appendChild(el("h2", { id: "profile-heading" }, "Your import at a glance"));
+      var edit = el("button", { type: "button", class: "link-button" }, "Edit details");
+      edit.addEventListener("click", function () { editing[p.id] = true; renderProfile(p); document.getElementById("pf-what").focus(); });
+      top.appendChild(edit);
+      box.appendChild(top);
+
+      var f = profileFigures(p, prof);
+      var grid = el("dl", { class: "glance" });
+      [
+        ["Product", prof.what],
+        ["Made in", prof.origin],
+        ["How often you import", prof.frequency],
+        ["Units a year", f.unitsYear.toLocaleString("en-US")],
+        ["Import value a year", money(f.valueYear)],
+        ["Sales of this product a year", money(f.salesYear)],
+        ["Team size", prof.size],
+        ["Share of your sales", prof.share]
+      ].forEach(function (pair) {
+        var item = el("div");
+        item.appendChild(el("dt", {}, pair[0]));
+        item.appendChild(el("dd", {}, pair[1]));
+        grid.appendChild(item);
+      });
+      box.appendChild(grid);
+      box.appendChild(el("p", { class: "hub-note" }, "From the numbers you typed. Kept on this page only, never sent anywhere."));
+      return;
+    }
+
+    box.appendChild(el("h2", { id: "profile-heading" }, "Tell us about your import"));
+    box.appendChild(el("p", { class: "profile-intro" }, "Add a few details to see what the tariff change could cost your business. All fields help, none are sent anywhere."));
+
+    var form = el("form", { novalidate: "", class: "profile-form" });
+    var v = prof || {};
+    var grid2 = el("div", { class: "field-grid" });
+    var what = el("input", { type: "text", autocomplete: "off" });
+    what.value = v.what || p.name;
+    grid2.appendChild(field("pf-what", "What you import", what));
+    grid2.appendChild(field("pf-origin", "Made in (country of origin)", selectOf(COUNTRIES, v.origin || p.madeIn)));
+    grid2.appendChild(field("pf-frequency", "How often you import", selectOf(FREQUENCIES, v.frequency || "Every 2 to 3 months")));
+    grid2.appendChild(field("pf-units", "Units per order", numberInput(v.units, "e.g. 2000")));
+    grid2.appendChild(field("pf-cost", "Cost per unit from your supplier ($)", numberInput(v.unitCost, "e.g. 32")));
+    grid2.appendChild(field("pf-sales", "Average monthly sales of this product ($)", numberInput(v.monthlySales, "e.g. 40000")));
+    grid2.appendChild(field("pf-size", "Team size", selectOf(SIZES, v.size || "2 to 10 people")));
+    grid2.appendChild(field("pf-share", "Share of your total sales from this product", selectOf(SHARES, v.share || "25% to 50%")));
+    form.appendChild(grid2);
+
+    var actions = el("div", { class: "form-actions" });
+    actions.appendChild(el("button", { type: "submit", class: "primary" }, "Save my details"));
+    var fill = el("button", { type: "button", class: "link-button" }, "Fill with sample numbers");
+    fill.addEventListener("click", function () {
+      form.querySelector("#pf-units").value = "2000";
+      form.querySelector("#pf-cost").value = "32";
+      form.querySelector("#pf-sales").value = "40000";
+    });
+    actions.appendChild(fill);
+    form.appendChild(actions);
+    var formMsg = el("p", { class: "form-message", role: "status" });
+    form.appendChild(formMsg);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      var nums = {};
+      [["pf-units", "units", "Enter how many units are in each order, like 2000."],
+       ["pf-cost", "unitCost", "Enter what one unit costs you, like 32."],
+       ["pf-sales", "monthlySales", "Enter your average monthly sales, like 40000."]].forEach(function (r) {
+        var res = readNumber(form, r[0]);
+        var err = form.querySelector("#" + r[0] + "-error");
+        var input = form.querySelector("#" + r[0]);
+        if (res.empty || res.bad) {
+          err.textContent = res.bad ? "Use a number with no letters." : r[2];
+          input.setAttribute("aria-invalid", "true");
+          ok = false;
+        } else {
+          err.textContent = "";
+          input.removeAttribute("aria-invalid");
+          nums[r[1]] = res.value;
+        }
+      });
+      if (!ok) {
+        formMsg.textContent = "Some details need fixing. See the notes above.";
+        return;
+      }
+      profiles[p.id] = {
+        what: form.querySelector("#pf-what").value.trim() || p.name,
+        origin: form.querySelector("#pf-origin").value,
+        frequency: form.querySelector("#pf-frequency").value,
+        size: form.querySelector("#pf-size").value,
+        share: form.querySelector("#pf-share").value,
+        units: nums.units,
+        unitCost: nums.unitCost,
+        monthlySales: nums.monthlySales
+      };
+      editing[p.id] = false;
+      route();
+      document.getElementById("profile").focus();
+    });
+
+    box.appendChild(form);
+  }
+
+  function renderImpact(p, panel) {
+    var prof = profiles[p.id];
+    var block = el("div", { class: "impact" });
+    block.appendChild(el("h3", {}, "What this could cost you"));
+    if (!prof) {
+      block.appendChild(el("p", {}, "Add your import details above to see the extra duty for your business."));
+      panel.appendChild(block);
+      return;
+    }
+    var f = profileFigures(p, prof);
+    var big = el("p", { class: "impact-number" });
+    big.appendChild(el("strong", {}, money(f.extraDuty)));
+    big.appendChild(document.createTextNode(" more duty a year"));
+    block.appendChild(big);
+    block.appendChild(el("p", {}, f.unitsYear.toLocaleString("en-US") + " units a year × " + money(prof.unitCost) +
+      " each = " + money(f.valueYear) + " imported. The rate rise adds " +
+      (p.notice.toPct - p.notice.fromPct) + " points on that."));
+    if (f.shareOfSales !== null) {
+      block.appendChild(el("p", {}, "That is about " + f.shareOfSales.toFixed(1) + "% of your yearly sales of this product (" + money(f.salesYear) + ")."));
+    }
+    if (prof.origin !== p.madeIn) {
+      block.appendChild(el("p", { class: "impact-warn" }, "This sample notice is for goods from " + p.madeIn + ". Yours come from " + prof.origin + ", so a different rate may apply."));
+    }
+    block.appendChild(el("p", { class: "hub-note" }, "Estimate from your numbers and sample rates. Not a duty quote."));
+    panel.appendChild(block);
+  }
+
   function sourceList(ids) {
     var ul = el("ul", { class: "source-list" });
     ids.forEach(function (id) {
@@ -193,6 +396,8 @@
     dates.appendChild(factLine("New rate starts", n.startsOn));
     panel.appendChild(dates);
 
+    renderImpact(p, panel);
+
     var watch = el("p", { class: "hub-note" });
     watch.appendChild(document.createTextNode("Real notices like this appear in the "));
     watch.appendChild(el("a", { href: SOURCES.fedReg.url, target: "_blank", rel: "noopener noreferrer" }, "Federal Register"));
@@ -237,6 +442,7 @@
     document.getElementById("search-view").hidden = true;
     document.getElementById("product-view").hidden = false;
     renderHead(p);
+    renderProfile(p);
 
     document.querySelectorAll(".tabs a").forEach(function (a) {
       var key = a.getAttribute("data-tab");

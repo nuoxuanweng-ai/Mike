@@ -267,3 +267,62 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
   .tabs a { font-size: 0.8rem; }
   .ask .primary, .panel-notice .primary { width: 100%; text-align: center; }
 }
+
+/* ---------- Your business details ---------- */
+.profile { margin-top: 16px; border-top: 3px solid var(--navy); }
+.profile:focus { outline: none; }
+.profile h2 { margin-bottom: 6px; }
+.profile-intro { color: var(--muted); margin-bottom: 18px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.field { display: grid; gap: 4px; align-content: start; }
+.field label { font-size: 0.875rem; font-weight: 600; }
+.field .hint { font-size: 0.8rem; color: var(--muted); }
+.field input, .field select {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid #C9D1D8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  width: 100%;
+}
+.field input[aria-invalid="true"] { border-color: #A33A2B; }
+.field-error { font-size: 0.8rem; color: #A33A2B; font-weight: 500; }
+.field-error:empty { display: none; }
+.form-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+.link-button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.form-message { margin: 12px 0 0; color: #A33A2B; font-weight: 500; }
+.form-message:empty { display: none; }
+.profile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 18px; margin: 14px 0 0; }
+.glance dt { font-size: 0.8rem; color: var(--muted); }
+.glance dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.impact {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--teal-soft);
+}
+.impact h3 { color: var(--teal); }
+.impact-number { font-size: 1.05rem; margin: 4px 0 8px; }
+.impact-number strong { font-size: 1.8rem; letter-spacing: -0.02em; color: var(--teal); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.impact-warn { font-weight: 600; }
+.impact .hub-note { margin-top: 6px; }
+
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .glance { grid-template-columns: 1fr 1fr; }
+}
