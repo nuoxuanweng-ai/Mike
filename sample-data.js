@@ -30,6 +30,7 @@ window.SAMPLE_DATA = {
   products: [
     {
       id: "clock",
+      searchTerm: "alarm clocks",
       name: "Smart alarm clock",
       brand: "Loftie",
       brandNote: " (sample, not affiliated with Loftie)",
@@ -42,6 +43,7 @@ window.SAMPLE_DATA = {
       imageCaption: "Photo: loftie.com",
       madeIn: "China",
       blurb: "A bedside alarm clock that wakes you with light and sound.",
+      economics: { price: 149, unitCost: 32, sensitivity: 1.0, baseUnits: 780 },
       compliance: [
         { title: "Radio rules (FCC)", text: "It has Wi-Fi and Bluetooth, so it needs FCC equipment authorization before sale.", source: "fcc15" },
         { title: "Extra China tariffs", text: "Goods from China may carry Section 301 tariffs on top of the base rate.", source: "ustr301" },
@@ -73,6 +75,7 @@ window.SAMPLE_DATA = {
             watchOut: "Origin is where the product is mainly made. Final assembly alone may not change it. Check quality and lead times too."
           } },
         { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$12 more per clock, about 8% fewer sales",
+          kind: "price", priceRise: 12,
           links: ["fedReg","ustr301","tradeRemedies"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",
@@ -84,6 +87,7 @@ window.SAMPLE_DATA = {
     },
     {
       id: "mug",
+      searchTerm: "ceramic mugs",
       name: "Ceramic coffee mug",
       brand: "Harbor Home",
       brandNote: " (sample brand)",
@@ -91,6 +95,7 @@ window.SAMPLE_DATA = {
       hts: "6912.00",
       madeIn: "Vietnam",
       blurb: "A glazed stoneware mug sold in sets of four.",
+      economics: { price: 48, unitCost: 14, sensitivity: 0.8, baseUnits: 560 },
       compliance: [
         { title: "Lead in glazes (FDA)", text: "Ceramics that touch food must meet FDA lead limits. Test each glaze.", source: "fdaWare" },
         { title: "California warning (Prop 65)", text: "Selling in California may need a warning if the glaze has lead or cadmium.", source: "prop65" },
@@ -122,6 +127,7 @@ window.SAMPLE_DATA = {
             watchOut: "Only use a code that truly fits. A wrong code can bring back duties and penalties. You can ask CBP for a binding ruling."
           } },
         { name: "Raise your set price", what: "Pass part of the rise to customers.", cost: "$3 more per set, about 5% fewer sales",
+          kind: "price", priceRise: 3,
           links: ["fedReg","dutyRates"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",
@@ -133,6 +139,7 @@ window.SAMPLE_DATA = {
     },
     {
       id: "tshirt",
+      searchTerm: "cotton t-shirts",
       name: "Cotton t-shirt",
       brand: "Northline",
       brandNote: " (sample brand)",
@@ -140,6 +147,7 @@ window.SAMPLE_DATA = {
       hts: "6109.10",
       madeIn: "Bangladesh",
       blurb: "A plain crew-neck t-shirt, 100% cotton knit.",
+      economics: { price: 28, unitCost: 6, sensitivity: 0.85, baseUnits: 1450 },
       compliance: [
         { title: "Fiber and origin label (FTC)", text: "The label must show fiber content, country of origin and who made or sold it.", source: "ftc303" },
         { title: "Care label (FTC)", text: "A permanent label must give washing and care instructions.", source: "ftc423" },
@@ -171,6 +179,7 @@ window.SAMPLE_DATA = {
             watchOut: "Clothing has its own origin rules, based on where it is made, not where the fabric is from. Check them first."
           } },
         { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$2 more per shirt, about 6% fewer sales",
+          kind: "price", priceRise: 2,
           links: ["fedReg","dutyRates"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",

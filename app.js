@@ -331,13 +331,35 @@
     panel.appendChild(block);
   }
 
-  function sourceList(ids) {
+  // Official sites that open with the product already searched.
+  // Only the product's search words or HTS code go in the link, never business details.
+  var PREFILL = {
+    fedReg: function (p) { return { url: "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=" + encodeURIComponent(p.searchTerm), term: p.searchTerm }; },
+    rulings: function (p) { return { url: "https://rulings.cbp.gov/search?term=" + encodeURIComponent(p.hts), term: p.hts }; }
+    // hts.usitc.gov was down when tested, so it stays a plain link until its search link is confirmed.
+  };
+
+  function linkFor(id, p) {
+    var s = SOURCES[id];
+    var pre = p && PREFILL[id] ? PREFILL[id](p) : null;
+    return { url: pre ? pre.url : s.url, term: pre ? pre.term : null };
+  }
+
+  function sourceList(ids, p) {
     var ul = el("ul", { class: "source-list" });
     ids.forEach(function (id) {
       var s = SOURCES[id];
+      var link = linkFor(id, p);
       var li = el("li");
-      li.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.name));
+      var a = el("a", { href: link.url, target: "_blank", rel: "noopener noreferrer" }, s.name);
+      li.appendChild(a);
       li.appendChild(el("span", {}, s.by + ". " + s.what));
+      if (link.term) {
+        var pill = el("span", { class: "prefill" });
+        pill.appendChild(el("span", { class: "prefill-icon", "aria-hidden": "true" }, "⌕"));
+        pill.appendChild(document.createTextNode("Opens with \u201c" + link.term + "\u201d already searched"));
+        li.appendChild(pill);
+      }
       ul.appendChild(li);
     });
     return ul;
@@ -359,10 +381,10 @@
     panel.appendChild(el("p", { class: "hub-note" }, "Sample guidance for the demo. Check your own product with a licensed customs broker."));
 
     panel.appendChild(el("h3", { class: "sub" }, "Where to stay updated: for this product"));
-    panel.appendChild(sourceList(p.sources));
+    panel.appendChild(sourceList(p.sources, p));
     panel.appendChild(el("h3", { class: "sub" }, "Where to stay updated: for every importer"));
     var general = window.GENERAL_SOURCES.filter(function (id) { return p.sources.indexOf(id) === -1; });
-    panel.appendChild(sourceList(general));
+    panel.appendChild(sourceList(general, p));
     panel.appendChild(el("p", { class: "hub-note" }, "Links go to real official pages. They are references, not legal advice."));
   }
 
@@ -400,7 +422,7 @@
 
     var watch = el("p", { class: "hub-note" });
     watch.appendChild(document.createTextNode("Real notices like this appear in the "));
-    watch.appendChild(el("a", { href: SOURCES.fedReg.url, target: "_blank", rel: "noopener noreferrer" }, "Federal Register"));
+    watch.appendChild(el("a", { href: linkFor("fedReg", p).url, target: "_blank", rel: "noopener noreferrer" }, "Federal Register (search for \u201c" + p.searchTerm + "\u201d)"));
     watch.appendChild(document.createTextNode(". You can comment on them at "));
     watch.appendChild(el("a", { href: SOURCES.regs.url, target: "_blank", rel: "noopener noreferrer" }, "Regulations.gov"));
     watch.appendChild(document.createTextNode("."));
@@ -427,7 +449,7 @@
     if (way.links && way.links.length) {
       var refs = el("div", { class: "why-refs" });
       refs.appendChild(el("h4", {}, "Legal references"));
-      refs.appendChild(sourceList(way.links));
+      refs.appendChild(sourceList(way.links, p));
       box.appendChild(refs);
     }
 
@@ -459,18 +481,37 @@
       cost.appendChild(sampleWord());
       item.appendChild(cost);
 
-      if (way.why) {
-        var whyId = "why-" + p.id + "-" + i;
-        var btn = el("button", { type: "button", class: "why-button", "aria-expanded": "false", "aria-controls": whyId }, "Why this plan?");
-        top.appendChild(btn);
-        var box = renderWhy(p, way, whyId);
-        item.appendChild(box);
+      var actions = el("div", { class: "way-actions" });
+      top.appendChild(actions);
+
+      function toggle(btn, box, openText, closedText) {
         btn.addEventListener("click", function () {
           var open = box.hidden;
           box.hidden = !open;
           btn.setAttribute("aria-expanded", String(open));
-          btn.textContent = open ? "Hide the logic" : "Why this plan?";
+          btn.textContent = open ? openText : closedText;
         });
+      }
+
+      if (way.why) {
+        var whyId = "why-" + p.id + "-" + i;
+        var btn = el("button", { type: "button", class: "why-button", "aria-expanded": "false", "aria-controls": whyId }, "Why this plan?");
+        actions.appendChild(btn);
+        var box = renderWhy(p, way, whyId);
+        item.appendChild(box);
+        toggle(btn, box, "Hide the logic", "Why this plan?");
+      }
+
+      // Pricing plans: forecast the effect with the user's own sales history.
+      if (way.kind === "price" && window.LanditForecast) {
+        var fcId = "fc-" + p.id + "-" + i;
+        var fcBtn = el("button", { type: "button", class: "why-button fc-button", "aria-expanded": "false", "aria-controls": fcId }, "Forecast with my sales");
+        actions.appendChild(fcBtn);
+        var fcBox = el("div", { class: "fc-box", id: fcId });
+        fcBox.hidden = true;
+        fcBox.appendChild(window.LanditForecast.render(p, way, profiles[p.id]));
+        item.appendChild(fcBox);
+        toggle(fcBtn, fcBox, "Hide the forecast", "Forecast with my sales");
       }
       list.appendChild(item);
     });
