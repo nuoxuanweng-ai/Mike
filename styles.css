@@ -410,3 +410,36 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
   .tiles-4 { grid-template-columns: 1fr 1fr; }
   .tiles-2 { grid-template-columns: 1fr; }
 }
+
+/* "Why this plan?" logic */
+.way-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.why-button {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest);
+  background: var(--forest-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.why-button:hover { border-color: var(--forest); }
+.why-button[aria-expanded="true"] { background: var(--forest); color: #fff; }
+.why-box {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--forest-soft);
+}
+.why-rows { margin: 0; display: grid; gap: 10px; }
+.why-rows dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest); }
+.why-rows dd { margin: 2px 0 0; font-size: 0.92rem; }
+.why-yours { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #CFE2D3; font-weight: 600; color: var(--forest); }
+.why-box .hub-note { margin-top: 10px; }
+
+@media (max-width: 560px) {
+  .way-top { flex-direction: column; gap: 6px; }
+}

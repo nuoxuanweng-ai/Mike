@@ -410,18 +410,61 @@
     panel.appendChild(next);
   }
 
+  function renderWhy(p, way, id) {
+    var box = el("div", { class: "why-box", id: id });
+    box.hidden = true;
+    var w = way.why;
+    var rows = el("dl", { class: "why-rows" });
+    [["Why it works", w.reason], ["How the cost was worked out", w.math], ["A good fit if", w.goodIf], ["Watch out for", w.watchOut]]
+      .forEach(function (r) {
+        var d = el("div");
+        d.appendChild(el("dt", {}, r[0]));
+        d.appendChild(el("dd", {}, r[1]));
+        rows.appendChild(d);
+      });
+    box.appendChild(rows);
+
+    // With the user's own numbers, show what ordering early could save.
+    var prof = profiles[p.id];
+    if (way.kind === "early" && prof) {
+      var f = profileFigures(p, prof);
+      var units = Math.round(f.unitsYear / 4);
+      var saved = units * prof.unitCost * (p.notice.toPct - p.notice.fromPct) / 100;
+      box.appendChild(el("p", { class: "why-yours" }, "With your numbers: 3 months is about " + units.toLocaleString("en-US") +
+        " units, so ordering early could avoid about " + money(saved) + " in extra duty."));
+    }
+    box.appendChild(el("p", { class: "hub-note" }, "Sample reasoning for the demo. Check your own case with a licensed customs broker."));
+    return box;
+  }
+
   function renderPlan(p, panel) {
     panel.appendChild(el("h2", {}, "Sample plans: ways to respond"));
     var list = el("ol", { id: "plan-list" });
-    p.plan.forEach(function (way) {
+    p.plan.forEach(function (way, i) {
       var item = el("li", { class: "way" });
-      item.appendChild(el("h3", {}, way.name));
+      var top = el("div", { class: "way-top" });
+      top.appendChild(el("h3", {}, way.name));
+      item.appendChild(top);
       item.appendChild(el("p", {}, way.what));
       var cost = el("p", { class: "cost" });
       cost.appendChild(el("span", { class: "fact-label" }, "Cost: "));
       cost.appendChild(el("strong", {}, way.cost));
       cost.appendChild(sampleWord());
       item.appendChild(cost);
+
+      if (way.why) {
+        var whyId = "why-" + p.id + "-" + i;
+        var btn = el("button", { type: "button", class: "why-button", "aria-expanded": "false", "aria-controls": whyId }, "Why this plan?");
+        top.appendChild(btn);
+        var box = renderWhy(p, way, whyId);
+        item.appendChild(box);
+        btn.addEventListener("click", function () {
+          var open = box.hidden;
+          box.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "Hide the logic" : "Why this plan?";
+        });
+      }
       list.appendChild(item);
     });
     panel.appendChild(list);

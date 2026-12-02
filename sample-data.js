@@ -50,9 +50,28 @@ window.SAMPLE_DATA = {
         summary: "A proposed rule would raise the import duty on this kind of clock."
       },
       plan: [
-        { name: "Order early, before the new rate starts", what: "Bring in 3 months of stock while the current rate applies.", cost: "$18,000 more cash up front" },
-        { name: "Move part of production to Vietnam", what: "Ask your supplier about its Vietnam factory for some units.", cost: "$6,500 to set up, then $1.10 more per unit" },
-        { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$12 more per clock, about 8% fewer sales" }
+        { name: "Order early, before the new rate starts", what: "Bring in 3 months of stock while the current rate applies.", cost: "$18,000 more cash up front",
+          kind: "early",
+          why: {
+            reason: "Duty uses the rate on the day goods enter the US. Stock that lands before the new rate starts pays the current rate.",
+            math: "3 months of extra stock means paying about $18,000 sooner than usual. In return, those units skip the 7.5 point rise.",
+            goodIf: "You have cash or credit to spare, space to store stock, and steady sales.",
+            watchOut: "Storage costs, cash tied up, and unsold stock if demand drops."
+          } },
+        { name: "Move part of production to Vietnam", what: "Ask your supplier about its Vietnam factory for some units.", cost: "$6,500 to set up, then $1.10 more per unit",
+          why: {
+            reason: "This tariff applies by country of origin. Clocks made in Vietnam would not face the China rate.",
+            math: "$6,500 covers samples, testing and a factory check. After that, each unit costs $1.10 more but avoids 7.5% of its value in extra duty.",
+            goodIf: "Your supplier already runs a Vietnam factory, and each unit costs you more than about $15, so the duty saved beats the $1.10.",
+            watchOut: "Origin is where the product is mainly made. Final assembly alone may not change it. Check quality and lead times too."
+          } },
+        { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$12 more per clock, about 8% fewer sales",
+          why: {
+            reason: "You share the cost with buyers instead of taking all of it from your margin.",
+            math: "$12 covers most of the extra duty per clock. The 8% drop in sales is a sample guess at how buyers react to a higher price.",
+            goodIf: "Your brand is strong, or rivals face the same tariff and will raise prices too.",
+            watchOut: "Lost sales, and rivals who make elsewhere may undercut you."
+          } }
       ]
     },
     {
@@ -77,9 +96,28 @@ window.SAMPLE_DATA = {
         summary: "A proposed rule would double the duty on this kind of mug."
       },
       plan: [
-        { name: "Order early, before the new rate starts", what: "Bring in your spring stock before March.", cost: "$9,000 more cash up front" },
-        { name: "Check if a cheaper code fits", what: "Ask a broker whether your mug fits a different HTS code.", cost: "About $400 for a broker review" },
-        { name: "Raise your set price", what: "Pass part of the rise to customers.", cost: "$3 more per set, about 5% fewer sales" }
+        { name: "Order early, before the new rate starts", what: "Bring in your spring stock before March.", cost: "$9,000 more cash up front",
+          kind: "early",
+          why: {
+            reason: "Duty uses the rate on the day goods enter the US. Mugs that land before March pay the current rate.",
+            math: "Bringing spring stock in early means paying about $9,000 sooner. Those mugs skip the 6 point rise.",
+            goodIf: "Spring stock is predictable and you have space to store it.",
+            watchOut: "Breakage and storage costs, and cash tied up for longer."
+          } },
+        { name: "Check if a cheaper code fits", what: "Ask a broker whether your mug fits a different HTS code.", cost: "About $400 for a broker review",
+          why: {
+            reason: "Your rate depends on your HTS code. Details like the clay type or what the item is used for can change the code.",
+            math: "A broker review costs about $400. If a different code truly fits, the rate could be lower on every order.",
+            goodIf: "You are not sure your current code is right, or you have never had it checked.",
+            watchOut: "Only use a code that truly fits. A wrong code can bring back duties and penalties. You can ask CBP for a binding ruling."
+          } },
+        { name: "Raise your set price", what: "Pass part of the rise to customers.", cost: "$3 more per set, about 5% fewer sales",
+          why: {
+            reason: "You share the cost with buyers instead of taking all of it from your margin.",
+            math: "$3 covers most of the extra duty per set. The 5% drop in sales is a sample guess at how buyers react.",
+            goodIf: "Buyers choose you for design or quality more than price.",
+            watchOut: "Mugs are easy to compare on price, so some buyers may switch."
+          } }
       ]
     },
     {
@@ -104,9 +142,28 @@ window.SAMPLE_DATA = {
         summary: "A proposed rule would add 10 points to the duty on this kind of shirt."
       },
       plan: [
-        { name: "Order early, before the new rate starts", what: "Bring in your spring line before mid February.", cost: "$22,000 more cash up front" },
-        { name: "Split orders with a second country", what: "Ask about a factory in a country the rule does not cover.", cost: "$4,000 to sample, then $0.60 more per shirt" },
-        { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$2 more per shirt, about 6% fewer sales" }
+        { name: "Order early, before the new rate starts", what: "Bring in your spring line before mid February.", cost: "$22,000 more cash up front",
+          kind: "early",
+          why: {
+            reason: "Duty uses the rate on the day goods enter the US. Shirts that land before mid February pay the current rate.",
+            math: "Bringing the spring line in early means paying about $22,000 sooner. Those shirts skip the 10 point rise.",
+            goodIf: "Your spring styles and sizes are already set.",
+            watchOut: "Clothing goes out of style, so unsold stock can lose value fast."
+          } },
+        { name: "Split orders with a second country", what: "Ask about a factory in a country the rule does not cover.", cost: "$4,000 to sample, then $0.60 more per shirt",
+          why: {
+            reason: "This tariff applies by country of origin. Shirts made in a country the rule does not cover keep a lower rate.",
+            math: "$4,000 covers samples and fit tests. After that, each shirt costs $0.60 more but avoids 10% of its value in extra duty.",
+            goodIf: "You order in volume, so the savings add up quickly.",
+            watchOut: "Clothing has its own origin rules, based on where it is made, not where the fabric is from. Check them first."
+          } },
+        { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$2 more per shirt, about 6% fewer sales",
+          why: {
+            reason: "You share the cost with buyers instead of taking all of it from your margin.",
+            math: "$2 covers most of the extra duty per shirt. The 6% drop in sales is a sample guess at how buyers react.",
+            goodIf: "Rivals import from the same country and will raise prices too.",
+            watchOut: "Basic t-shirts are price sensitive, so the drop could be larger."
+          } }
       ]
     }
   ]
