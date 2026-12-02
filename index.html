@@ -11,71 +11,40 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<header class="topbar">
+  <a href="#" class="wordmark">Tariff notices</a>
+</header>
 <main id="app">
-  <h1>Tariff notices for your products</h1>
 
-  <nav aria-label="Where you are">
-    <ol class="progress">
-      <li><button type="button" data-go="product" class="reached" aria-current="step">Product</button></li>
-      <li><button type="button" data-go="notice" disabled>Notice</button></li>
-      <li><button type="button" data-go="plan" disabled>Plan</button></li>
-    </ol>
-  </nav>
-
-  <section id="product-section" class="panel" aria-labelledby="product-heading">
-    <h2 id="product-heading">Pick a product</h2>
-    <div id="product-list"></div>
+  <section id="search-view" aria-labelledby="search-heading">
+    <h1 id="search-heading">What do you import?</h1>
+    <p class="lead">Describe your product, or type a brand name or HTS code. See the rules, tariff changes and sample plans for it.</p>
+    <form id="search-form" role="search" novalidate>
+      <label for="search-input" class="visually-hidden">Product, brand or HTS code</label>
+      <div class="search-row">
+        <input id="search-input" type="search" autocomplete="off" placeholder="e.g. alarm clock, Loftie or 9105.11">
+        <button type="submit" class="primary">Search</button>
+      </div>
+    </form>
+    <p class="try">Try:
+      <button type="button" class="chip" data-q="alarm clock">alarm clock</button>
+      <button type="button" class="chip" data-q="Harbor Home">Harbor Home</button>
+      <button type="button" class="chip" data-q="6109.10">6109.10</button>
+    </p>
+    <div id="results" role="status"></div>
   </section>
 
-  <section id="notice-section" class="panel" aria-labelledby="notice-heading" hidden>
-    <h2 id="notice-heading">A rule change hits this product</h2>
-    <div id="notice"></div>
-    <button type="button" id="see-plan" class="primary">See your plan</button>
+  <section id="product-view" hidden>
+    <p class="back"><a href="#">&larr; New search</a></p>
+    <div id="product-head" class="panel"></div>
+    <nav class="tabs" aria-label="Product sections">
+      <a data-tab="overview">Overview</a>
+      <a data-tab="notice">Tariff notice</a>
+      <a data-tab="plan">Sample plans</a>
+    </nav>
+    <div id="tab-panel" class="panel" tabindex="-1"></div>
   </section>
 
-  <section id="plan-section" class="panel" aria-labelledby="plan-heading" hidden>
-    <h2 id="plan-heading">Ways to respond</h2>
-    <ol id="plan-list"></ol>
-    <div class="ask">
-      <p>Want notices like this for the products you import?</p>
-      <button type="button" id="get-notices" class="primary">Get notices for my products</button>
-      <p id="ask-message" role="status"></p>
-    </div>
-  </section>
-
-  <section id="hub-section" class="panel hub" aria-labelledby="hub-heading">
-    <h2 id="hub-heading">Information hub</h2>
-    <p class="hub-intro">Official US government pages to check HTS codes, tariff rates and the rules behind them. Links open in a new tab.</p>
-
-    <div class="hub-group">
-      <h3>Find your HTS code and duty rate</h3>
-      <ul>
-        <li><a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">Harmonized Tariff Schedule search</a><span>USITC. Look up the HTS code and base duty rate for a product.</span></li>
-        <li><a href="https://www.cbp.gov/trade/programs-administration/determining-duty-rates" target="_blank" rel="noopener noreferrer">Determining duty rates</a><span>CBP. How the duty on an import is worked out.</span></li>
-        <li><a href="https://rulings.cbp.gov/" target="_blank" rel="noopener noreferrer">CBP rulings search (CROSS)</a><span>CBP. Past decisions on how products like yours were classified.</span></li>
-      </ul>
-    </div>
-
-    <div class="hub-group">
-      <h3>Tariff changes and notices</h3>
-      <ul>
-        <li><a href="https://www.federalregister.gov/" target="_blank" rel="noopener noreferrer">Federal Register</a><span>Where proposed and final tariff rules are published.</span></li>
-        <li><a href="https://ustr.gov/issue-areas/enforcement/section-301-investigations" target="_blank" rel="noopener noreferrer">Section 301 investigations</a><span>USTR. Extra tariffs on goods from certain countries, including China.</span></li>
-        <li><a href="https://www.regulations.gov/" target="_blank" rel="noopener noreferrer">Regulations.gov</a><span>Read proposed rules and send a comment before the deadline.</span></li>
-      </ul>
-    </div>
-
-    <div class="hub-group">
-      <h3>The law and import basics</h3>
-      <ul>
-        <li><a href="https://www.ecfr.gov/current/title-19" target="_blank" rel="noopener noreferrer">19 CFR: Customs duties</a><span>eCFR. The customs regulations in full.</span></li>
-        <li><a href="https://www.cbp.gov/trade/basic-import-export" target="_blank" rel="noopener noreferrer">Basic import and export</a><span>CBP. A starting guide for importers.</span></li>
-        <li><a href="https://www.trade.gov/" target="_blank" rel="noopener noreferrer">International Trade Administration</a><span>Trade.gov. Market guides and trade agreement help.</span></li>
-      </ul>
-    </div>
-
-    <p class="hub-note">These are general references, not legal advice. Check your own product's code and rate with a licensed customs broker.</p>
-  </section>
 </main>
 <script src="sample-data.js"></script>
 <script src="app.js"></script>
