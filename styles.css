@@ -443,3 +443,9 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
 @media (max-width: 560px) {
   .way-top { flex-direction: column; gap: 6px; }
 }
+
+.why-refs { margin-top: 14px; padding-top: 12px; border-top: 1px solid #CFE2D3; }
+.why-refs h4 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest); }
+.why-refs .source-list { gap: 8px; }
+.why-refs .source-list a { color: var(--forest); }
+.why-refs .source-list span { font-size: 0.85rem; }

@@ -16,6 +16,11 @@ window.SOURCES = {
   prop65: { name: "Proposition 65 warnings", by: "State of California", url: "https://www.p65warnings.ca.gov/", what: "Warning labels for products sold in California." },
   ftc303: { name: "16 CFR Part 303: Textile labeling", by: "eCFR", url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-303", what: "Fiber content and origin labels on clothing." },
   ftc423: { name: "16 CFR Part 423: Care labeling", by: "eCFR", url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-423", what: "Washing and care instructions on clothing." },
+  entryTime: { name: "19 CFR 141.69: Time of entry", by: "eCFR", url: "https://www.ecfr.gov/current/title-19/chapter-I/part-141/subpart-D/section-141.69", what: "When goods count as entered, which sets the rate they pay." },
+  textileOrigin: { name: "19 CFR 102.21: Origin of textiles and clothing", by: "eCFR", url: "https://www.ecfr.gov/current/title-19/chapter-I/part-102/section-102.21", what: "How the country of origin is decided for clothing." },
+  binding: { name: "19 CFR Part 177: Binding rulings", by: "eCFR", url: "https://www.ecfr.gov/current/title-19/chapter-I/part-177", what: "How to ask CBP for an official ruling on your code or origin." },
+  penalties: { name: "19 CFR Part 162, Subpart G: Penalties", by: "eCFR", url: "https://www.ecfr.gov/current/title-19/chapter-I/part-162/subpart-G", what: "Penalties for false or careless import entries." },
+  tradeRemedies: { name: "Trade remedies", by: "CBP", url: "https://www.cbp.gov/trade/programs-administration/trade-remedies", what: "How extra duties like Section 301 are collected." },
   cpsc1610: { name: "16 CFR Part 1610: Flammability of clothing", by: "eCFR", url: "https://www.ecfr.gov/current/title-16/chapter-II/subchapter-D/part-1610", what: "Burn test rules for clothing textiles." }
 };
 
@@ -51,6 +56,7 @@ window.SAMPLE_DATA = {
       },
       plan: [
         { name: "Order early, before the new rate starts", what: "Bring in 3 months of stock while the current rate applies.", cost: "$18,000 more cash up front",
+          links: ["entryTime","fedReg","ustr301"],
           kind: "early",
           why: {
             reason: "Duty uses the rate on the day goods enter the US. Stock that lands before the new rate starts pays the current rate.",
@@ -59,6 +65,7 @@ window.SAMPLE_DATA = {
             watchOut: "Storage costs, cash tied up, and unsold stock if demand drops."
           } },
         { name: "Move part of production to Vietnam", what: "Ask your supplier about its Vietnam factory for some units.", cost: "$6,500 to set up, then $1.10 more per unit",
+          links: ["origin","rulings","binding"],
           why: {
             reason: "This tariff applies by country of origin. Clocks made in Vietnam would not face the China rate.",
             math: "$6,500 covers samples, testing and a factory check. After that, each unit costs $1.10 more but avoids 7.5% of its value in extra duty.",
@@ -66,6 +73,7 @@ window.SAMPLE_DATA = {
             watchOut: "Origin is where the product is mainly made. Final assembly alone may not change it. Check quality and lead times too."
           } },
         { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$12 more per clock, about 8% fewer sales",
+          links: ["fedReg","ustr301","tradeRemedies"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",
             math: "$12 covers most of the extra duty per clock. The 8% drop in sales is a sample guess at how buyers react to a higher price.",
@@ -97,6 +105,7 @@ window.SAMPLE_DATA = {
       },
       plan: [
         { name: "Order early, before the new rate starts", what: "Bring in your spring stock before March.", cost: "$9,000 more cash up front",
+          links: ["entryTime","fedReg"],
           kind: "early",
           why: {
             reason: "Duty uses the rate on the day goods enter the US. Mugs that land before March pay the current rate.",
@@ -105,6 +114,7 @@ window.SAMPLE_DATA = {
             watchOut: "Breakage and storage costs, and cash tied up for longer."
           } },
         { name: "Check if a cheaper code fits", what: "Ask a broker whether your mug fits a different HTS code.", cost: "About $400 for a broker review",
+          links: ["hts","rulings","binding","penalties"],
           why: {
             reason: "Your rate depends on your HTS code. Details like the clay type or what the item is used for can change the code.",
             math: "A broker review costs about $400. If a different code truly fits, the rate could be lower on every order.",
@@ -112,6 +122,7 @@ window.SAMPLE_DATA = {
             watchOut: "Only use a code that truly fits. A wrong code can bring back duties and penalties. You can ask CBP for a binding ruling."
           } },
         { name: "Raise your set price", what: "Pass part of the rise to customers.", cost: "$3 more per set, about 5% fewer sales",
+          links: ["fedReg","dutyRates"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",
             math: "$3 covers most of the extra duty per set. The 5% drop in sales is a sample guess at how buyers react.",
@@ -143,6 +154,7 @@ window.SAMPLE_DATA = {
       },
       plan: [
         { name: "Order early, before the new rate starts", what: "Bring in your spring line before mid February.", cost: "$22,000 more cash up front",
+          links: ["entryTime","fedReg"],
           kind: "early",
           why: {
             reason: "Duty uses the rate on the day goods enter the US. Shirts that land before mid February pay the current rate.",
@@ -151,6 +163,7 @@ window.SAMPLE_DATA = {
             watchOut: "Clothing goes out of style, so unsold stock can lose value fast."
           } },
         { name: "Split orders with a second country", what: "Ask about a factory in a country the rule does not cover.", cost: "$4,000 to sample, then $0.60 more per shirt",
+          links: ["textileOrigin","origin","rulings"],
           why: {
             reason: "This tariff applies by country of origin. Shirts made in a country the rule does not cover keep a lower rate.",
             math: "$4,000 covers samples and fit tests. After that, each shirt costs $0.60 more but avoids 10% of its value in extra duty.",
@@ -158,6 +171,7 @@ window.SAMPLE_DATA = {
             watchOut: "Clothing has its own origin rules, based on where it is made, not where the fabric is from. Check them first."
           } },
         { name: "Raise your retail price", what: "Pass part of the rise to customers.", cost: "$2 more per shirt, about 6% fewer sales",
+          links: ["fedReg","dutyRates"],
           why: {
             reason: "You share the cost with buyers instead of taking all of it from your margin.",
             math: "$2 covers most of the extra duty per shirt. The 6% drop in sales is a sample guess at how buyers react.",

@@ -424,6 +424,13 @@
       });
     box.appendChild(rows);
 
+    if (way.links && way.links.length) {
+      var refs = el("div", { class: "why-refs" });
+      refs.appendChild(el("h4", {}, "Legal references"));
+      refs.appendChild(sourceList(way.links));
+      box.appendChild(refs);
+    }
+
     // With the user's own numbers, show what ordering early could save.
     var prof = profiles[p.id];
     if (way.kind === "early" && prof) {
