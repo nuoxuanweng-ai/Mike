@@ -183,6 +183,18 @@ p { margin: 0 0 10px; max-width: 70ch; }
 }
 #ask-message:empty { display: none; }
 
+/* Information hub: always shown below the flow */
+.hub { margin-top: 32px; border-top-color: var(--navy); }
+.hub-intro { color: var(--muted); margin-bottom: 20px; }
+.hub-group { border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 18px; }
+.hub-group h3 { font-size: 0.95rem; margin-bottom: 10px; }
+.hub-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.hub-group li { display: grid; gap: 2px; }
+.hub-group a { color: var(--slate); font-weight: 600; text-underline-offset: 3px; }
+.hub-group a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.hub-group li span { font-size: 0.9rem; color: var(--muted); }
+.hub-note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+
 /* Buttons */
 button.primary {
   font: inherit;
