@@ -579,3 +579,16 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
 @media (max-width: 560px) {
   .cat-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Real brand details */
+.company { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+.origin-note { font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+.origin-note a { color: var(--slate); }
+.real-note {
+  font-size: 0.8rem;
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+}

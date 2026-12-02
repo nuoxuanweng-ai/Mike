@@ -87,7 +87,7 @@
       top.appendChild(el("strong", {}, p.name));
       top.appendChild(el("span", { class: "cat-tag" }, p.category));
       a.appendChild(top);
-      a.appendChild(el("span", {}, p.brand + " (sample) · HTS " + p.hts + " · made in " + p.madeIn));
+      a.appendChild(el("span", {}, p.brand + (p.realLink ? "" : " (sample)") + " · HTS " + p.hts + " · made in " + p.madeIn));
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -138,13 +138,14 @@
     }
     var info = el("div", { class: "product-info" });
     var tags = el("div", { class: "tag-row" });
-    tags.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
+    tags.appendChild(el("span", { class: "sample-tag" }, p.realLink ? "Real brand, sample data" : "Sample product"));
     tags.appendChild(el("span", { class: "cat-tag" }, p.category));
     info.appendChild(tags);
     var brand = el("p", { class: "brand" });
     brand.appendChild(el("span", {}, p.brand));
     brand.appendChild(el("span", { class: "sample-word" }, p.brandNote));
     info.appendChild(brand);
+    if (p.company) info.appendChild(el("p", { class: "company" }, p.company));
     info.appendChild(el("h1", { class: "product-name" }, p.name));
     info.appendChild(el("p", {}, p.blurb));
     if (p.realLink) {
@@ -155,19 +156,34 @@
     var facts = el("dl", { class: "facts" });
     facts.appendChild(el("dt", {}, "HTS code"));
     var htsDd = el("dd", {}, p.hts);
-    htsDd.appendChild(sampleWord());
+    htsDd.appendChild(sampleWord(p.htsNote ? " (sample, " + p.htsNote + ")" : " (sample)"));
     facts.appendChild(htsDd);
     facts.appendChild(el("dt", {}, "Made in"));
     var madeDd = el("dd", {}, p.madeIn);
-    madeDd.appendChild(sampleWord());
+    var status = p.origin ? p.origin.status : "sample";
+    madeDd.appendChild(sampleWord(status === "brand" ? " (from the brand)" : status === "reported" ? " (reported)" : status === "unconfirmed" ? " (sample, not confirmed)" : " (sample)"));
     facts.appendChild(madeDd);
+    if (p.importedPart) {
+      facts.appendChild(el("dt", {}, "Imported part"));
+      var impDd = el("dd", {}, p.importedPart + " from " + p.importedFrom);
+      impDd.appendChild(sampleWord());
+      facts.appendChild(impDd);
+    }
     info.appendChild(facts);
+    if (p.origin) {
+      var note = el("p", { class: "origin-note" }, p.origin.text + " ");
+      if (p.origin.url) note.appendChild(el("a", { href: p.origin.url, target: "_blank", rel: "noopener noreferrer" }, "Source: " + p.origin.source));
+      info.appendChild(note);
+    }
+    if (p.realLink) {
+      info.appendChild(el("p", { class: "real-note" }, "Real brand and product. Landit is not affiliated with " + p.brand + ". Tariff notices, rates, costs, sales and plans on this page are sample data."));
+    }
     head.appendChild(info);
   }
 
   // ---------- Your business: details the user types in ----------
 
-  var COUNTRIES = ["Bangladesh", "Canada", "China", "Germany", "Greece", "India", "Italy", "Japan", "Malaysia", "Mexico", "South Korea", "Taiwan", "Thailand", "Tunisia", "Turkey", "Vietnam", "Other"];
+  var COUNTRIES = ["Bangladesh", "Canada", "China", "Germany", "Greece", "India", "Italy", "Japan", "Malaysia", "Mexico", "Portugal", "South Korea", "Spain", "Taiwan", "Thailand", "Tunisia", "Turkey", "United States", "Vietnam", "Other"];
   var FREQUENCIES = [
     { label: "Every month", perYear: 12 },
     { label: "Every 2 to 3 months", perYear: 5 },
@@ -277,7 +293,7 @@
     var what = el("input", { type: "text", autocomplete: "off" });
     what.value = v.what || p.name;
     grid2.appendChild(field("pf-what", "What you import", what));
-    grid2.appendChild(field("pf-origin", "Made in (country of origin)", selectOf(COUNTRIES, v.origin || p.madeIn)));
+    grid2.appendChild(field("pf-origin", "Made in (country of origin)", selectOf(COUNTRIES, v.origin || p.importedFrom || p.madeIn)));
     grid2.appendChild(field("pf-frequency", "How often you import", selectOf(FREQUENCIES, v.frequency || "Every 2 to 3 months")));
     grid2.appendChild(field("pf-units", "Units per order", numberInput(v.units, "e.g. 2000")));
     grid2.appendChild(field("pf-cost", "Cost per unit from your supplier ($)", numberInput(v.unitCost, "e.g. 32")));
@@ -361,8 +377,9 @@
     if (f.shareOfSales !== null) {
       block.appendChild(el("p", {}, "That is about " + f.shareOfSales.toFixed(1) + "% of your yearly sales of this product (" + money(f.salesYear) + ")."));
     }
-    if (prof.origin !== p.madeIn) {
-      block.appendChild(el("p", { class: "impact-warn" }, "This sample notice is for goods from " + p.madeIn + ". Yours come from " + prof.origin + ", so a different rate may apply."));
+    var noticeFrom = p.importedFrom || p.madeIn;
+    if (prof.origin !== noticeFrom) {
+      block.appendChild(el("p", { class: "impact-warn" }, "This sample notice is for goods from " + noticeFrom + ". Yours come from " + prof.origin + ", so a different rate may apply."));
     }
     block.appendChild(el("p", { class: "hub-note" }, "Estimate from your numbers and sample rates. Not a duty quote."));
     panel.appendChild(block);

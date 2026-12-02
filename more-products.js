@@ -291,7 +291,7 @@
         { name: "Split production with a second country", what: "Make part of your sets in another country.",
           cost: "$6,000 for samples and lab tests, then $0.80 more per set",
           links: ["origin", "cpc1110", "toy1250"],
-          why: { reason: "The proposed tariff covers toys from Vietnam. Sets made elsewhere would keep the current rate.",
+          why: { reason: "The proposed tariff covers toys from the EU. Sets made outside the EU would keep the current rate.",
             math: "$6,000 covers samples and new third-party lab tests. After that, each set costs $0.80 more but avoids 10% of $8, about $0.80.",
             goodIf: "You expect the rate to stay, or rise further.",
             watchOut: "A new factory needs its own lab tests and certificate before you sell." } },
@@ -338,7 +338,7 @@
   window.CATEGORIES = [
     { name: "Consumer electronics", blurb: "Earbuds, power banks, watches, clocks" },
     { name: "Food", blurb: "Tea, olive oil" },
-    { name: "Drugs and supplements", blurb: "Pain relievers, vitamins" },
+    { name: "Drugs and supplements", blurb: "Pain reliever ingredients, vitamins" },
     { name: "Consumer products", blurb: "Toys, bottles, mugs, clothing" }
   ];
 })();
