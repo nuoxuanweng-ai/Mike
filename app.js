@@ -90,6 +90,15 @@
     });
   });
 
+  var guideToggle = document.getElementById("guide-toggle");
+  guideToggle.addEventListener("click", function () {
+    var guide = document.getElementById("guide");
+    var open = guide.hidden;
+    guide.hidden = !open;
+    guideToggle.setAttribute("aria-expanded", String(open));
+    if (open) guide.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   // ---------- Product page ----------
 
   function renderHead(p) {

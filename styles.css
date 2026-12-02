@@ -1,11 +1,11 @@
 :root {
   --navy: #1C2B3A;       /* headings, main text */
-  --slate: #3D5A78;      /* overview */
-  --slate-soft: #EDF1F5;
-  --teal: #1F5F66;       /* notice */
-  --teal-soft: #EAF2F2;
-  --forest: #2F5D48;     /* plan */
-  --forest-soft: #EDF3EF;
+  --slate: #2E5E9E;      /* overview */
+  --slate-soft: #E8F0FA;
+  --teal: #17707A;       /* notice */
+  --teal-soft: #E3F3F3;
+  --forest: #2F6B45;     /* plan */
+  --forest-soft: #E6F2E8;
   --paper: #F7F8F8;      /* page */
   --line: #E1E5E8;
   --muted: #5F6B76;
@@ -325,4 +325,117 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
 @media (max-width: 560px) {
   .field-grid { grid-template-columns: 1fr; }
   .glance { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Colour key, used across the site ----------
+   navy = your business, slate = rules and overview,
+   teal = tariff changes, forest = plans */
+.c-navy   { --c: var(--navy);   --c-soft: #ECEEF2; }
+.c-slate  { --c: var(--slate);  --c-soft: var(--slate-soft); }
+.c-teal   { --c: var(--teal);   --c-soft: var(--teal-soft); }
+.c-forest { --c: var(--forest); --c-soft: var(--forest-soft); }
+
+/* A thin four-colour stripe under the top bar */
+.topbar { position: relative; }
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--navy) 0 25%, var(--slate) 25% 50%, var(--teal) 50% 75%, var(--forest) 75% 100%);
+}
+.wordmark { font-size: 1.15rem; }
+
+#search-view .search-row .primary { background: var(--navy); }
+.result-list a { border-left: 3px solid var(--slate); }
+
+/* Guide */
+.guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px 8px 8px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.guide-toggle:hover { border-color: var(--navy); }
+.guide-toggle span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.8rem;
+}
+.guide-toggle[aria-expanded="true"] { border-color: var(--navy); }
+
+.guide {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px 28px;
+  scroll-margin-top: 16px;
+}
+.guide-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 10px; }
+.guide-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 12px 14px 12px 56px;
+  border-radius: 8px;
+  background: var(--c-soft);
+}
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px; top: 12px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.guide-steps h3 { color: var(--c); font-size: 0.98rem; margin-bottom: 2px; }
+.guide-steps p { margin: 0; font-size: 0.92rem; }
+
+.legend { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+
+/* Why staying updated matters */
+.why { margin-top: 44px; }
+.why h2 { margin-bottom: 4px; }
+.why-intro { color: var(--muted); margin-bottom: 18px; }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.why-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.why-card h3 { color: var(--c); }
+.why-card p { font-size: 0.92rem; flex: 1; }
+.why-card a { color: var(--c); font-size: 0.88rem; font-weight: 600; }
+
+/* Business details box uses navy, matching the key */
+.profile h2 { color: var(--navy); }
+
+@media (max-width: 560px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .guide { padding: 20px 16px; }
 }

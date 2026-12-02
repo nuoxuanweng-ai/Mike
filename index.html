@@ -32,6 +32,69 @@
       <button type="button" class="chip" data-q="6109.10">6109.10</button>
     </p>
     <div id="results" role="status"></div>
+
+    <button type="button" id="guide-toggle" class="guide-toggle" aria-expanded="false" aria-controls="guide">
+      <span aria-hidden="true">?</span> New here? See how to use Landit
+    </button>
+
+    <section id="guide" class="guide" aria-labelledby="guide-heading" hidden>
+      <h2 id="guide-heading">How to use Landit</h2>
+      <ol class="guide-steps">
+        <li class="c-navy">
+          <h3>Search for your product</h3>
+          <p>Describe it, or type a brand name or HTS code. Pick a match if there are several.</p>
+        </li>
+        <li class="c-navy">
+          <h3>Tell us about your import</h3>
+          <p>Add where it is made, how often you import, and your sales. This lets Landit show what changes cost you.</p>
+        </li>
+        <li class="c-slate">
+          <h3>Overview: check the rules</h3>
+          <p>See the rules your product likely has to meet, with links to the official pages.</p>
+        </li>
+        <li class="c-teal">
+          <h3>Tariff notice: see what changed</h3>
+          <p>See the rate change, the key dates and what it could cost your business.</p>
+        </li>
+        <li class="c-forest">
+          <h3>Sample plans: choose a response</h3>
+          <p>Compare ways to respond, each with a sample cost.</p>
+        </li>
+      </ol>
+      <ul class="legend" aria-label="Colour key">
+        <li class="c-navy">Your business</li>
+        <li class="c-slate">Rules and overview</li>
+        <li class="c-teal">Tariff changes</li>
+        <li class="c-forest">Plans</li>
+      </ul>
+    </section>
+
+    <section class="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why staying updated matters</h2>
+      <p class="why-intro">Import rules and rates change often. Missing a change can cost money and hold up your goods.</p>
+      <div class="why-grid">
+        <article class="why-card c-teal">
+          <h3>Rates can change quickly</h3>
+          <p>Tariff changes are proposed and finalised in the Federal Register. The window to prepare, or to comment, can be short.</p>
+          <a href="https://www.federalregister.gov/" target="_blank" rel="noopener noreferrer">Federal Register</a>
+        </article>
+        <article class="why-card c-slate">
+          <h3>The right code sets your duty</h3>
+          <p>Your HTS code decides the rate you pay. A wrong code can mean back duties and penalties.</p>
+          <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">Harmonized Tariff Schedule</a>
+        </article>
+        <article class="why-card c-navy">
+          <h3>Goods can be held at the border</h3>
+          <p>Products that miss safety, labeling or origin rules can be stopped at entry until fixed.</p>
+          <a href="https://www.cbp.gov/trade/basic-import-export" target="_blank" rel="noopener noreferrer">CBP import basics</a>
+        </article>
+        <article class="why-card c-forest">
+          <h3>Early notice gives you options</h3>
+          <p>Knowing ahead lets you order early, adjust suppliers or set prices before a new rate starts.</p>
+          <a href="https://www.regulations.gov/" target="_blank" rel="noopener noreferrer">Comment on proposed rules</a>
+        </article>
+      </div>
+    </section>
   </section>
 
   <section id="product-view" hidden>
