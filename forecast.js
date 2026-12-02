@@ -21,6 +21,10 @@
     var sign = n < 0 ? "-" : "";
     return sign + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
   }
+  // Prices and price rises keep their cents, like $0.50 or $16.50.
+  function price(n) {
+    return "$" + (Math.round(n * 100) % 100 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US"));
+  }
   function moneyShort(n) {
     var a = Math.abs(n), sign = n < 0 ? "-" : "";
     if (a >= 1000000) return sign + "$" + (a / 1000000).toFixed(1) + "M";
@@ -384,7 +388,7 @@
       var diff = t.raise.profit - t.keep.profit;
 
       var tiles = el("div", { class: "fc-tiles" });
-      [["keep", "Keep your price", money(f.lastPrice)], ["raise", "Raise your price", money(f.newPrice)]].forEach(function (c) {
+      [["keep", "Keep your price", price(f.lastPrice)], ["raise", "Raise your price", price(f.newPrice)]].forEach(function (c) {
         var tile = el("div", { class: "fc-tile fc-tile-" + c[0] });
         tile.appendChild(el("p", { class: "fc-tile-name" }, c[1] + " (" + c[2] + ")"));
         tile.appendChild(el("p", { class: "fc-tile-big" }, money(t[c[0]].profit)));
@@ -396,8 +400,8 @@
 
       var verdict = el("p", { class: "fc-verdict" });
       verdict.textContent = (diff >= 0
-        ? "Raising your price by " + money(inputs.rise) + " keeps about " + money(diff) + " more gross profit over 6 months"
-        : "Raising your price by " + money(inputs.rise) + " keeps about " + money(-diff) + " less gross profit over 6 months") +
+        ? "Raising your price by " + price(inputs.rise) + " keeps about " + money(diff) + " more gross profit over 6 months"
+        : "Raising your price by " + price(inputs.rise) + " keeps about " + money(-diff) + " less gross profit over 6 months") +
         ", with about " + Math.round(f.drop * 100) + "% fewer units sold.";
       out.appendChild(verdict);
       out.appendChild(el("p", { class: "fc-note" }, "At your current volume, the new rate alone adds about " + money(f.tariffHit) + " in duty over 6 months."));

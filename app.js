@@ -34,10 +34,13 @@
     if (qd.length >= 2 && digits(p.hts).indexOf(qd) === 0) s += 10;
     if (p.brand.toLowerCase().indexOf(q) !== -1 || q.indexOf(p.brand.toLowerCase()) !== -1) s += 8;
     var hay = [p.name, p.brand, p.blurb, p.madeIn].concat(p.keywords).join(" ").toLowerCase();
+    var cat = (p.category || "").toLowerCase();
+    if (q === cat) s += 5;
     q.split(/[^a-z0-9-]+/).forEach(function (word) {
       if (word.length < 2 || /^[0-9]+$/.test(word)) return;
       if (p.keywords.indexOf(word) !== -1) s += 3;
       else if (hay.indexOf(word) !== -1) s += 1;
+      else if (word.length > 3 && cat.indexOf(word) !== -1) s += 1;
     });
     return s;
   }
@@ -57,26 +60,57 @@
       box.appendChild(el("p", { class: "message" }, "Type a product, brand or HTS code to search."));
       return;
     }
+    var exactCat = products.filter(function (p) { return p.category.toLowerCase() === query.trim().toLowerCase(); });
+    if (exactCat.length) {
+      listProducts(box, exactCat, exactCat[0].category + ": " + exactCat.length + " sample products");
+      return;
+    }
     var found = search(query);
     if (found.length === 1) {
       location.hash = "#/p/" + found[0].id + "/overview";
       return;
     }
     if (!found.length) {
-      box.appendChild(el("p", { class: "message" }, "No sample product matches \"" + query + "\" yet. This demo has 3 sample products: try alarm clock, mug or t-shirt."));
+      box.appendChild(el("p", { class: "message" }, "No sample product matches \"" + query + "\" yet. This demo has " + products.length + " sample products. Try earbuds, olive oil, ibuprofen or toys, or browse by category below."));
       return;
     }
-    box.appendChild(el("p", { class: "result-count" }, found.length + " sample products match"));
+    listProducts(box, found, found.length + " sample products match");
+  }
+
+  function listProducts(box, found, heading) {
+    box.appendChild(el("p", { class: "result-count" }, heading));
     var list = el("ul", { class: "result-list" });
     found.forEach(function (p) {
       var li = el("li");
       var a = el("a", { href: "#/p/" + p.id + "/overview" });
-      a.appendChild(el("strong", {}, p.name));
-      a.appendChild(el("span", {}, p.brand + " · HTS " + p.hts + " · made in " + p.madeIn));
+      var top = el("span", { class: "result-top" });
+      top.appendChild(el("strong", {}, p.name));
+      top.appendChild(el("span", { class: "cat-tag" }, p.category));
+      a.appendChild(top);
+      a.appendChild(el("span", {}, p.brand + " (sample) · HTS " + p.hts + " · made in " + p.madeIn));
       li.appendChild(a);
       list.appendChild(li);
     });
     box.appendChild(list);
+  }
+
+  // Browse by category
+  var catGrid = document.getElementById("category-grid");
+  if (catGrid && window.CATEGORIES) {
+    window.CATEGORIES.forEach(function (c) {
+      var count = products.filter(function (p) { return p.category === c.name; }).length;
+      var b = el("button", { type: "button", class: "cat-tile" });
+      b.appendChild(el("strong", {}, c.name));
+      b.appendChild(el("span", {}, c.blurb));
+      b.appendChild(el("span", { class: "cat-count" }, count + " sample products"));
+      b.addEventListener("click", function () {
+        var box = document.getElementById("results");
+        box.textContent = "";
+        listProducts(box, products.filter(function (p) { return p.category === c.name; }), c.name + ": " + count + " sample products");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      catGrid.appendChild(b);
+    });
   }
 
   document.getElementById("search-form").addEventListener("submit", function (e) {
@@ -103,7 +137,10 @@
       head.appendChild(figure);
     }
     var info = el("div", { class: "product-info" });
-    info.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
+    var tags = el("div", { class: "tag-row" });
+    tags.appendChild(el("span", { class: "sample-tag" }, "Sample product"));
+    tags.appendChild(el("span", { class: "cat-tag" }, p.category));
+    info.appendChild(tags);
     var brand = el("p", { class: "brand" });
     brand.appendChild(el("span", {}, p.brand));
     brand.appendChild(el("span", { class: "sample-word" }, p.brandNote));
@@ -130,7 +167,7 @@
 
   // ---------- Your business: details the user types in ----------
 
-  var COUNTRIES = ["China", "Vietnam", "Bangladesh", "India", "Mexico", "Taiwan", "Other"];
+  var COUNTRIES = ["Bangladesh", "Canada", "China", "Germany", "Greece", "India", "Italy", "Japan", "Malaysia", "Mexico", "South Korea", "Taiwan", "Thailand", "Tunisia", "Turkey", "Vietnam", "Other"];
   var FREQUENCIES = [
     { label: "Every month", perYear: 12 },
     { label: "Every 2 to 3 months", perYear: 5 },

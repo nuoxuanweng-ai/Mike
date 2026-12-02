@@ -23,17 +23,23 @@
       <form id="search-form" role="search" novalidate>
         <label for="search-input" class="visually-hidden">Product, brand or HTS code</label>
         <div class="search-row">
-          <input id="search-input" type="search" autocomplete="off" placeholder="e.g. alarm clock, Loftie or 9105.11">
+          <input id="search-input" type="search" autocomplete="off" placeholder="e.g. wireless earbuds, Loftie or 8518.30">
           <button type="submit" class="primary">Search</button>
         </div>
       </form>
       <p class="try">Try:
-        <button type="button" class="chip" data-q="alarm clock">alarm clock</button>
-        <button type="button" class="chip" data-q="Harbor Home">Harbor Home</button>
-        <button type="button" class="chip" data-q="6109.10">6109.10</button>
+        <button type="button" class="chip" data-q="earbuds">earbuds</button>
+        <button type="button" class="chip" data-q="olive oil">olive oil</button>
+        <button type="button" class="chip" data-q="ibuprofen">ibuprofen</button>
+        <button type="button" class="chip" data-q="9503.00">9503.00</button>
       </p>
       <div id="results" role="status"></div>
     </div>
+
+    <section class="block" aria-labelledby="cat-heading">
+      <h2 id="cat-heading" class="block-title">Browse sample products by category</h2>
+      <div id="category-grid" class="cat-grid"></div>
+    </section>
 
     <section class="block" id="guide" aria-labelledby="guide-heading">
       <h2 id="guide-heading" class="block-title">How to use Landit</h2>
@@ -102,6 +108,7 @@
 
 </main>
 <script src="sample-data.js"></script>
+<script src="more-products.js"></script>
 <script src="forecast.js"></script>
 <script src="app.js"></script>
 </body>
