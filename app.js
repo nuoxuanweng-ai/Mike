@@ -458,13 +458,13 @@
     if (tab === "overview") renderOverview(p, panel);
     if (tab === "notice") renderNotice(p, panel);
     if (tab === "plan") renderPlan(p, panel);
-    document.title = p.name + " · Tariff notices";
+    document.title = p.name + " · Landit";
   }
 
   function showSearch() {
     document.getElementById("product-view").hidden = true;
     document.getElementById("search-view").hidden = false;
-    document.title = "Tariff notices";
+    document.title = "Landit";
   }
 
   // ---------- Routes: #/p/<id>/<tab> ----------
