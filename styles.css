@@ -354,6 +354,7 @@ h2 + .sub { border-top: 0; padding-top: 0; margin-top: 0; }
 #search-view { padding-top: 0; }
 .hero { text-align: center; padding: 7vh 0 8px; }
 .hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
+.hero-accent { color: #1E4D8F; }
 .hero .lead { margin: 0 auto 26px; max-width: 34rem; }
 .hero form { max-width: 36rem; margin: 0 auto; }
 .hero #search-input {
