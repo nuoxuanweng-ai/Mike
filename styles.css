@@ -134,7 +134,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .product-card.no-image { grid-template-columns: 1fr; }
 .product-image { margin: 0; }
-.product-image img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.product-image img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: #F2F4F6; }
 .product-image figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
 .brand { margin: 0 0 2px; font-size: 0.9rem; font-weight: 600; color: var(--slate); }
 .product-name { font-size: 1.5rem; margin-bottom: 6px; }

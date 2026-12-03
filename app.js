@@ -132,7 +132,13 @@
     head.className = "panel product-card" + (p.image ? "" : " no-image");
     if (p.image) {
       var figure = el("figure", { class: "product-image" });
-      figure.appendChild(el("img", { src: p.image, alt: p.imageAlt, width: "800", height: "800" }));
+      var img = el("img", { src: p.image, alt: p.imageAlt, width: "800", height: "800", referrerpolicy: "no-referrer" });
+      // If the brand moves or blocks the photo, drop it and show the text-only layout.
+      img.addEventListener("error", function () {
+        figure.remove();
+        head.classList.add("no-image");
+      });
+      figure.appendChild(img);
       figure.appendChild(el("figcaption", {}, p.imageCaption));
       head.appendChild(figure);
     }

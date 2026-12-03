@@ -11,6 +11,7 @@
       origin: NOT_CONFIRMED
     },
     earbuds: {
+      image: "https://www.status.co/cdn/shop/files/status-between-3anc-onyx_featured-seo-img.jpg", imageAlt: "Status Between 3ANC earbuds in black with their charging case", imageCaption: "Photo: status.co",
       priceRise: 6,
       brand: "Status Audio", company: "Brooklyn, NY. Founded 2014.",
       name: "Between 3ANC wireless earbuds",
@@ -21,6 +22,7 @@
       economics: { price: 99, unitCost: 22 }
     },
     powerbank: {
+      image: "https://www.gonimble.com/cdn/shop/files/01_HeroImage_10kChampGen2_GlacierLavender_00b407ad-54f0-4a2f-a85d-c908c157ff9d.jpg?v=1790191295&width=1000", imageAlt: "Nimble CHAMP portable charger", imageCaption: "Photo: gonimble.com",
       priceRise: 4.5,
       brand: "Nimble", company: "Costa Mesa, CA. Founded 2018. Certified B Corp.",
       name: "CHAMP portable charger, 10,000 mAh",
@@ -31,6 +33,7 @@
       economics: { price: 59.95, unitCost: 15 }
     },
     smartwatch: {
+      image: "https://cdn.shopify.com/s/files/1/1672/6075/files/PACE_3_Black_with_Silicone_Band2.png?v=1752048404&width=1000", imageAlt: "Front view of the COROS PACE 3 watch in black with a black silicone band", imageCaption: "Photo: coros.com",
       priceRise: 15,
       brand: "COROS", company: "Irvine, CA, with operations in Dongguan, China. A few hundred staff.",
       name: "PACE 3 GPS sport watch",
@@ -41,6 +44,7 @@
       economics: { price: 229, unitCost: 70 }
     },
     greentea: {
+      image: "https://kettl.co/cdn/shop/collections/Yame_Sencha_No_5.jpg?v=1563928213&width=1000", imageAlt: "Loose sencha green tea leaves", imageCaption: "Photo: kettl.co",
       priceRise: 2,
       brand: "Kettl", company: "Brooklyn, NY. Founded 2010. Imports from its team in Fukuoka, Japan.",
       name: "Japanese sencha green tea",
@@ -51,6 +55,7 @@
       economics: { price: 32, unitCost: 8 }
     },
     oliveoil: {
+      image: "https://cdn.shopify.com/s/files/1/0550/0003/9638/files/30_product_sizzle750ml_0002_fe965569-a5c7-45ca-8809-47da9aba1e32.jpg?v=1762198144&width=1000", imageAlt: "Graza Sizzle olive oil in its squeeze bottle", imageCaption: "Photo: graza.co",
       priceRise: 1.5,
       brand: "Graza", company: "Brooklyn, NY. Founded 2021.",
       name: "“Sizzle” extra virgin olive oil",
@@ -63,6 +68,7 @@
       notice: { title: "Proposed tariff on olive oil from the EU", summary: "A proposed rule would add a 15% duty on bottled olive oil from EU countries, including Spain." }
     },
     ibuprofen: {
+      image: "https://www.genexa.com/cdn/shop/files/PDPTILES_01_10002-GNX-APAPXS-100CT_850015736124_Hero-Medium.png?v=1781014960&width=1000", imageAlt: "Genexa Acetaminophen Extra Strength, 100 count", imageCaption: "Photo: genexa.com",
       priceRise: 1,
       brand: "Genexa", company: "Atlanta, GA. Clean-label over-the-counter medicines.",
       name: "Acetaminophen Extra Strength",
@@ -99,6 +105,7 @@
       }
     },
     vitamind: {
+      image: "https://www.llamanaturals.com/cdn/shop/files/organic-vitamin-d3-llama-land-2026-11.png?v=1793659494&width=1000", imageAlt: "Llama Naturals organic vitamin D3 gummies", imageCaption: "Photo: llamanaturals.com",
       priceRise: 1.5,
       brand: "Llama Naturals", company: "Plant-based gummy vitamin brand.",
       name: "Real Fruit Vitamin D3 gummies",
@@ -109,10 +116,11 @@
       economics: { price: 23.4, unitCost: 5.5 }
     },
     toyblocks: {
+      image: "https://www.grimms.eu/cdn/shop/files/art102002c251523911c4a29a0899ab159d4c2a6.jpg?v=1733773450&width=1000", imageAlt: "GRIMM'S basic wooden building kit", imageCaption: "Photo: grimms.eu",
       priceRise: 5,
       brand: "GRIMM'S", company: "Hochdorf, Germany. Family-run toy maker.",
-      name: "Wooden building blocks",
-      realLink: "https://www.grimms.eu/en/pages/we-are-grimms", realLinkText: "See the real brand on grimms.eu",
+      name: "Basic wooden building kit",
+      realLink: "https://www.grimms.eu/en/products/basic-building-set-1", realLinkText: "See the real product on grimms.eu",
       blurb: "Wooden blocks oiled and painted at GRIMM'S in Germany.",
       keywords: ["grimms", "grimm", "rainbow", "waldorf", "german"],
       madeIn: "Germany",
@@ -121,6 +129,7 @@
       notice: { title: "Proposed tariff on toys from the EU", summary: "A proposed rule would add a 10% duty on toys from EU countries, including Germany." }
     },
     bottle: {
+      image: "https://www.kleankanteen.com/cdn/shop/products/TKWide_32oz_Straw_Up_SeaSpray.jpg?v=1751316062&width=1000", imageAlt: "Klean Kanteen TKWide 32 oz insulated bottle with straw cap", imageCaption: "Photo: kleankanteen.com",
       priceRise: 3.5,
       brand: "Klean Kanteen", company: "Chico, CA. Certified B Corp since 2012.",
       name: "TKWide insulated water bottle",
@@ -131,6 +140,7 @@
       economics: { price: 46.95, unitCost: 11 }
     },
     mug: {
+      image: "https://us.costanova.com/cdn/shop/files/560673996496.jpg?v=1780507637&width=1000", imageAlt: "Costa Nova Brisa stoneware mug", imageCaption: "Photo: costanova.com",
       priceRise: 2,
       brand: "Costa Nova", company: "Portuguese stoneware maker.",
       name: "Brisa stoneware mug",
@@ -145,10 +155,11 @@
       planEdits: { 0: { what: "Bring in your spring mugs before March." } }
     },
     tshirt: {
+      image: "https://static.wearpact.com/img/product/men/mcn-sou-1-1790970185_thumb.jpg", imageAlt: "Pact Softspun Essential crewneck tee", imageCaption: "Photo: wearpact.com",
       priceRise: 2,
       brand: "Pact", company: "Boulder, CO. Founded 2009. Organic cotton clothing.",
-      name: "Organic cotton t-shirt",
-      realLink: "https://wearpact.com/men/apparel/all%20tops", realLinkText: "See the real products on wearpact.com",
+      name: "Softspun Essential crewneck tee",
+      realLink: "https://wearpact.com/men/apparel/all%20tops/softspun%20essential%20crewneck%20tee/wc1-mcn-sou", realLinkText: "See the real product on wearpact.com",
       blurb: "Organic cotton tees made in Fair Trade Certified factories.",
       keywords: ["pact", "organic", "fair", "trade"],
       madeIn: "India",
@@ -162,7 +173,7 @@
     var r = REAL[p.id];
     if (!r) return;
     ["brand", "company", "name", "realLink", "realLinkText", "blurb", "madeIn", "origin", "hts", "htsNote",
-     "searchTerm", "importedPart", "importedFrom", "compliance"].forEach(function (k) {
+     "searchTerm", "importedPart", "importedFrom", "compliance", "image", "imageAlt", "imageCaption"].forEach(function (k) {
       if (r[k] !== undefined) p[k] = r[k];
     });
     if (r.brand) p.brandNote = " (real brand, not affiliated with Landit)";
@@ -189,7 +200,6 @@
         (rise >= duty ? "covers it" : "covers part of it") + " on a " + d(e.price) + " retail price. The " + drop +
         "% drop in sales is a sample guess at how buyers react.";
     }
-    // Images are only used for Loftie, which the student chose earlier. Others link to the real page instead.
-    if (p.id !== "clock") { delete p.image; }
+    // Product photos load from each brand's own site (not copied here), with a "Photo:" credit.
   });
 })();
