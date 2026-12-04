@@ -375,6 +375,98 @@
     return li;
   }
 
+  // ---------- Section 301 (China) ----------
+
+  function niceIso(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  function usDate(mdy) { // "11/10/2026" -> "Nov 10, 2026"
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(mdy || "");
+    return m ? niceIso(m[3] + "-" + ("0" + m[1]).slice(-2) + "-" + ("0" + m[2]).slice(-2)) : (mdy || "");
+  }
+  function extLink(href, text) {
+    var a = el("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, text);
+    a.appendChild(el("span", { class: "visually-hidden" }, " (opens in a new tab)"));
+    return a;
+  }
+
+  // How fresh the lists are: the HTS release they come from and the day Landit copied them.
+  function section301Freshness(src) {
+    var p = el("p", { class: "s301-fresh" });
+    p.appendChild(document.createTextNode("Lists last updated: "));
+    p.appendChild(extLink(src.url, "HTS Chapter 99, " + (src.releaseTitle || src.release)));
+    p.appendChild(document.createTextNode(", in effect from " + usDate(src.releaseStart) + ". Copied by Landit " + niceIso(src.fetched) + ". "));
+    p.appendChild(extLink(src.ustr, "USTR tariff actions"));
+    return p;
+  }
+
+  function otherDutiesLine() {
+    var p = el("p", { class: "s301-other" });
+    p.appendChild(document.createTextNode("Other extra duties may also apply. Confirm with your customs broker. "));
+    p.appendChild(sourceLink("cbp-trade-remedies"));
+    return p;
+  }
+
+  function renderSection301(row) {
+    var H = window.LanditHTS;
+    var box = el("div", { class: "s301" });
+    box.appendChild(el("h3", { class: "s301-title" }, "If made in China: Section 301 tariffs"));
+    var info = H.section301(row);
+    if (!info) {
+      box.appendChild(el("p", { class: "extra-note" }, "Landit couldn't load its Section 301 data."));
+      box.appendChild(otherDutiesLine());
+      return box;
+    }
+    var today = new Date().toISOString().slice(0, 10);
+    if (!info.lists.length) {
+      box.appendChild(el("p", { class: "extra-note" }, "Not on a Section 301 list in this copy of the schedule."));
+    } else {
+      var ul = el("ul", { class: "doclist s301-list" });
+      info.lists.forEach(function (a) {
+        var li = el("li");
+        var head = el("span", { class: "doc-text" });
+        var rate = el("strong", {}, a.name + ": " + (a.rate || "rate not stated") + " on top of the general rate");
+        if (a.scope === "some") {
+          head.appendChild(document.createTextNode("Some codes under this one are on "));
+          head.appendChild(el("strong", {}, a.name + " (" + (a.rate || "rate not stated") + ")"));
+          head.appendChild(document.createTextNode(". Pick a more specific code to check yours."));
+        } else head.appendChild(rate);
+        if (a.effective && a.effective > today) head.appendChild(document.createTextNode(" From " + niceIso(a.effective) + "."));
+        else if (a.effective && a.name.indexOf("2024") === 0) head.appendChild(document.createTextNode(" Since " + niceIso(a.effective) + "."));
+        if (a.scope === "some" && a.except && a.except.length) head.appendChild(el("span", { class: "cell-sub" }, "Doesn't cover " + a.except.join(", ") + "."));
+        li.appendChild(head);
+        var meta = el("span", { class: "source" });
+        meta.appendChild(document.createTextNode("Heading " + a.heading + " · " + a.note + (a.notice ? " · " : "")));
+        if (a.notice) meta.appendChild(extLink(a.notice.url, "Notice: " + a.notice.label));
+        li.appendChild(meta);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (info.lists.filter(function (a) { return a.scope === "all"; }).length > 1) {
+        box.appendChild(el("p", { class: "extra-note" }, "This code is on more than one list. Landit doesn't add them together: your customs broker will confirm how they apply."));
+      }
+    }
+    if (info.exclusions.length) {
+      var ex = el("div", { class: "s301-excl" });
+      ex.appendChild(el("p", { class: "extra-note" }, "USTR has excluded some specific products under this code from Section 301 duties. Only goods that match the exact wording qualify:"));
+      var xl = el("ul", { class: "doclist" });
+      info.exclusions.slice(0, 8).forEach(function (x) {
+        var li = el("li");
+        li.appendChild(el("span", { class: "doc-text" }, (x.text || "All goods under " + x.codes.map(H.format).join(", ")) + " (" + x.codes.map(H.format).join(", ") + ")"));
+        li.appendChild(el("span", { class: "source" }, "Excluded until " + niceIso(x.until) + " · heading " + x.heading));
+        xl.appendChild(li);
+      });
+      ex.appendChild(xl);
+      if (info.exclusions.length > 8) ex.appendChild(el("p", { class: "classify-note" }, info.exclusions.length - 8 + " more exclusions in the official schedule."));
+      box.appendChild(ex);
+    }
+    box.appendChild(section301Freshness(info.source));
+    box.appendChild(otherDutiesLine());
+    return box;
+  }
+
   function renderHTS(raw) {
     var H = window.LanditHTS;
     var view = document.getElementById("hts-view");
@@ -468,13 +560,7 @@
       });
       add.appendChild(ul);
     }
-    var extra = el("p", { class: "extra-note" }, "Other additional duties may apply depending on the country of origin, for example Section 301 tariffs on certain goods from China, or other Chapter 99 measures. Landit hasn't checked these for this code. ");
-    extra.appendChild(el("span", { class: "todo", title: "TODO: verify. Section 301 lists and other Chapter 99 measures are not in Landit's data yet." }, "TODO: verify"));
-    add.appendChild(extra);
-    var links = el("p", { class: "extra-links" });
-    links.appendChild(sourceLink("ustr-301"));
-    links.appendChild(sourceLink("cbp-duty"));
-    add.appendChild(links);
+    add.appendChild(renderSection301(row));
     wrap.appendChild(add);
 
     // More specific codes
@@ -735,10 +821,11 @@
   function load(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
-  Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json")])
+  Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json"), load("content/section301.json")])
     .then(function (res) {
       CATS = res[0].categories;
       window.LanditHTS.load(res[2], res[3], CATS);
+      window.LanditHTS.loadSection301(res[4]);
       window.LanditContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;

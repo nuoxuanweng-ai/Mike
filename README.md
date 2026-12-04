@@ -29,6 +29,8 @@ Then open http://localhost:3000. It must be served (not opened as a file) becaus
 | `content/hts.json` | Official USITC HTS lines for the headings Landit covers. Generated, don't edit by hand. |
 | `content/hts-suggestions.json` | Landit's keyword hints from product names to likely codes. Suggestions, not official classifications. |
 | `scripts/fetch-hts.py` | Refreshes `content/hts.json` from the USITC HTS REST API. |
+| `content/section301.json` | Which Section 301 (China) lists cover each code Landit holds, with heading, note, rate and exclusions. Generated, don't edit by hand. |
+| `scripts/fetch-section301.py` | Refreshes `content/section301.json` from the official HTS Chapter 99 PDF and Chapter 99 lines. |
 | `dashboard/data.js` | CSV template, parsing, and browser storage (localStorage). |
 | `dashboard/sample-company.js` | The fictional sample company (8 SKUs, 30 months). |
 | `dashboard/forecast-model.js` | Forecast: trend plus seasonality, and the "with changes" scenario. Swap in a better model here. |
@@ -61,7 +63,18 @@ Search accepts a product name or an HTS code. Codes come from `content/hts.json`
 python3 scripts/fetch-hts.py
 ```
 
-To cover more headings, add them to `HEADINGS` in that script and to `htsHeadings` in `content/categories.json`. Never type a rate by hand: a code with no official rate shows "Rate not verified". Section 301 and other Chapter 99 duties are not checked per code yet (TODO: verify).
+To cover more headings, add them to `HEADINGS` in that script and to `htsHeadings` in `content/categories.json`. Never type a rate by hand: a code with no official rate shows "Rate not verified".
+
+### Section 301 (China) lists
+
+Each code page shows which Section 301 lists cover it if the goods are from China, with the list, the extra rate, the Chapter 99 heading, the HTS note and the Federal Register notice, plus any USTR exclusion still in force and the date the lists were last updated. Run it after `fetch-hts.py`, whenever a new HTS revision comes out:
+
+```
+python3 -m pip install pypdf        # once
+python3 scripts/fetch-section301.py
+```
+
+The script reads the lists straight from the official text (U.S. notes 20 and 31 to Chapter 99, subchapter III) and stops if the wording has changed rather than guess. It covers List 1, 2, 3 and 4 (9903.88.01, .02, .03, .04, .15), the 2024 four-year review increases (9903.91.xx) and the exclusions in 9903.88.69 and .70. It doesn't add rates together when a code is on more than one list, and it doesn't cover other extra duties (other Chapter 99 measures, antidumping or countervailing duties): every result says so and links to CBP's trade remedies page.
 
 ## Dashboard and your data
 

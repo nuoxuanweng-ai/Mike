@@ -58,6 +58,20 @@
     var r = H.generalRate(row);
     return { text: r.verified ? r.text : null, row: row };
   }
+  // Section 301 (China) for one SKU, only when its origin is China.
+  function s301Cell(sku) {
+    var td = el("td");
+    if (String(sku.origin).trim().toLowerCase() !== "china") { td.appendChild(el("span", { class: "cell-sub" }, "Only applies to goods from China")); return td; }
+    var row = H.lookup(digits(sku.hts));
+    var info = row && H.section301(row);
+    if (!info) { td.appendChild(el("span", { class: "cell-sub" }, "Code not in Landit's data")); return td; }
+    if (!info.lists.length) td.appendChild(el("span", { class: "cell-sub" }, "Not on a list"));
+    info.lists.forEach(function (a) {
+      td.appendChild(el("span", { class: "cell-line" }, (a.scope === "some" ? "Maybe: " : "") + a.name + " " + (a.rate || "")));
+    });
+    if (info.exclusions.length) td.appendChild(el("span", { class: "cell-sub" }, "Some products excluded until " + P.niceDate(P.parseDate(info.exclusions[0].until))));
+    return td;
+  }
   function exposures(skus, scenarios) {
     var out = [];
     skus.forEach(function (sku) {
@@ -286,7 +300,7 @@
     var wrapT = el("div", { class: "table-wrap" });
     var table = el("table", { class: "dash-table" });
     var head = el("tr");
-    ["SKU", "Product", "HTS code", "Origin", "General duty", "Rules to review", "Exposure", ""].forEach(function (h) { head.appendChild(el("th", { scope: "col" }, h)); });
+    ["SKU", "Product", "HTS code", "Origin", "General duty", "Section 301 (China)", "Rules to review", "Exposure", ""].forEach(function (h) { head.appendChild(el("th", { scope: "col" }, h)); });
     var thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
     var tbody = el("tbody");
     var entries = (window.LanditContent && window.LanditContent.entries) || [];
@@ -304,6 +318,7 @@
       if (duty.text) dTd.textContent = duty.text;
       else { dTd.appendChild(el("span", { class: "rate-missing" }, "Rate not verified")); dTd.appendChild(el("span", { class: "todo" }, "TODO: verify")); }
       tr.appendChild(dTd);
+      tr.appendChild(s301Cell(s));
       var cat = categoryOf(s);
       var cTd = el("td");
       if (cat) {
@@ -334,7 +349,15 @@
     table.appendChild(tbody);
     wrapT.appendChild(table);
     panel.appendChild(wrapT);
-    panel.appendChild(el("p", { class: "hub-note" }, "General duty is the official HTS column 1 general rate (" + (H.source().releaseTitle || "") + "). Other duties, such as Section 301, are not included. Landit doesn't track whether each requirement is met yet."));
+    panel.appendChild(el("p", { class: "hub-note" }, "General duty is the official HTS column 1 general rate (" + (H.source().releaseTitle || "") + "). Section 301 is the extra China tariff on top of it, from the same schedule's Chapter 99; open a code for the list, heading and notice. Your landed costs come from your own file, so check they include it. Landit doesn't track whether each requirement is met yet."));
+    var s301src = H.section301(H.lookup("8518") || {});
+    var fresh = el("p", { class: "hub-note" });
+    if (s301src) {
+      fresh.appendChild(document.createTextNode("Section 301 lists last updated: " + (s301src.source.releaseTitle || s301src.source.release) + ", in effect from " + P.niceDate(P.parseDate(s301src.source.releaseStart)) + ". Copied " + P.niceDate(P.parseDate(s301src.source.fetched)) + ". "));
+    }
+    fresh.appendChild(document.createTextNode("Other extra duties may also apply. Confirm with your customs broker. "));
+    fresh.appendChild(sourceLink("cbp-trade-remedies"));
+    panel.appendChild(fresh);
   }
 
   // ---------- Regulatory exposure ----------

@@ -793,3 +793,12 @@ label.primary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3
 .chart-wide { max-width: 900px; }
 .applied li { display: block; }
 .applied .sample-tag, .applied .whatif-tag { margin-right: var(--space-2); }
+
+/* Section 301 (China) block on the HTS code page */
+.s301 { margin-top: var(--space-4); }
+.s301-title { font-family: var(--font-sans); font-size: var(--text-base); font-weight: 500; color: var(--ink); margin: 0 0 var(--space-3); }
+.s301-list .doc-text strong { font-weight: 600; color: var(--ink); }
+.s301 .doclist .source { display: block; margin-top: var(--space-1); }
+.s301 .doclist .cell-sub { display: block; margin-top: var(--space-1); }
+.s301-excl { margin-top: var(--space-4); }
+.s301-fresh, .s301-other { font-size: var(--text-sm); color: var(--ink-soft); margin: var(--space-3) 0 0; }

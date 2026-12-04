@@ -145,7 +145,40 @@
     return found;
   }
 
+  // ---- Section 301 (China) ----
+  // From content/section301.json, read out of the official HTS Chapter 99 by scripts/fetch-section301.py.
+  var S301 = null;
+  function loadSection301(d) { S301 = d; }
+
+  // Which China tariff lists cover this row. A broad row with no entry of its own gets
+  // "some" for any list that covers one of the codes under it.
+  function section301(row) {
+    if (!S301 || !row || !row.digits) return null;
+    var d = row.digits, own = S301.matches[d], byAction = {};
+    var keys = own ? [d] : Object.keys(S301.matches).filter(function (k) { return k.length > d.length && k.indexOf(d) === 0; });
+    keys.forEach(function (k) {
+      S301.matches[k].forEach(function (m) {
+        var scope = own ? m.s : "some";
+        var hit = byAction[m.a];
+        if (!hit) byAction[m.a] = hit = Object.assign({}, S301.actions[m.a], { scope: scope, except: [] });
+        else if (scope === "all") hit.scope = "all";
+        (m.except || []).forEach(function (x) { var f = format(x); if (hit.except.indexOf(f) === -1) hit.except.push(f); });
+      });
+    });
+    var exIdx = {};
+    var exKeys = S301.excluded[d] ? [d] : Object.keys(S301.excluded).filter(function (k) { return k.length > d.length && k.indexOf(d) === 0; });
+    exKeys.forEach(function (k) { S301.excluded[k].forEach(function (i) { exIdx[i] = 1; }); });
+    var lists = Object.keys(byAction).map(function (k) { return byAction[k]; });
+    lists.sort(function (a, b) { return a.heading < b.heading ? -1 : 1; });
+    return {
+      lists: lists,
+      exclusions: Object.keys(exIdx).map(function (i) { return S301.exclusions[i]; }),
+      source: S301.source
+    };
+  }
+
   window.LanditHTS = {
+    loadSection301: loadSection301, section301: section301,
     load: load, detect: detect, format: format, lookup: lookup, covered: covered,
     generalRate: generalRate, otherRate: otherRate, specialRate: specialRate,
     descriptionPath: descriptionPath, chapter99: chapter99, categoriesFor: categoriesFor,
