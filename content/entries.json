@@ -1,7 +1,7 @@
 {
   "_about": "Landit content. Every regulatory claim cites a source by id. A source with verified: true was opened and its text checked on the lastChecked date. A source with verified: false, or a claim with a 'todo' field, is shown as 'TODO: verify' on screen and must be checked before anyone relies on it. Do not add rule numbers, limits or dates without a source.",
   "sources": {
-    "usitc-hts": { "label": "Harmonized Tariff Schedule (HTSUS)", "agency": "USITC", "url": "https://hts.usitc.gov/", "verified": false, "note": "TODO: verify. Official HTS site; it refused our automated link check, so open it by hand to confirm the address still works." },
+    "usitc-hts": { "label": "Harmonized Tariff Schedule (HTSUS)", "agency": "USITC", "url": "https://hts.usitc.gov/", "verified": true },
     "cbp-cross": { "label": "CBP rulings search (CROSS)", "agency": "CBP", "url": "https://rulings.cbp.gov/", "verified": true },
     "cbp-basics": { "label": "Basic Importing and Exporting", "agency": "CBP", "url": "https://www.cbp.gov/trade/basic-import-export", "verified": true },
     "cbp-tips": { "label": "Tips for New Importers and Exporters", "agency": "CBP", "url": "https://www.cbp.gov/trade/basic-import-export/importer-exporter-tips", "verified": true },
@@ -47,8 +47,19 @@
     "16cfr1615": { "label": "16 CFR Part 1615: Children's sleepwear, sizes 0 through 6X", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1615", "verified": true },
     "16cfr1616": { "label": "16 CFR Part 1616: Children's sleepwear, sizes 7 through 14", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1616", "verified": true },
     "16cfr1130": { "label": "16 CFR Part 1130: Durable infant or toddler products, registration cards", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1130", "verified": true },
-    "cpsc-labs": { "label": "CPSC-accepted testing laboratories", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation", "verified": false, "note": "TODO: verify. cpsc.gov refused our automated link check; confirm this page address by hand." },
-    "cpsc-business": { "label": "CPSC Business Education", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing", "verified": false, "note": "TODO: verify. cpsc.gov refused our automated link check; confirm this page address by hand." }
+    "cpsc-labs": { "label": "List of CPSC-accepted testing laboratories", "agency": "CPSC", "url": "https://www.cpsc.gov/cgi-bin/labsearch/", "verified": true },
+    "cpsc-lab-accreditation": { "label": "Third-party testing laboratory accreditation", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation", "verified": true },
+    "16cfr1112": { "label": "16 CFR Part 1112: Requirements for third-party conformity assessment bodies (CPSC-accepted labs)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1112", "verified": true },
+    "16cfr1110-13": { "label": "16 CFR 1110.13: Certificate availability (eFiling certificate data at entry)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/section-1110.13", "verified": true },
+    "fr-2024-30826": { "label": "CPSC final rule, Certificates of Compliance (90 FR 1800, Jan 8, 2025). Effective Jul 8, 2026; Jan 8, 2027 for goods entered from a foreign trade zone", "agency": "Federal Register", "url": "https://www.federalregister.gov/documents/2025/01/08/2024-30826/certificates-of-compliance", "verified": true },
+    "cpsc-efiling": { "label": "eFiling: CPSC's approach for filing certificate data", "agency": "CPSC", "url": "https://www.cpsc.gov/eFiling", "verified": true },
+    "19cfr142-3": { "label": "19 CFR 142.3: Entry documentation required (includes a packing list, where appropriate)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-142.3", "verified": true },
+    "19cfr141-11": { "label": "19 CFR 141.11: Evidence of right to make entry (bill of lading or air waybill)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.11", "verified": true },
+    "19cfr141-46": { "label": "19 CFR 141.46: Power of attorney retained by customs broker", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.46", "verified": true, "note": "Amended by a CBP rule on foreign importers of record (91 FR 69977, Nov 6, 2026), effective Jan 5, 2027. Re-read the section after that date." },
+    "47cfr2-948": { "label": "47 CFR 2.948: Measurement facilities (certification testing must use an accredited, FCC-recognized lab)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.948", "verified": true },
+    "47cfr2-1043": { "label": "47 CFR 2.1043: Changes in certificated equipment", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.1043", "verified": true },
+    "47cfr2-933": { "label": "47 CFR 2.933: Change in identification of equipment", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.933", "verified": true },
+    "cpsc-business": { "label": "CPSC Business & Manufacturing", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing", "verified": true }
   },
 
   "entries": [
@@ -133,9 +144,10 @@
       "documents": [
         { "text": "Commercial invoice", "source": "19cfr141-81" },
         { "text": "Customs bond (single-entry or continuous)", "source": "19cfr113" },
-        { "text": "Packing list and bill of lading or air waybill", "todo": "TODO: verify. Standard shipping documents; no official source linked yet." }
+        { "text": "Packing list, where appropriate", "source": "19cfr142-3" },
+        { "text": "Bill of lading or air waybill, as evidence of your right to make entry", "source": "19cfr141-11" }
       ],
-      "sources": ["cbp-ace", "19cfr143-21", "19cfr142-4", "19cfr141-81", "19cfr113", "cbp-basics"],
+      "sources": ["cbp-ace", "19cfr143-21", "19cfr142-4", "19cfr141-81", "19cfr113", "cbp-basics", "19cfr142-3", "19cfr141-11"],
       "lastReviewed": "2026-12-03"
     },
     {
@@ -149,9 +161,9 @@
         { "text": "Learn what brokers do and how to find one.", "source": "cbp-brokers" }
       ],
       "documents": [
-        { "text": "Power of attorney letting your broker act for you", "todo": "TODO: verify. Common practice; the governing section of 19 CFR is not linked yet." }
+        { "text": "Power of attorney letting your broker act for you. The broker must have it before acting and keeps it on file; you don't file it with CBP.", "source": "19cfr141-46" }
       ],
-      "sources": ["19cfr111-2", "cbp-brokers"],
+      "sources": ["19cfr111-2", "cbp-brokers", "19cfr141-46"],
       "lastReviewed": "2026-12-03"
     },
     {
@@ -205,10 +217,10 @@
         { "text": "FCC Grant of Equipment Authorization (FCC ID), for certified devices", "source": "47cfr2-907" },
         { "text": "Supplier's Declaration of Conformity compliance information, where SDoC applies", "source": "47cfr2-906" },
         { "text": "Lithium battery test summary, made available by the manufacturer or distributor", "source": "49cfr173-185" },
-        { "text": "Test reports from an accredited lab", "todo": "TODO: verify. Which lab accreditation the FCC requires for each authorization path is not yet cited." },
+        { "text": "Test reports. Devices on the certification path must be tested at an accredited lab the FCC recognizes.", "source": "47cfr2-948" },
         { "text": "Certificate of compliance, if a CPSC rule applies", "source": "16cfr1110" }
       ],
-      "sources": ["fcc-ea", "fcc-id", "47cfr15-201", "47cfr15-101", "47cfr2-1204", "47cfr15-19", "47cfr2-925", "47cfr2-906", "47cfr2-907", "10cfr430-32", "49cfr173-185", "16cfr1110-7", "ustr-301", "19cfr134-11"],
+      "sources": ["fcc-ea", "fcc-id", "47cfr15-201", "47cfr15-101", "47cfr2-1204", "47cfr15-19", "47cfr2-925", "47cfr2-906", "47cfr2-907", "10cfr430-32", "49cfr173-185", "16cfr1110-7", "ustr-301", "19cfr134-11", "47cfr2-948", "47cfr2-1043", "47cfr2-933"],
       "lastReviewed": "2026-12-03"
     },
 
@@ -231,7 +243,7 @@
         { "text": "Some toys for older children need choking-hazard warnings, for example ones with small parts, balls, marbles or balloons.", "source": "16cfr1500-19" },
         { "text": "Children's sleepwear must meet flammability standards (sizes 0 to 6X and 7 to 14).", "source": "16cfr1615" },
         { "text": "Durable infant or toddler products (for children under 5) need a product registration card.", "source": "16cfr1130" },
-        { "text": "Certificates may need to be filed electronically with CBP at entry.", "todo": "TODO: verify. CPSC's certificate eFiling rule and the date it applies were not confirmed against an official page." }
+        { "text": "Certificate data must be eFiled with CBP at entry. This applies from Jul 8, 2026, and from Jan 8, 2027 for goods entered from a foreign trade zone.", "source": "16cfr1110-13" }
       ],
       "documents": [
         { "text": "Children's Product Certificate, issued by the importer", "source": "16cfr1110" },
@@ -240,7 +252,7 @@
         { "text": "Tracking label details for the product and packaging", "source": "15usc2063" },
         { "text": "Product registration card, for durable infant or toddler products", "source": "16cfr1130" }
       ],
-      "sources": ["16cfr1200-2", "16cfr1107-20", "16cfr1110-7", "15usc1278a", "16cfr1303", "16cfr1307", "15usc2063", "16cfr1250", "16cfr1501", "16cfr1500-19", "16cfr1615", "16cfr1616", "16cfr1130", "cpsc-labs", "cpsc-business"],
+      "sources": ["16cfr1200-2", "16cfr1107-20", "16cfr1110-7", "15usc1278a", "16cfr1303", "16cfr1307", "15usc2063", "16cfr1250", "16cfr1501", "16cfr1500-19", "16cfr1615", "16cfr1616", "16cfr1130", "cpsc-labs", "cpsc-business", "16cfr1110-13", "fr-2024-30826", "cpsc-efiling", "16cfr1112", "cpsc-lab-accreditation"],
       "lastReviewed": "2026-12-03"
     }
   ]

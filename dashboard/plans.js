@@ -144,7 +144,7 @@
     if (category === "childrens-products") {
       alternatives.push({ title: "Schedule testing and certificates", text: "A new factory or origin means new third-party tests at an accepted lab and an updated Children's Product Certificate before goods ship.", source: "16cfr1107-20" });
     } else if (category === "consumer-electronics") {
-      alternatives.push({ title: "Check FCC authorization before switching", text: "If you change the factory or the device, check whether its FCC equipment authorization still covers it.", todo: "TODO: verify. When a new manufacturer or a changed device needs a new or modified FCC authorization is not yet cited." });
+      alternatives.push({ title: "Check FCC authorization before switching", text: "If you change the factory or the device, check whether its FCC equipment authorization still covers it. Some changes to a certified device need a new grant of certification before they are made.", source: "47cfr2-1043" });
     }
 
     return { sku: sku, scenario: s, impact: imp, headline: headline, steps: steps, alternatives: alternatives, orderBy: orderBy, orderUnits: orderUnits, passed: passed };
