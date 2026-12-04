@@ -1,5 +1,19 @@
 # Secrets never go in a commit
 .env*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.*
+credentials*.json
+service-account*.json
+
+# Local data: real sales files, exports and logs stay on this computer
+*.csv
+*.xlsx
+local-data/
+*.log
+__pycache__/
 
 # Installed packages are rebuilt, never committed
 node_modules/
@@ -10,6 +24,9 @@ build-eyes.js
 **/build-eyes.tsx
 .expo/
 dist/
+build/
+out/
+.cache/
 web-build/
 .DS_Store
 
