@@ -8,7 +8,7 @@
   var lastListHash = "#/";     // where "Back" on a product page goes
   var lastResultsHash = "#/";  // where "Back" on a sample list goes
 
-  var views = ["home-view", "results-view", "samples-view", "page-view"];
+  var views = ["home-view", "results-view", "hts-view", "samples-view", "page-view", "dashboard-view"];
 
   // ---------- small helpers ----------
 
@@ -80,7 +80,16 @@
     }
     document.getElementById("product-view").hidden = true;
 
-    if (r.path === "/search") {
+    if (/^\/hts\//.test(r.path)) {
+      lastListHash = lastResultsHash = location.hash;
+      renderHTS(decodeURIComponent(r.path.split("/")[2] || ""));
+      show("hts-view");
+    } else if (r.path === "/dashboard") {
+      lastListHash = location.hash;
+      show("dashboard-view");
+      document.title = "Dashboard · Landit";
+      if (window.LanditDashboard) window.LanditDashboard.render(document.getElementById("dashboard-view"), r.params);
+    } else if (r.path === "/search") {
       lastListHash = lastResultsHash = location.hash;
       var f = (r.params.get("f") || "").split(",").filter(function (id) { return cat(id); });
       renderResults(r.params.get("q") || "", f);
@@ -195,20 +204,21 @@
       document.getElementById("home-q").focus();
       return;
     }
-    location.hash = searchHash(q, homeSelected);
+    location.hash = searchTarget(q, homeSelected);
   });
 
-  function renderResults(q, filters) {
-    var view = document.getElementById("results-view");
-    view.textContent = "";
-    var wrap = el("div", { class: "results" });
-    view.appendChild(wrap);
+  // A code goes to its HTS page; anything else is a product search.
+  function searchTarget(q, filters) {
+    var code = q && window.LanditHTS.detect(q);
+    if (code) return "#/hts/" + (code.code || code.digits);
+    return searchHash(q, filters);
+  }
 
-    // Compact search bar to refine the query
+  function compactSearch(q, filters) {
     var form = el("form", { class: "search search-compact", role: "search", novalidate: true });
-    form.appendChild(el("label", { for: "results-q", class: "visually-hidden" }, "What are you importing?"));
+    form.appendChild(el("label", { for: "results-q", class: "visually-hidden" }, "Product name or HTS code"));
     var field = el("div", { class: "search-field" });
-    var input = el("input", { id: "results-q", type: "search", autocomplete: "off", spellcheck: "false", placeholder: "Search another product" });
+    var input = el("input", { id: "results-q", type: "search", autocomplete: "off", spellcheck: "false", placeholder: "Product name or HTS code" });
     input.value = q;
     field.appendChild(input);
     var submit = el("button", { type: "submit", class: "search-submit", "aria-label": "Search" });
@@ -217,9 +227,19 @@
     form.appendChild(field);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      location.hash = searchHash(input.value.trim(), filters);
+      if (!input.value.trim()) return;
+      location.hash = searchTarget(input.value.trim(), filters);
     });
-    wrap.appendChild(form);
+    return form;
+  }
+
+  function renderResults(q, filters) {
+    var view = document.getElementById("results-view");
+    view.textContent = "";
+    var wrap = el("div", { class: "results" });
+    view.appendChild(wrap);
+
+    wrap.appendChild(compactSearch(q, filters));
 
     wrap.appendChild(el("p", { class: "eyebrow" }, q ? "Results for" : "Browsing"));
     var heading = el("h1", { class: "query", id: "results-heading", tabindex: "-1" },
@@ -238,6 +258,11 @@
     }, { startOpen: true, idPrefix: "results" });
 
     wrap.appendChild(el("p", { class: "disclaimer" }, "General information, not legal advice. Confirm requirements with a licensed customs broker or the relevant agency."));
+
+    if (q) {
+      var suggestions = window.LanditHTS.suggest(q);
+      if (suggestions.length) wrap.appendChild(renderClassifications(suggestions));
+    }
 
     var body = el("div", { class: "results-body" });
     wrap.appendChild(body);
@@ -289,6 +314,198 @@
     }
   }
 
+  // ---------- HTS codes ----------
+
+  var CLASSIFY_NOTE = "Suggestions only. Final classification should be confirmed with a licensed customs broker or a CBP binding ruling.";
+
+  function htsSourceLine() {
+    var src = window.LanditHTS.source();
+    var p = el("p", { class: "hts-source" });
+    p.appendChild(document.createTextNode("Official data: "));
+    var a = el("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, src.label);
+    a.appendChild(el("span", { class: "visually-hidden" }, " (opens in a new tab)"));
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(", " + (src.releaseTitle || src.release) + ". Copied " + niceDate(src.fetched) + "."));
+    return p;
+  }
+
+  function rateText(row) {
+    var r = window.LanditHTS.generalRate(row);
+    var wrap = el("span", { class: "rate" });
+    if (!r.verified) {
+      wrap.appendChild(el("span", { class: "rate-missing" }, "Rate not verified"));
+      wrap.appendChild(el("span", { class: "todo", title: "TODO: verify. No general rate found for this line in the local HTS data." }, "TODO: verify"));
+      return wrap;
+    }
+    wrap.appendChild(el("span", { class: "rate-value" }, r.text));
+    if (r.inherited) wrap.appendChild(el("span", { class: "rate-note" }, " (set at " + r.from + ")"));
+    return wrap;
+  }
+
+  function renderClassifications(rows) {
+    var sec = el("section", { class: "classifications", "aria-labelledby": "classif-heading" });
+    sec.appendChild(el("h2", { class: "label", id: "classif-heading" }, "Possible classifications"));
+    var ul = el("ul", { class: "code-list" });
+    rows.forEach(function (row) {
+      ul.appendChild(codeItem(row));
+    });
+    sec.appendChild(ul);
+    var note = el("p", { class: "classify-note" }, CLASSIFY_NOTE + " ");
+    note.appendChild(sourceLink("19cfr177"));
+    sec.appendChild(note);
+    sec.appendChild(htsSourceLine());
+    return sec;
+  }
+
+  function codeItem(row) {
+    var li = el("li");
+    var a = el("a", { href: "#/hts/" + row.code, class: "code-link" });
+    a.appendChild(el("span", { class: "code" }, row.code));
+    var path = window.LanditHTS.descriptionPath(row);
+    var desc = path.length > 1 && /^other/i.test(row.description) ? path[path.length - 2].text.replace(/:$/, "") + ": " + row.description : row.description;
+    a.appendChild(el("span", { class: "code-desc" }, desc));
+    var rate = el("span", { class: "code-rate" });
+    rate.appendChild(el("span", { class: "code-rate-label" }, "General duty "));
+    if (!window.LanditHTS.generalRate(row).verified && row.children && row.children.length) {
+      rate.appendChild(el("span", { class: "rate-note" }, "set at the more specific codes"));
+    } else rate.appendChild(rateText(row));
+    a.appendChild(rate);
+    a.appendChild(el("span", { class: "code-arrow", "aria-hidden": "true" }, "⟶"));
+    li.appendChild(a);
+    return li;
+  }
+
+  function renderHTS(raw) {
+    var H = window.LanditHTS;
+    var view = document.getElementById("hts-view");
+    view.textContent = "";
+    var wrap = el("div", { class: "results" });
+    view.appendChild(wrap);
+    wrap.appendChild(compactSearch(raw, []));
+    wrap.appendChild(el("p", { class: "eyebrow" }, "HTS code"));
+    var detected = H.detect(raw);
+    var heading = el("h1", { class: "query code-heading", id: "hts-heading", tabindex: "-1" }, detected && detected.code ? detected.code : raw);
+    wrap.appendChild(heading);
+    document.title = "HTS " + (detected && detected.code ? detected.code : raw) + " · Landit";
+
+    function friendly(title, text) {
+      var box = el("div", { class: "no-match" });
+      box.appendChild(el("h2", {}, title));
+      box.appendChild(el("p", {}, text));
+      var p = el("p", {});
+      var a = el("a", { href: "https://hts.usitc.gov/", target: "_blank", rel: "noopener noreferrer", class: "arrow-link" });
+      a.appendChild(document.createTextNode("Search the official HTS at hts.usitc.gov "));
+      a.appendChild(el("span", { "aria-hidden": "true" }, "⟶"));
+      p.appendChild(a);
+      box.appendChild(p);
+      wrap.appendChild(box);
+    }
+
+    if (!detected || detected.invalid) {
+      friendly("That doesn't look like an HTS code.", "HTS codes have 4, 6, 8 or 10 digits, with or without dots, like 8518.22 or 6401.92.90.00. To search by name, type the product instead.");
+      return;
+    }
+    var row = H.lookup(detected.digits);
+    if (!row) {
+      if (H.covered(detected.digits)) {
+        friendly("We couldn't find " + detected.code + " in the current schedule.", "Check the digits: this code isn't in " + (H.source().releaseTitle || "the current HTS") + " for this heading. Codes change between revisions.");
+      } else {
+        friendly("Landit doesn't hold " + detected.code + " yet.", "Our local copy of the HTS covers consumer electronics and children's products so far. The official schedule has every code.");
+      }
+      return;
+    }
+
+    if (row.digits !== detected.digits) {
+      wrap.appendChild(el("p", { class: "match-line" }, "Showing " + (row.code || H.format(row.digits)) + ", the closest line in the schedule."));
+    }
+
+    // Official description, broad to narrow
+    var path = H.descriptionPath(row);
+    var ol = el("ol", { class: "hts-path" });
+    path.forEach(function (p, i) {
+      var li = el("li", { class: i === path.length - 1 ? "is-current" : "" });
+      if (p.code) li.appendChild(el("span", { class: "code" }, p.code));
+      li.appendChild(el("span", { class: "hts-text" }, p.text));
+      ol.appendChild(li);
+    });
+    wrap.appendChild(el("h2", { class: "label" }, "Official description"));
+    wrap.appendChild(ol);
+
+    // Rates
+    var dl = el("dl", { class: "hts-facts" });
+    function fact(label, node) {
+      var d = el("div");
+      d.appendChild(el("dt", {}, label));
+      var dd = el("dd");
+      if (typeof node === "string") dd.textContent = node; else dd.appendChild(node);
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    if (row.partial || (row.children.length && !H.generalRate(row).verified)) {
+      fact("General duty rate", el("span", { class: "rate-note" }, "Set at a more specific code below."));
+    } else {
+      fact("General duty rate", rateText(row));
+    }
+    var special = H.specialRate(row);
+    if (special) fact("Special rate (trade programs)", special);
+    var other = H.otherRate(row);
+    if (other) fact("Column 2 rate (a few countries)", other);
+    if (row.units && row.units.length) fact("Unit of quantity", row.units.join(", "));
+    wrap.appendChild(dl);
+    wrap.appendChild(htsSourceLine());
+
+    // Additional duties
+    var add = el("section", { class: "hts-extra", "aria-labelledby": "extra-heading" });
+    add.appendChild(el("h2", { class: "label", id: "extra-heading" }, "Additional duties"));
+    var ch = H.chapter99(row);
+    if (ch.refs.length) {
+      var ul = el("ul", { class: "doclist" });
+      ch.refs.forEach(function (ref) {
+        var li = el("li");
+        li.appendChild(el("span", { class: "doc-text" }, "The schedule's footnote points to " + ref.code + (ref.line ? ": " + ref.line.description : "") + (ref.line && ref.line.general ? " (" + ref.line.general + ")" : "")));
+        li.appendChild(el("span", { class: "source" }, "Footnote: " + ref.note));
+        ul.appendChild(li);
+      });
+      add.appendChild(ul);
+    }
+    var extra = el("p", { class: "extra-note" }, "Other additional duties may apply depending on the country of origin, for example Section 301 tariffs on certain goods from China, or other Chapter 99 measures. Landit hasn't checked these for this code. ");
+    extra.appendChild(el("span", { class: "todo", title: "TODO: verify. Section 301 lists and other Chapter 99 measures are not in Landit's data yet." }, "TODO: verify"));
+    add.appendChild(extra);
+    var links = el("p", { class: "extra-links" });
+    links.appendChild(sourceLink("ustr-301"));
+    links.appendChild(sourceLink("cbp-duty"));
+    add.appendChild(links);
+    wrap.appendChild(add);
+
+    // More specific codes
+    if (row.children && row.children.length) {
+      var kids = row.children.filter(function (c) { return c.code; });
+      var uncoded = row.children.filter(function (c) { return !c.code; });
+      uncoded.forEach(function (u) { u.children.forEach(function (c) { if (c.code) kids.push(c); }); });
+      if (kids.length) {
+        var more = el("section", { class: "classifications", "aria-labelledby": "kids-heading" });
+        more.appendChild(el("h2", { class: "label", id: "kids-heading" }, "More specific codes"));
+        var kl = el("ul", { class: "code-list" });
+        kids.slice(0, 40).forEach(function (k) { kl.appendChild(codeItem(k)); });
+        more.appendChild(kl);
+        if (kids.length > 40) more.appendChild(el("p", { class: "classify-note" }, kids.length - 40 + " more in the official schedule."));
+        wrap.appendChild(more);
+      }
+    }
+
+    wrap.appendChild(el("p", { class: "disclaimer" }, "General information, not legal advice. " + CLASSIFY_NOTE));
+
+    // Rules for the category this code falls in
+    var cats = H.categoriesFor(row.digits);
+    var body = el("div", { class: "results-body" });
+    cats.forEach(function (c) {
+      var block = renderCategory(cat(c.id), { condition: c.condition });
+      body.appendChild(block);
+    });
+    body.appendChild(renderCategory(cat("import-basics"), { supporting: true }));
+    wrap.appendChild(body);
+  }
+
   function renderNoMatch(body, q) {
     var box = el("div", { class: "no-match" });
     box.appendChild(el("h2", {}, "We couldn't match “" + q + "” to a category yet."));
@@ -308,6 +525,7 @@
     label.appendChild(document.createTextNode(c.label));
     head.appendChild(label);
     if (opts.supporting) head.appendChild(el("p", { class: "cat-note" }, "Applies to every import."));
+    if (opts.condition) head.appendChild(el("p", { class: "cat-note" }, opts.condition));
     if (opts.notMatched) head.appendChild(el("p", { class: "cat-note" }, "Shown because you selected it. Your search didn't match this category."));
     section.appendChild(head);
 
@@ -517,9 +735,11 @@
   function load(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
-  Promise.all([load("content/categories.json"), load("content/entries.json")])
+  Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json")])
     .then(function (res) {
       CATS = res[0].categories;
+      window.LanditHTS.load(res[2], res[3], CATS);
+      window.LanditContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;
       window.addEventListener("hashchange", route);

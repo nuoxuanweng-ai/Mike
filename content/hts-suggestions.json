@@ -1,0 +1,273 @@
+{
+  "_about": "Landit's own hints for turning a product name into likely HTS headings. These are suggestions, not classifications: the descriptions and rates shown next to them come from content/hts.json (official USITC data). Each code here must exist in content/hts.json.",
+  "hints": [
+    {
+      "keywords": [
+        "speaker",
+        "speakers",
+        "loudspeaker",
+        "soundbar",
+        "sound bar"
+      ],
+      "codes": [
+        "8518.21.00.00",
+        "8518.22.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "headphone",
+        "headphones",
+        "earbud",
+        "earbuds",
+        "earphone",
+        "earphones",
+        "headset"
+      ],
+      "codes": [
+        "8518.30"
+      ]
+    },
+    {
+      "keywords": [
+        "microphone",
+        "mic"
+      ],
+      "codes": [
+        "8518.10"
+      ]
+    },
+    {
+      "keywords": [
+        "amplifier"
+      ],
+      "codes": [
+        "8518.40"
+      ]
+    },
+    {
+      "keywords": [
+        "charger",
+        "chargers",
+        "charging",
+        "power adapter",
+        "power supply",
+        "wall adapter"
+      ],
+      "codes": [
+        "8504.40"
+      ]
+    },
+    {
+      "keywords": [
+        "power bank",
+        "battery pack",
+        "lithium battery",
+        "lithium-ion battery",
+        "battery"
+      ],
+      "codes": [
+        "8507.60.00"
+      ]
+    },
+    {
+      "keywords": [
+        "smartphone",
+        "phone",
+        "cell phone",
+        "mobile phone"
+      ],
+      "codes": [
+        "8517.13.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "smartwatch",
+        "smart watch",
+        "fitness tracker",
+        "router",
+        "modem"
+      ],
+      "codes": [
+        "8517.62.00"
+      ]
+    },
+    {
+      "keywords": [
+        "laptop",
+        "notebook computer"
+      ],
+      "codes": [
+        "8471.30.01.00"
+      ]
+    },
+    {
+      "keywords": [
+        "keyboard",
+        "mouse"
+      ],
+      "codes": [
+        "8471.60"
+      ]
+    },
+    {
+      "keywords": [
+        "camera",
+        "webcam",
+        "action camera"
+      ],
+      "codes": [
+        "8525.89"
+      ]
+    },
+    {
+      "keywords": [
+        "tv",
+        "television",
+        "monitor",
+        "projector"
+      ],
+      "codes": [
+        "8528"
+      ]
+    },
+    {
+      "keywords": [
+        "cable",
+        "usb cable",
+        "charging cable"
+      ],
+      "codes": [
+        "8544.42"
+      ]
+    },
+    {
+      "keywords": [
+        "drone"
+      ],
+      "codes": [
+        "8806"
+      ]
+    },
+    {
+      "keywords": [
+        "watch",
+        "wrist watch",
+        "wristwatch"
+      ],
+      "codes": [
+        "9102"
+      ]
+    },
+    {
+      "keywords": [
+        "clock",
+        "alarm clock"
+      ],
+      "codes": [
+        "9105"
+      ]
+    },
+    {
+      "keywords": [
+        "record player",
+        "turntable",
+        "music player"
+      ],
+      "codes": [
+        "8519"
+      ]
+    },
+    {
+      "keywords": [
+        "game console",
+        "video game console",
+        "gaming console"
+      ],
+      "codes": [
+        "9504.50.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "toy",
+        "toys",
+        "doll",
+        "dolls",
+        "puzzle",
+        "puzzles",
+        "building blocks",
+        "blocks",
+        "plush",
+        "stuffed animal",
+        "scooter",
+        "tricycle"
+      ],
+      "codes": [
+        "9503.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "stroller",
+        "strollers",
+        "pram",
+        "baby carriage"
+      ],
+      "codes": [
+        "8715.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "car seat",
+        "car seats",
+        "booster seat"
+      ],
+      "codes": [
+        "9401.20.00.00"
+      ]
+    },
+    {
+      "keywords": [
+        "rain boot",
+        "rain boots",
+        "rainboots",
+        "wellies",
+        "waterproof boots",
+        "rubber boots"
+      ],
+      "codes": [
+        "6401.92",
+        "6401.99"
+      ]
+    },
+    {
+      "keywords": [
+        "sandals",
+        "rubber shoes",
+        "plastic shoes",
+        "clogs"
+      ],
+      "codes": [
+        "6402"
+      ]
+    },
+    {
+      "keywords": [
+        "baby clothes",
+        "babies clothes",
+        "onesie",
+        "onesies",
+        "bodysuit",
+        "romper",
+        "baby garment"
+      ],
+      "codes": [
+        "6111",
+        "6209"
+      ]
+    }
+  ]
+}

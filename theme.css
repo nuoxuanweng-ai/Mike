@@ -54,9 +54,15 @@
   /* ---- Sample pages (tariff notices, plans, forecast) ---- */
   --sample: #8A5A14;          /* "Sample / illustrative data" tag text */
   --sample-bg: #F3EBDD;
+  /* Chart series. #2563A8 + #2F8F5B pass the colour-blind and contrast checks on --bg
+     (dataviz validate_palette.js); the deeper brand blue/teal read as grey and too alike. */
+  --chart-1: #2563A8;
+  --chart-2: #2F8F5B;
   --chart-history: #8A9199;
-  --chart-keep: #2F4B6E;
-  --chart-raise: #1F5E5B;
+  --chart-keep: var(--chart-1);
+  --chart-raise: var(--chart-2);
+  --chart-grid: #E6E3DB;      /* one step off the page: hairline gridlines */
+  --chart-zone: #EFECE4;      /* forecast shading */
   --danger: #A33A2B;
 
   /* ---- Type ---- */

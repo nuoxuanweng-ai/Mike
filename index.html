@@ -33,6 +33,7 @@
     <nav aria-label="Pages">
       <ul class="menu-list">
         <li><a href="#/">Search</a></li>
+        <li><a href="#/dashboard">Dashboard</a></li>
         <li><a href="#/about">About</a></li>
         <li><a href="#/how-it-works">How it works</a></li>
         <li><a href="#/contact">Contact</a></li>
@@ -57,7 +58,7 @@
         <label for="home-q" class="search-label">What are you importing?</label>
         <div class="search-field">
           <input id="home-q" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="e.g., Bluetooth speakers, kids' rain boots, phone chargers"
+                 placeholder="Product name or HTS code, e.g., Bluetooth speaker or 8518.22"
                  aria-describedby="home-hint">
           <button type="submit" class="search-submit" aria-label="Search">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -94,6 +95,12 @@
 
   <!-- ===================== Results ===================== -->
   <section id="results-view" class="view" hidden aria-labelledby="results-heading"></section>
+
+  <!-- ===================== HTS code results ===================== -->
+  <section id="hts-view" class="view" hidden aria-labelledby="hts-heading"></section>
+
+  <!-- ===================== Dashboard ===================== -->
+  <section id="dashboard-view" class="view" hidden aria-labelledby="dash-heading"></section>
 
   <!-- ===================== Sample products list ===================== -->
   <section id="samples-view" class="view" hidden></section>
@@ -134,6 +141,13 @@
 <script src="more-products.js"></script>
 <script src="forecast.js"></script>
 <script src="classify.js"></script>
+<script src="hts.js"></script>
+<script src="dashboard/data.js"></script>
+<script src="dashboard/sample-company.js"></script>
+<script src="dashboard/forecast-model.js"></script>
+<script src="dashboard/plans.js"></script>
+<script src="dashboard/charts.js"></script>
+<script src="dashboard/dashboard.js"></script>
 <script src="app.js"></script>
 <script src="landing.js"></script>
 </body>

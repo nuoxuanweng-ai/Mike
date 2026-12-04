@@ -1,12 +1,21 @@
 {
-  "_about": "Filter categories. The order here is the order on screen. 'group' puts a small heading over related chips. 'keywords' feed the simple matcher in classify.js (single words or short phrases, lower case). 'sampleProducts' lists ids of the illustrative product pages linked at the bottom of results. Accent colours live in theme.css as --accent-<id>, --accent-<id>-ink and --accent-<id>-fill.",
+  "_about": "Filter categories. The order here is the order on screen. 'group' puts a small heading over related chips. 'keywords' feed the simple matcher in classify.js (single words or short phrases, lower case). 'sampleProducts' lists ids of the illustrative product pages linked at the bottom of results. Accent colours live in theme.css as --accent-<id>, --accent-<id>-ink and --accent-<id>-fill. 'htsHeadings' links HTS headings (from content/hts.json) to the category; 'condition', when set, says when the category's rules apply to that heading.",
   "categories": [
     {
       "id": "using-landit",
       "label": "Using Landit",
       "group": "Guides",
       "blurb": "How the platform works, what it covers and doesn't, and how to read results.",
-      "keywords": ["landit", "how does this work", "how it works", "what do you cover", "coverage", "read results", "results", "help"],
+      "keywords": [
+        "landit",
+        "how does this work",
+        "how it works",
+        "what do you cover",
+        "coverage",
+        "read results",
+        "results",
+        "help"
+      ],
       "sampleProducts": []
     },
     {
@@ -14,24 +23,231 @@
       "label": "Import & Export Basics",
       "group": "Guides",
       "blurb": "HTS codes, duties, customs entry, brokers, the importer of record and origin marking.",
-      "keywords": ["import", "importing", "export", "exporting", "hts", "harmonized", "tariff", "tariffs", "duty", "duties", "customs", "broker", "brokers", "entry", "bond", "importer of record", "ior", "country of origin", "origin", "marking", "classification", "classify", "cbp", "section 301"],
-      "sampleProducts": ["mug", "tshirt", "bottle", "greentea", "oliveoil", "ibuprofen", "vitamind"]
+      "keywords": [
+        "import",
+        "importing",
+        "export",
+        "exporting",
+        "hts",
+        "harmonized",
+        "tariff",
+        "tariffs",
+        "duty",
+        "duties",
+        "customs",
+        "broker",
+        "brokers",
+        "entry",
+        "bond",
+        "importer of record",
+        "ior",
+        "country of origin",
+        "origin",
+        "marking",
+        "classification",
+        "classify",
+        "cbp",
+        "section 301"
+      ],
+      "sampleProducts": [
+        "mug",
+        "tshirt",
+        "bottle",
+        "greentea",
+        "oliveoil",
+        "ibuprofen",
+        "vitamind"
+      ]
     },
     {
       "id": "consumer-electronics",
       "label": "Consumer Electronics",
       "group": "Highly regulated products",
       "blurb": "Anything that plugs in, charges, or sends a wireless signal.",
-      "keywords": ["electronic", "electronics", "bluetooth", "wifi", "wi-fi", "wireless", "speaker", "headphone", "headphones", "earbud", "earbuds", "earphone", "charger", "charging", "power bank", "power supply", "adapter", "battery", "batteries", "lithium", "usb", "cable", "phone", "smartphone", "tablet", "laptop", "computer", "keyboard", "mouse", "monitor", "tv", "television", "camera", "webcam", "drone", "router", "smart watch", "smartwatch", "fitness tracker", "alarm clock", "radio", "remote control", "gaming", "console", "led", "smart home", "e-reader", "projector", "microphone"],
-      "sampleProducts": ["earbuds", "powerbank", "smartwatch", "clock"]
+      "keywords": [
+        "electronic",
+        "electronics",
+        "bluetooth",
+        "wifi",
+        "wi-fi",
+        "wireless",
+        "speaker",
+        "headphone",
+        "headphones",
+        "earbud",
+        "earbuds",
+        "earphone",
+        "charger",
+        "charging",
+        "power bank",
+        "power supply",
+        "adapter",
+        "battery",
+        "batteries",
+        "lithium",
+        "usb",
+        "cable",
+        "phone",
+        "smartphone",
+        "tablet",
+        "laptop",
+        "computer",
+        "keyboard",
+        "mouse",
+        "monitor",
+        "tv",
+        "television",
+        "camera",
+        "webcam",
+        "drone",
+        "router",
+        "smart watch",
+        "smartwatch",
+        "fitness tracker",
+        "alarm clock",
+        "radio",
+        "remote control",
+        "gaming",
+        "console",
+        "led",
+        "smart home",
+        "e-reader",
+        "projector",
+        "microphone"
+      ],
+      "sampleProducts": [
+        "earbuds",
+        "powerbank",
+        "smartwatch",
+        "clock"
+      ],
+      "htsHeadings": [
+        {
+          "heading": "8504.40"
+        },
+        {
+          "heading": "8507.60"
+        },
+        {
+          "heading": "8517.13"
+        },
+        {
+          "heading": "8517.62"
+        },
+        {
+          "heading": "8518"
+        },
+        {
+          "heading": "8519"
+        },
+        {
+          "heading": "8471.30"
+        },
+        {
+          "heading": "8471.60"
+        },
+        {
+          "heading": "8525.89"
+        },
+        {
+          "heading": "8528"
+        },
+        {
+          "heading": "8544.42"
+        },
+        {
+          "heading": "8806"
+        },
+        {
+          "heading": "9102"
+        },
+        {
+          "heading": "9105"
+        },
+        {
+          "heading": "9504.50"
+        }
+      ]
     },
     {
       "id": "childrens-products",
       "label": "Children's Products",
       "group": "Highly regulated products",
       "blurb": "Products designed or intended mainly for children 12 or younger.",
-      "keywords": ["kid", "kids", "child", "children", "childrens", "baby", "babies", "infant", "infants", "toddler", "toddlers", "toy", "toys", "crib", "stroller", "pacifier", "teether", "teething", "rattle", "bib", "onesie", "nursery", "high chair", "car seat", "doll", "dolls", "plush", "stuffed animal", "building blocks", "blocks", "puzzle", "boys", "girls", "youth", "sleepwear"],
-      "sampleProducts": ["toyblocks"]
+      "keywords": [
+        "kid",
+        "kids",
+        "child",
+        "children",
+        "childrens",
+        "baby",
+        "babies",
+        "infant",
+        "infants",
+        "toddler",
+        "toddlers",
+        "toy",
+        "toys",
+        "crib",
+        "stroller",
+        "pacifier",
+        "teether",
+        "teething",
+        "rattle",
+        "bib",
+        "onesie",
+        "nursery",
+        "high chair",
+        "car seat",
+        "doll",
+        "dolls",
+        "plush",
+        "stuffed animal",
+        "building blocks",
+        "blocks",
+        "puzzle",
+        "boys",
+        "girls",
+        "youth",
+        "sleepwear"
+      ],
+      "sampleProducts": [
+        "toyblocks"
+      ],
+      "htsHeadings": [
+        {
+          "heading": "9503",
+          "condition": "Most toys are designed for children 12 or younger, which makes them children's products."
+        },
+        {
+          "heading": "9504.50",
+          "condition": "Applies if the console is designed or intended primarily for children 12 or younger."
+        },
+        {
+          "heading": "8715",
+          "condition": "Baby carriages and strollers are made for young children."
+        },
+        {
+          "heading": "6401",
+          "condition": "Applies if the footwear is designed or intended primarily for children 12 or younger."
+        },
+        {
+          "heading": "6402",
+          "condition": "Applies if the footwear is designed or intended primarily for children 12 or younger."
+        },
+        {
+          "heading": "6111",
+          "condition": "Babies' garments are made for young children."
+        },
+        {
+          "heading": "6209",
+          "condition": "Babies' garments are made for young children."
+        },
+        {
+          "heading": "9401.20",
+          "condition": "Applies to child car seats, not to other vehicle seats in this heading."
+        }
+      ]
     }
   ]
 }

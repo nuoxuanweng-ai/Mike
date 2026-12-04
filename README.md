@@ -25,6 +25,16 @@ Then open http://localhost:3000. It must be served (not opened as a file) becaus
 | `classify.js` | Matches a search to categories. Swap in a smarter classifier here. |
 | `landing.js` | Landing page, menu, filters, results, simple pages. |
 | `app.js`, `forecast.js`, `sample-data.js`, `more-products.js` | Illustrative sample product pages: tariff notice, plans, forecast. |
+| `hts.js` | HTS code detection, lookup and rate inheritance (4, 6, 8 or 10 digits, dots optional). |
+| `content/hts.json` | Official USITC HTS lines for the headings Landit covers. Generated, don't edit by hand. |
+| `content/hts-suggestions.json` | Landit's keyword hints from product names to likely codes. Suggestions, not official classifications. |
+| `scripts/fetch-hts.py` | Refreshes `content/hts.json` from the USITC HTS REST API. |
+| `dashboard/data.js` | CSV template, parsing, and browser storage (localStorage). |
+| `dashboard/sample-company.js` | The fictional sample company (8 SKUs, 30 months). |
+| `dashboard/forecast-model.js` | Forecast: trend plus seasonality, and the "with changes" scenario. Swap in a better model here. |
+| `dashboard/plans.js` | Exposure, impact math and action plans. |
+| `dashboard/charts.js` | Accessible SVG line and bar charts with tooltips, text summaries and data tables. |
+| `dashboard/dashboard.js` | The `#/dashboard` page and its five views. |
 | `assets/fonts/` | Self-hosted Cormorant Garamond and Inter (SIL Open Font License). |
 
 ## Content rules
@@ -42,3 +52,19 @@ Then open http://localhost:3000. It must be served (not opened as a file) becaus
 ## Logo
 
 The wordmark is text in `index.html`. To use a file, put it at `assets/logo.svg` and follow the comment next to the wordmark.
+
+## HTS data
+
+Search accepts a product name or an HTS code. Codes come from `content/hts.json`, a local copy of the official USITC Harmonized Tariff Schedule for the covered headings. The file records its release and fetch date. To refresh it:
+
+```
+python3 scripts/fetch-hts.py
+```
+
+To cover more headings, add them to `HEADINGS` in that script and to `htsHeadings` in `content/categories.json`. Never type a rate by hand: a code with no official rate shows "Rate not verified". Section 301 and other Chapter 99 duties are not checked per code yet (TODO: verify).
+
+## Dashboard and your data
+
+`#/dashboard` takes a CSV of monthly sales per SKU (download the template from the page) or a fictional sample company. The data stays in the browser's localStorage under `landit.dashboard.v1` (what-if changes under `landit.scenarios.v1`). Nothing is sent to a server. "Remove my data" clears both keys.
+
+The tariff changes in the exposure, forecast and plans views are either sample scenarios from the illustrative product pages (labelled "Sample scenario, not a real rule change") or what-ifs the user types in. Plans are suggestions based on the user's data, not legal or financial advice.

@@ -1,0 +1,8025 @@
+{
+ "_about": "Official US Harmonized Tariff Schedule lines, copied word for word from the USITC HTS export (hts.usitc.gov/reststop). Do not edit by hand: re-run scripts/fetch-hts.py. Rates are shown exactly as published. Additional duties not referenced in these lines (for example country-specific Chapter 99 measures) are NOT included.",
+ "source": {
+  "label": "Harmonized Tariff Schedule of the United States, USITC",
+  "url": "https://hts.usitc.gov/",
+  "release": "2026HTSRev23",
+  "releaseTitle": "Revision 23 (2026)",
+  "releaseStart": "11/10/2026",
+  "fetched": "2026-12-03"
+ },
+ "heading4": {
+  "8504": {
+   "code": "8504",
+   "indent": 0,
+   "description": "Electrical transformers, static converters (for example, rectifiers) and inductors; parts thereof:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8507": {
+   "code": "8507",
+   "indent": 0,
+   "description": "Electric storage batteries, including separators therefor, whether or not rectangular (including square); parts thereof:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8517": {
+   "code": "8517",
+   "indent": 0,
+   "description": "Telephone sets, including smartphones and other telephones for cellular networks or for other wireless networks; other apparatus for the transmission or reception of voice, images or other data, including apparatus for communication in a wired or wireless network (such as a local or wide area network), other than transmission or reception apparatus of heading 8443, 8525, 8527 or 8528; parts thereof:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8518": {
+   "code": "8518",
+   "indent": 0,
+   "description": "Microphones and stands therefor; loudspeakers, whether or not mounted in their enclosures; headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers; audio-frequency electric amplifiers; electric sound amplifier sets; parts thereof:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8519": {
+   "code": "8519",
+   "indent": 0,
+   "description": "Sound recording or reproducing apparatus:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8471": {
+   "code": "8471",
+   "indent": 0,
+   "description": "Automatic data processing machines and units thereof; magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8525": {
+   "code": "8525",
+   "indent": 0,
+   "description": "Transmission apparatus for radio-broadcasting or television, whether or not incorporating reception apparatus or sound recording or reproducing apparatus; television cameras, digital cameras and video camera recorders:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8528": {
+   "code": "8528",
+   "indent": 0,
+   "description": "Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8544": {
+   "code": "8544",
+   "indent": 0,
+   "description": "Insulated (including enameled or anodized) wire, cable (including coaxial cable) and other insulated electric conductors, whether or not fitted with connectors; optical fiber cables, made up of individually sheathed fibers, whether or not assembled with electric conductors or fitted with connectors:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "8806": {
+   "code": "8806",
+   "indent": 0,
+   "description": "Unmanned aircraft:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "9102": {
+   "code": "9102",
+   "indent": 0,
+   "description": "Wrist watches, pocket watches and other watches, including stop watches, other than those of heading 9101:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "9105": {
+   "code": "9105",
+   "indent": 0,
+   "description": "Other clocks:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "9504": {
+   "code": "9504",
+   "indent": 0,
+   "description": "Video game consoles and machines, table or parlor games, including pinball machines, billiards, special tables for casino games and automatic bowling equipment, amusement machines operated by coins, banknotes, bank cards, tokens or by any other means of payment:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "6401": {
+   "code": "6401",
+   "indent": 0,
+   "description": "Waterproof footwear with outer soles and uppers of rubber or plastics, the uppers of which are neither fixed to the sole nor assembled by stitching, riveting, nailing, screwing, plugging or similar processes:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "6402": {
+   "code": "6402",
+   "indent": 0,
+   "description": "Other footwear with outer soles and uppers of rubber or plastics:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "6111": {
+   "code": "6111",
+   "indent": 0,
+   "description": "Babies' garments and clothing accessories, knitted or crocheted:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "6209": {
+   "code": "6209",
+   "indent": 0,
+   "description": "Babies' garments and clothing accessories:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  },
+  "9401": {
+   "code": "9401",
+   "indent": 0,
+   "description": "Seats (other than those of heading 9402), whether or not convertible into beds, and parts thereof:",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": []
+  }
+ },
+ "headings": [
+  {
+   "heading": "8504.40",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8504.40",
+     "indent": 1,
+     "description": "Static converters:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.40.00",
+     "indent": 2,
+     "description": "Speed drive controllers for electric motors",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Power supplies for automatic data processing machines or units thereof of heading 8471; power supplies for goods of subheading 8443.31 or 8443.32; power supplies for monitors of subheading 8528.42 or 8528.52 or projectors of subheading 8528.62:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.60",
+     "indent": 3,
+     "description": "Suitable for physical incorporation into automatic data processing machines or units thereof of heading 8471",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.60.01",
+     "indent": 4,
+     "description": "With a power output not exceeding 50 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.60.07",
+     "indent": 4,
+     "description": "With a power output exceeding 50 W but not exceeding 150 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.60.12",
+     "indent": 4,
+     "description": "With a power output exceeding 150 W but not exceeding 500 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.60.18",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.70",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.70.01",
+     "indent": 4,
+     "description": "With a power output not exceeding 50 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.70.07",
+     "indent": 4,
+     "description": "With a power output exceeding 50 W but not exceeding 150 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.70.12",
+     "indent": 4,
+     "description": "With a power output exceeding 150 W but not exceeding 500 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.70.18",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.85.00",
+     "indent": 2,
+     "description": "For telecommunication apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95",
+     "indent": 2,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Rectifiers and rectifying apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Power supplies:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.10",
+     "indent": 5,
+     "description": "With a power output not exceeding 50 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.20",
+     "indent": 5,
+     "description": "With a power output exceeding 50 W but not exceeding 150 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.30",
+     "indent": 5,
+     "description": "With a power output exceeding 150 W but not exceeding 500 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.40",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.50",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Inverters:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.71",
+     "indent": 4,
+     "description": "Of a capacity not exceeding 200 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.73",
+     "indent": 4,
+     "description": "Of a capacity exceeding 200 W but not exceeding 650 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.75",
+     "indent": 4,
+     "description": "Of a capacity exceeding 650 W but not exceeding 20,000 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.77",
+     "indent": 4,
+     "description": "Of a capacity exceeding 20,000 W but not exceeding 125,000 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.78",
+     "indent": 4,
+     "description": "Of a capacity exceeding 125,000 W but not exceeding 1,000,000 W",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.79",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8504.40.95.80",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8507.60",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8507.60.00",
+     "indent": 1,
+     "description": "Lithium-ion batteries",
+     "units": [],
+     "general": "3.4%",
+     "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "40%",
+     "footnotes": []
+    },
+    {
+     "code": "8507.60.00.10",
+     "indent": 2,
+     "description": "Of a kind used as the primary source of electrical power for electrically powered vehicles of subheadings 8703.40, 8703.50, 8703.60, 8703.70 or 8703.80",
+     "units": [
+      "No.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8507.60.00.30",
+     "indent": 3,
+     "description": "Battery energy storage systems fully encased within a housing, as described in statistical note 2 to this chapter",
+     "units": [
+      "No.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8507.60.00.90",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8517.13",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8517.13.00.00",
+     "indent": 2,
+     "description": "Smartphones",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8517.62",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8517.62.00",
+     "indent": 2,
+     "description": "Machines for the reception, conversion and transmission or regeneration of voice, images or other data, including switching and routing apparatus",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8517.62.00.10",
+     "indent": 3,
+     "description": "Modems, of a kind used with data processing machines of heading 8471",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8517.62.00.20",
+     "indent": 3,
+     "description": "Switching and routing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8517.62.00.90",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8518",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8518",
+     "indent": 0,
+     "description": "Microphones and stands therefor; loudspeakers, whether or not mounted in their enclosures; headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers; audio-frequency electric amplifiers; electric sound amplifier sets; parts thereof:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.10",
+     "indent": 1,
+     "description": "Microphones and stands therefor:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.10.40.00",
+     "indent": 2,
+     "description": "Microphones having a frequency range of 300 Hz to 3.4 kHz with a diameter of not exceeding 10 mm and a height not exceeding 3 mm, for telecommunication use",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.10.80",
+     "indent": 2,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.10.80.30",
+     "indent": 3,
+     "description": "Microphones",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.10.80.40",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Loudspeakers, whether or not mounted in their enclosures:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.21.00.00",
+     "indent": 2,
+     "description": "Single loudspeakers, mounted in their enclosures",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.22.00.00",
+     "indent": 2,
+     "description": "Multiple loudspeakers, mounted in the same enclosure",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.29",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.29.40.00",
+     "indent": 3,
+     "description": "Without housing, having a frequency range of 300 Hz to 3.4 kHz with a diameter of not exceeding 50 mm, for telecommunication use",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.29.80.00",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.30",
+     "indent": 1,
+     "description": "Headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.30.10.00",
+     "indent": 2,
+     "description": "Line telephone handsets",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.30.20.00",
+     "indent": 2,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.40",
+     "indent": 1,
+     "description": "Audio-frequency electric amplifiers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.40.10.00",
+     "indent": 2,
+     "description": "For use as repeaters in line telephony",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.40.20.00",
+     "indent": 2,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.50.00.00",
+     "indent": 1,
+     "description": "Electric sound amplifier sets",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.90",
+     "indent": 1,
+     "description": "Parts:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Of line telephone handsets of subheading 8518.30.10; of repeaters of subheading 8518.40.10:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.90.20.00",
+     "indent": 3,
+     "description": "Printed circuit assemblies of line telephone handsets; parts of repeaters",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.90.41.00",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8518.90.60.00",
+     "indent": 3,
+     "description": "Printed circuit assemblies of the articles of subheading 8518.10.40 or 8518.29.40",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8518.90.81.00",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8519",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8519",
+     "indent": 0,
+     "description": "Sound recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.20.00.00",
+     "indent": 1,
+     "description": "Apparatus operated by coins, banknotes, bank cards, tokens or by other means of payment",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.30",
+     "indent": 1,
+     "description": "Turntables (record-decks):",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.30.10.00",
+     "indent": 2,
+     "description": "With automatic record changing mechanism",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.30.20.00",
+     "indent": 2,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81",
+     "indent": 2,
+     "description": "Using magnetic, optical or semiconductor media:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Sound reproducing only:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.10.00",
+     "indent": 4,
+     "description": "Transcribing machines",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Cassette-type tape players:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.20.00",
+     "indent": 5,
+     "description": "Designed exclusively for motor- vehicle installation",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.25.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.30",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.30.10",
+     "indent": 5,
+     "description": "Optical disc (including compact disc) players",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.30.20",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.41",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.41.05",
+     "indent": 4,
+     "description": "Telephone answering machines",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.41.10",
+     "indent": 4,
+     "description": "Magnetic tape recorders incorporating sound reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.41.20",
+     "indent": 4,
+     "description": "Optical disc recorders",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.81.41.50",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.89",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Record players, other than those operated by coins, banknotes, bank cards, tokens or by other means of payment:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8519.89.10.00",
+     "indent": 4,
+     "description": "Without loudspeaker",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.89.20.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8519.89.30.00",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8471.30",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8471.30.01.00",
+     "indent": 1,
+     "description": "Portable automatic data processing machines, weighing not more than 10 kg, consisting of at least a central processing unit, a keyboard and a display",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8471.60",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8471.60",
+     "indent": 1,
+     "description": "Input or output units, whether or not containing storage units in the same housing:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.10",
+     "indent": 2,
+     "description": "Combined input/output units",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.10.10",
+     "indent": 3,
+     "description": "With cathode-ray tube (CRT)",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.10.50",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.20.00",
+     "indent": 3,
+     "description": "Keyboards",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.70.00",
+     "indent": 3,
+     "description": "Units suitable for physical incorporation into automatic data processing machines or units thereof",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.80.00",
+     "indent": 3,
+     "description": "Optical scanners and magnetic ink recognition devices",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.90",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.90.30",
+     "indent": 4,
+     "description": "Card key and magnetic media entry devices",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8471.60.90.50",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8525.89",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8525.89",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Television cameras:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.10.00",
+     "indent": 4,
+     "description": "Gyrostabilized television cameras",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.20.00",
+     "indent": 4,
+     "description": "Studio television cameras excluding shoulder-carried and other portable cameras",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.30.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.40.00",
+     "indent": 3,
+     "description": "Digital still image video cameras",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.50",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.50.30",
+     "indent": 4,
+     "description": "Camcorders",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8525.89.50.50",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8528",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8528",
+     "indent": 0,
+     "description": "Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Cathode-ray tube monitors:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.42.00.00",
+     "indent": 2,
+     "description": "Capable of directly connecting to and designed for use with an automatic data processing machine of heading 8471",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Color:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incomplete or unfinished (including assemblies consisting of the parts specified in subdivisions (a), (b), (c) and (e) in additional U.S. note 9 to this chapter plus a power supply), presented without a display device:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.05.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.10.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Non-high definition, having a single picture tube intended for direct viewing (non-projection type), with a video display diagonal not exceeding 35.56 cm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.15.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.20.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.25.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.30.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Non-high definition, having a single picture tube intended for direct viewing (non-projection type), with a video display diagonal exceeding 35.56 cm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.35.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.40.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Non-high definition, projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.45.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.50.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "High definition, non-projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.60.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.65.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "High definition, projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.70.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.75.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.49.80.00",
+     "indent": 3,
+     "description": "Black and white or other monochrome",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other monitors:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.52.00.00",
+     "indent": 2,
+     "description": "Capable of directly connecting to and designed for use with an automatic data processing machine of heading 8471",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Color:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incomplete or unfinished (including assemblies consisting of the parts specified in subdivisions (a), (b), (c) and (e) in additional U.S. note 9 to this chapter plus a power supply), presented without a display device:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.05.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.10.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With a flat panel screen:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.15.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.23.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.25.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.33",
+     "indent": 6,
+     "description": "Other",
+     "units": [],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.33.10",
+     "indent": 7,
+     "description": "Plasma-type",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.33.50",
+     "indent": 7,
+     "description": "LCD-type (direct view)",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.33.70",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.35.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.40.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.45.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.50.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.59.60.00",
+     "indent": 3,
+     "description": "Black and white or other monochrome",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Projectors:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.62.00.00",
+     "indent": 2,
+     "description": "Capable of directly connecting to and designed for use with an automatic data processing machine of heading 8471",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Color:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incomplete or unfinished (including assemblies consisting of the parts specified in subdivisions (a), (b), (c) and (e) in additional U.S. note 9 to this chapter plus a power supply), presented without a display device:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.05.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.10.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Non-high definition, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.15.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.20.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "High definition, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.25.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.30.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With a flat panel screen:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.35.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.40.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.45.00",
+     "indent": 6,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.50.00",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.55.00",
+     "indent": 5,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.60.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.69.70.00",
+     "indent": 3,
+     "description": "Black and white or other monochrome",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71",
+     "indent": 2,
+     "description": "Not designed to incorporate a video display or screen:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71.10.00",
+     "indent": 3,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71.20.00",
+     "indent": 4,
+     "description": "Set top boxes which have a communications function",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71.30.00",
+     "indent": 4,
+     "description": "Printed circuit assemblies incorporating a tuner, of a kind used with data processing machines of heading 8471",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71.40.00",
+     "indent": 5,
+     "description": "Color",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.71.45.00",
+     "indent": 5,
+     "description": "Black and white or other monochrome",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72",
+     "indent": 2,
+     "description": "Other, color:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Incomplete or unfinished (including assemblies for television receivers consisting of all the parts specified in additional U.S. note 9 to this chapter plus a power supply), presented without a display device:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.04.00",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.08.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Non-high definition, having a single picture tube intended for direct viewing (non-projection type), with a video display diagonal not exceeding 35.56 cm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.12.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.16.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.20.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.24.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Non-high definition, having a single picture tube intended for direct viewing (non-projection type), with a video display diagonal exceeding 35.56 cm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.28.00",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.32.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Non-high definition, projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.36.00",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.40.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "High definition, non-projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.44.00",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.48.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "High definition, projection type, with a cathode-ray tube:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.52.00",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.56.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "With a flat panel screen:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.62.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.64",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "3.9%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "With a video display diagonal:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.64.20",
+     "indent": 7,
+     "description": "Not exceeding 75 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.64.30",
+     "indent": 7,
+     "description": "Exceeding 75 cm but not exceeding 88 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.64.40",
+     "indent": 7,
+     "description": "Exceeding 88 cm but not exceeding 113 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.64.60",
+     "indent": 7,
+     "description": "Exceeding 113 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.68.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "LCD-type (direct-view), with a video display diagonal:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72.20",
+     "indent": 7,
+     "description": "Not exceeding 75 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72.30",
+     "indent": 7,
+     "description": "Exceeding 75 cm but not exceeding 88 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72.40",
+     "indent": 7,
+     "description": "Exceeding 88 cm but not exceeding 113 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72.60",
+     "indent": 7,
+     "description": "Exceeding 113 cm",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.72.90",
+     "indent": 6,
+     "description": "Other, including plasma-type",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Incorporating video recording or reproducing apparatus:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.76.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.80.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "3.9%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.84.00",
+     "indent": 5,
+     "description": "With a video display diagonal not exceeding 34.29 cm",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.72.97.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8528.73.00.00",
+     "indent": 2,
+     "description": "Other, monochrome",
+     "units": [
+      "No."
+     ],
+     "general": "5%",
+     "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8544.42",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8544.42",
+     "indent": 2,
+     "description": "Fitted with connectors:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8544.42.10.00",
+     "indent": 3,
+     "description": "Fitted with modular telephone connectors",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8544.42.20.00",
+     "indent": 4,
+     "description": "Of a kind used for telecommunications",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8544.42.90",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      ""
+     ],
+     "general": "2.6%",
+     "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "8544.42.90.10",
+     "indent": 5,
+     "description": "Extension cords as defined in statistical note 7 to this chapter",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8544.42.90.90",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8806",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "8806",
+     "indent": 0,
+     "description": "Unmanned aircraft:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8806.10.00.00",
+     "indent": 1,
+     "description": "Designed for the carriage of passengers",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other, for remote-controlled flight only:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8806.21.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight not more than 250 g",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.22.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 250 g but not more than 7 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.23.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 7 kg but not more than 25 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.24.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 25 kg but not more than 150 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.29.00.00",
+     "indent": 2,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8806.91.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight not more than 250 g",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.92.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 250 g but not more than 7 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.93.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 7 kg but not more than 25 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.94.00.00",
+     "indent": 2,
+     "description": "With maximum take-off weight more than 25 kg but not more than 150 kg",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    },
+    {
+     "code": "8806.99.00.00",
+     "indent": 2,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "30%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "9102",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "9102",
+     "indent": 0,
+     "description": "Wrist watches, pocket watches and other watches, including stop watches, other than those of heading 9101:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Wrist watches, electrically operated, whether or not incorporating a stop watch facility:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.11",
+     "indent": 2,
+     "description": "With mechanical display only:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having no jewels or only one jewel in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.11.10",
+     "indent": 5,
+     "description": "With gold- or silver-plated case",
+     "units": [],
+     "general": "44¢ each + 6% on the case + 14% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$1.90 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.11.25",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "40¢ each + 8.5% on the case + 14% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.11.30",
+     "indent": 5,
+     "description": "With gold- or silver-plated case",
+     "units": [],
+     "general": "44¢ each + 6% on the case + 2.8% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$1.90 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.11.45",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "40¢ each + 8.5% on the case + 2.8% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.11.50",
+     "indent": 5,
+     "description": "With gold- or silver-plated case",
+     "units": [],
+     "general": "80¢ each + 6% on the case + 14% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.90 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.11.65",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "76¢ each + 8.5% on the case + 14% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.11.70",
+     "indent": 5,
+     "description": "With gold- or silver-plated case",
+     "units": [],
+     "general": "80¢ each + 6% on the case + 2.8% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$2.90 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.11.95",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "76¢ each + 8.5% on the case + 2.8% on the strap, band or bracelet + 5.3% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.12",
+     "indent": 2,
+     "description": "With opto-electronic display only:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Straps, bands or bracelets entered with watches of subheading 9102.12.80 and classifiable therewith pursuant to additional U.S. note 2 to this chapter; all the foregoing whether or not attached to such watches at the time of entry:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.12.20.00",
+     "indent": 4,
+     "description": "Of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "9102.12.40.00",
+     "indent": 4,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "9102.12.80.00",
+     "indent": 3,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "9102.19",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having no jewels or only one jewel in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.19.20",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold-or silver-plated",
+     "units": [],
+     "general": "32¢ each + 4.8% on the case + 11% on the strap, band or bracelet + 4.2% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.19.40",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "32¢ each + 4.8% on the case + 2.2% on the strap, band or bracelet + 4.2% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.19.60",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold-or silver-plated",
+     "units": [],
+     "general": "57¢ each + 4.5% on the case + 10.6% on the strap, band or bracelet + 4% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 110% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.19.80",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "57¢ each + 4.5% on the case + 2.1% on the strap, band or bracelet + 4% on the battery",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 35% on the strap, band or bracelet + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other wrist watches, whether or not incorporating a stop watch facility:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.21",
+     "indent": 2,
+     "description": "With automatic winding:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having no jewels or only one jewel in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.21.10",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "75¢ each + 6% on the case + 14% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.21.25",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "75¢ each + 6% on the case + 2.8% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over one jewel but not over 17 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.21.30",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "$1.75 each + 4.8% on the case + 11.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$5.20 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.21.50",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "$1.75 each + 4.8% on the case + 2.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$5.20 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over 17 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.21.70",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "$1.53 each + 4.2% on the case + 9.8% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$10.95 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.21.90",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "$1.53 each + 4.2% on the case + 2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$10.95 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having no jewels or only one jewel in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.02.00",
+     "indent": 5,
+     "description": "Straps, bands or bracelets entered with watches of subheading 9102.29.04 and classifiable therewith pursuant to additional U.S. note 2 to this chapter; all the foregoing whether or not attached to such watches at the time of entry",
+     "units": [
+      "No."
+     ],
+     "general": "14%",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "110%",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.04",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "40¢ each + 6% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.10",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "40¢ each + 6% on the case + 2.8% on the strap, band or bracelet",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over one jewel but not over 7 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.15",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "58¢ each + 4.6% on the case + 10.6% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.20",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "56¢ each + 4.4% on the case + 2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over 7 but not over 17 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With movement valued not over $15 each:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "With movement measuring not over 15.2 mm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.25",
+     "indent": 6,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver- plated",
+     "units": [],
+     "general": "$2.19 each + 4.8% on the case + 11.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.30",
+     "indent": 6,
+     "description": "Other",
+     "units": [],
+     "general": "$2.19 each + 4.8% on the case + 2.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "With movement measuring over 15.2 mm:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.35",
+     "indent": 6,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver- plated",
+     "units": [],
+     "general": "$1.61 each + 4.2% on the case + 9.8% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.40",
+     "indent": 6,
+     "description": "Other",
+     "units": [],
+     "general": "$1.83 each + 4.8% on the case + 2.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "With movement valued over $15 each:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.45",
+     "indent": 5,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold- or silver-plated",
+     "units": [],
+     "general": "93¢ each + 4.8% on the case + 11.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.50",
+     "indent": 5,
+     "description": "Other",
+     "units": [],
+     "general": "93¢ each + 4.8% on the case + 2.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over 17 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.29.55",
+     "indent": 4,
+     "description": "With strap, band or bracelet of textile material or of base metal, whether or not gold-or silver-plated",
+     "units": [],
+     "general": "$1.55 each + 4.2% on the case + 9.9% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$10.95 each + 45% on the case + 110% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.29.60",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "$1.75 each + 4.8% on the case + 2.2% on the strap, band or bracelet",
+     "special": "Free (AU,BH, CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$10.95 each + 45% on the case + 35% on the strap, band or bracelet",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.91",
+     "indent": 2,
+     "description": "Electrically operated:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.91.20",
+     "indent": 3,
+     "description": "With opto-electronic display only",
+     "units": [],
+     "general": "3.9% on the movement and case + 5.3% on the battery",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.91.40",
+     "indent": 4,
+     "description": "Having no jewels or only one jewel in the movement",
+     "units": [],
+     "general": "40¢ each + 6% on the case + 5.3% on the battery",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.91.80",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "76¢ each + 6% on the case + 5.3% on the battery",
+     "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P, PA,PE,R,S,SG)",
+     "other": "$2.70 each + 45% on the case + 35% on thebattery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.99",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.99.20",
+     "indent": 3,
+     "description": "Having no jewels or not over 7 jewels in the movement",
+     "units": [],
+     "general": "20¢ each + 3% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.70 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having over 7 but not over 17 jewels in the movement:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9102.99.40",
+     "indent": 4,
+     "description": "With movement valued not over $15 each",
+     "units": [],
+     "general": "92¢ each + 3% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.99.60",
+     "indent": 4,
+     "description": "With movement valued over $15 each",
+     "units": [],
+     "general": "$1.16 each + 6% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$4.20 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9102.99.80",
+     "indent": 3,
+     "description": "Having over 17 jewels in the movement",
+     "units": [],
+     "general": "$2.19 each + 6% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$10.95 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "9105",
+   "category": "consumer-electronics",
+   "rows": [
+    {
+     "code": "9105",
+     "indent": 0,
+     "description": "Other clocks:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Alarm clocks:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.11",
+     "indent": 2,
+     "description": "Electrically operated:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.11.40",
+     "indent": 3,
+     "description": "With opto-electronic display only",
+     "units": [],
+     "general": "3.9% on the movement and case + 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.11.80",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "30¢ each + 6.9% on the case + 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "75¢ each + 45% on the case + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.19",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "With movement measuring not over 50 mm in width or diameter:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.19.10",
+     "indent": 4,
+     "description": "Not constructed or designed to operate for over 47 hours without rewinding",
+     "units": [],
+     "general": "30¢ each + 6.9% on the case",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "75¢ each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Constructed or designed to operate for over 47 hours without rewinding:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.19.20",
+     "indent": 5,
+     "description": "Having no jewels or only one jewel",
+     "units": [],
+     "general": "60¢ each + 6.9% on the case",
+     "special": "Free (A+,AU,BH,CL,CO,D,E, IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "$1.75 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.19.30",
+     "indent": 5,
+     "description": "Having over one jewel",
+     "units": [],
+     "general": "43¢ each + 2.8¢/jewel over 7 + 3.7% on the case",
+     "special": "Free (A+,AU,BH,CL,CO,D,E, IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "$2.25 each + 15¢/jewel over 7 + 60% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.19.40.00",
+     "indent": 4,
+     "description": "Valued not over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "15¢ each + 6.4%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "$1.50 each + 65%",
+     "footnotes": []
+    },
+    {
+     "code": "9105.19.50.00",
+     "indent": 4,
+     "description": "Valued over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "23¢ each + 3.2%",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$4.50 each + 65%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Wall clocks:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.21",
+     "indent": 2,
+     "description": "Electrically operated:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.21.40",
+     "indent": 3,
+     "description": "With opto-electronic display only",
+     "units": [],
+     "general": "3.9% on the movement and case+ 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.21.80",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "30¢ each + 6.9% on the case + 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "75¢ each + 45% on the case + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.29",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "With movement measuring not over 50 mm in width or diameter:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.29.10",
+     "indent": 4,
+     "description": "Not constructed or designed to operate for over 47 hours without rewinding",
+     "units": [],
+     "general": "20¢ each + 4.6% on the case",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "75¢ each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Constructed or designed to operate for over 47 hours without rewinding:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.29.20",
+     "indent": 5,
+     "description": "Having no jewels or only one jewel",
+     "units": [],
+     "general": "40¢ each + 4.6% on the case",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$1.75 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.29.30",
+     "indent": 5,
+     "description": "Having over one jewel",
+     "units": [],
+     "general": "57¢ each + 3.7¢/jewel over 7 + 4.9% on the case",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$2.25 each + 15¢/jewel over 7 + 60% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.29.40.00",
+     "indent": 4,
+     "description": "Valued not over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "15¢ each + 6.4%",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "$1.50 each + 65%",
+     "footnotes": []
+    },
+    {
+     "code": "9105.29.50.00",
+     "indent": 4,
+     "description": "Valued over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "30¢ each + 4.3%",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$4.50 each + 65%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.91",
+     "indent": 2,
+     "description": "Electrically operated:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.91.40",
+     "indent": 3,
+     "description": "With opto-electronic display only",
+     "units": [],
+     "general": "3.9% on the movement and case+ 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.91.80",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "30¢ each + 6.9% on the case + 5.3% on the battery",
+     "special": "Free (A+,AU,BH,CL,CO,D,E, IL,JO,KR,MA,OM,P, PA,PE,S,SG)",
+     "other": "75¢ each + 45% on the case + 35% on the battery",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.99",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.99.10.00",
+     "indent": 3,
+     "description": "Standard marine chronometers having spring-detent escapements",
+     "units": [
+      "No.",
+      "Jwls."
+     ],
+     "general": "17¢ each + 2.5% + 1¢/jewel",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "$4.50 each + 65% + 25¢/jewel",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other, with movement measuring not over 50 mm in width or diameter:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.99.20",
+     "indent": 4,
+     "description": "Not constructed or designed to operate for over 47 hours without rewinding",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "75¢ each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Constructed or designed to operate for over 47 hours without rewinding:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.99.30",
+     "indent": 5,
+     "description": "Having no jewels or only one jewel",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "$1.75 each + 45% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "9105.99.40",
+     "indent": 5,
+     "description": "Having over one jewel",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "$2.25 each + 15¢/jewel over 7 + 60% on the case",
+     "footnotes": [
+      "See statistical note 1 to this chapter."
+     ]
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9105.99.50.00",
+     "indent": 4,
+     "description": "Valued not over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "7.5¢ each + 3.2%",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$1.50 each + 65%",
+     "footnotes": []
+    },
+    {
+     "code": "9105.99.60.00",
+     "indent": 4,
+     "description": "Valued over $5 each",
+     "units": [
+      "No."
+     ],
+     "general": "23¢ each + 3.2%",
+     "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+     "other": "$4.50 each + 65%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "9503",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "9503.00.00",
+     "indent": 0,
+     "description": "Tricycles, scooters, pedal cars and similar wheeled toys; dollsʼ carriages; dolls, other toys; reduced-scale (“scaleˮ) models and similar recreational models, working or not; puzzles of all kinds; parts and accessories thereof",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "70%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "“Childrenʼs productsˮ as defined in 15 U.S.C. § 2052:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Inflatable toy balls, balloons and punchballs, of rubber:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Labeled or determined by importer as intended for use by persons:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9503.00.00.11",
+     "indent": 4,
+     "description": "Under 3 years of age",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9503.00.00.13",
+     "indent": 4,
+     "description": "3 to 12 years of age",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Labeled or determined by importer as intended for use by persons:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9503.00.00.71",
+     "indent": 4,
+     "description": "Under 3 years of age",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9503.00.00.73",
+     "indent": 4,
+     "description": "3 to 12 years of age",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "9503.00.00.90",
+     "indent": 1,
+     "description": "Other",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "9504.50",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "9504.50.00.00",
+     "indent": 1,
+     "description": "Video game consoles and machines, other than those of subheading 9504.30, and parts and accessories thereof",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "8715",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "8715.00.00",
+     "indent": 0,
+     "description": "Baby carriages (including strollers) and parts thereof",
+     "units": [],
+     "general": "4.4%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "45%",
+     "footnotes": []
+    },
+    {
+     "code": "8715.00.00.20",
+     "indent": 1,
+     "description": "Baby carriages (including strollers)",
+     "units": [
+      "No."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "8715.00.00.40",
+     "indent": 1,
+     "description": "Parts",
+     "units": [
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "6401",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "6401",
+     "indent": 0,
+     "description": "Waterproof footwear with outer soles and uppers of rubber or plastics, the uppers of which are neither fixed to the sole nor assembled by stitching, riveting, nailing, screwing, plugging or similar processes:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.10.00.00",
+     "indent": 1,
+     "description": "Footwear incorporating a protective metal toe-cap",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "75%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other footwear:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92",
+     "indent": 2,
+     "description": "Covering the ankle but not covering the knee:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92.30.00",
+     "indent": 3,
+     "description": "Ski-boots and snowboard boots",
+     "units": [
+      "prs."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92.60.00",
+     "indent": 4,
+     "description": "Having soles and uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is poly(vinyl chloride), whether or not supported or lined with poly(vinyl chloride) but not otherwise supported or lined",
+     "units": [
+      "prs."
+     ],
+     "general": "4.6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "25%",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92.90",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "75%",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92.90.30",
+     "indent": 5,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.92.90.60",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99.10.00",
+     "indent": 3,
+     "description": "Covering the knee",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "75%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99.30.00",
+     "indent": 5,
+     "description": "Designed for use without closures",
+     "units": [
+      "prs."
+     ],
+     "general": "25%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "50%",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99.60.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "75%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99.80.00",
+     "indent": 5,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics (except footwear having foxing or a foxing-like band applied or molded at the sole and overlapping the upper)",
+     "units": [
+      "prs."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6401.99.90.00",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "6402",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "6402",
+     "indent": 0,
+     "description": "Other footwear with outer soles and uppers of rubber or plastics:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Sports footwear:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.12.00.00",
+     "indent": 2,
+     "description": "Ski-boots, cross-country ski footwear and snowboard boots",
+     "units": [
+      "prs."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics (except footwear having foxing or a foxing-like band applied or molded at the sole and overlapping the upper and except footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather):",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.05",
+     "indent": 4,
+     "description": "Golf shoes",
+     "units": [],
+     "general": "6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.05.30",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.05.60",
+     "indent": 5,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.05.90",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.15",
+     "indent": 4,
+     "description": "Other",
+     "units": [],
+     "general": "5.1%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.15.20",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.15.41",
+     "indent": 5,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.15.61",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.30",
+     "indent": 4,
+     "description": "Valued not over $3/pair",
+     "units": [],
+     "general": "Free",
+     "special": "",
+     "other": "84%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.30.31",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.30.61",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.50",
+     "indent": 4,
+     "description": "Valued over $3 but not over $6.50/pair",
+     "units": [],
+     "general": "76¢/pr. + 32%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$1.58/pr. + 66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.50.31",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.50.61",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.70",
+     "indent": 4,
+     "description": "Valued over $6.50 but not over $12/pair",
+     "units": [],
+     "general": "76¢/pr. + 17%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "$1.58/pr. + 35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.70.31",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.70.61",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.90",
+     "indent": 4,
+     "description": "Valued over $12/pair",
+     "units": [],
+     "general": "9%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.90.31",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.19.90.61",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.20.00.00",
+     "indent": 1,
+     "description": "Footwear with upper straps or thongs assembled to the sole by means of plugs (zoris)",
+     "units": [
+      "prs."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 1,
+     "description": "Other footwear:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91",
+     "indent": 2,
+     "description": "Covering the ankle:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Incorporating a protective metal toe-cap:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.05.00",
+     "indent": 4,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics (except footwear having foxing or a foxing-like band applied or molded at the sole and overlapping the upper and except footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather)",
+     "units": [
+      "prs."
+     ],
+     "general": "6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.10.00",
+     "indent": 5,
+     "description": "Footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.16.00",
+     "indent": 6,
+     "description": "Valued not over $3/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "24%",
+     "special": "Free (AU,BH, CL,CO,D,IL,JO, KR,MA,OM, P,PA,PE,R,S,SG)",
+     "other": "84%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.20.00",
+     "indent": 6,
+     "description": "Valued over $3 but not over $6.50/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "90¢/pr. + 37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.26.00",
+     "indent": 6,
+     "description": "Valued over $6.50 but not over $12/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "90¢/pr. + 20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.30.00",
+     "indent": 6,
+     "description": "Valued over $12/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "20%",
+     "special": "Free (AU,BH, CL,CO,D,IL,JO, KR,MA,OM, P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40",
+     "indent": 4,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics except (1) footwear having a foxing or a foxing-like band applied or molded at the sole and overlapping the upper and (2) except footwear (other than footwear having uppers which from a point 3 cm above the top of the outer sole are entirely of non- molded construction formed by sewing the parts together and having exposed on the outer surface a substantial portion of functional stitching) designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather",
+     "units": [],
+     "general": "6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.05",
+     "indent": 6,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.10",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.40",
+     "indent": 6,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.50",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.63",
+     "indent": 5,
+     "description": "For infants, as described in statistical note 2 to this chapter",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.40.67",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.42",
+     "indent": 4,
+     "description": "Protective active footwear (except footwear with waterproof molded bottoms, including bottoms comprising an outer sole and all or part of the upper and except footwear with insulation that provides protection against cold weather) whose height from the bottom of the outer sole to the top of the upper does not exceed 15.34 cm",
+     "units": [],
+     "general": "20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.42.30",
+     "indent": 5,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.42.60",
+     "indent": 5,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.42.90",
+     "indent": 5,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50",
+     "indent": 5,
+     "description": "Footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather",
+     "units": [],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50.10",
+     "indent": 7,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50.20",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50.45",
+     "indent": 7,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50.50",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.50.90",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.60",
+     "indent": 6,
+     "description": "Valued not over $3/pair",
+     "units": [],
+     "general": "48%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "84%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.60.30",
+     "indent": 7,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.60.60",
+     "indent": 7,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.60.90",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.70",
+     "indent": 6,
+     "description": "Valued over $3 but not over $6.50/pair",
+     "units": [],
+     "general": "90¢/pr. + 37.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,R,S, SG)",
+     "other": "$1.58/pr. + 66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.70.30",
+     "indent": 7,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.70.60",
+     "indent": 7,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.70.90",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80",
+     "indent": 6,
+     "description": "Valued over $6.50 but not over $12/pair",
+     "units": [],
+     "general": "90¢/pr. + 20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.05",
+     "indent": 7,
+     "description": "Tennis shoes, basketball shoes, gym shoes, training shoes and the like",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.10",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.21",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.45",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.51",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.80.91",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90",
+     "indent": 6,
+     "description": "Valued over $12/pair",
+     "units": [],
+     "general": "20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.05",
+     "indent": 7,
+     "description": "Tennis shoes, basketball shoes, gym shoes, training shoes and the like",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.10",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.35",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.45",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.65",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.91.90.95",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Incorporating a protective metal toe-cap:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.04.00",
+     "indent": 4,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics (except footwear having foxing or a foxing-like band applied or molded at the sole and overlapping the upper and except footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather)",
+     "units": [
+      "prs."
+     ],
+     "general": "6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.08.00",
+     "indent": 5,
+     "description": "Footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather",
+     "units": [
+      "prs."
+     ],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.12.00",
+     "indent": 6,
+     "description": "Valued not over $3/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "24%",
+     "special": "Free (AU,BH, CL,CO,D,IL, JO,KR,MA, OM,P,PA, PE,R,S,SG)",
+     "other": "84%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.16.00",
+     "indent": 6,
+     "description": "Valued over $3 but not over $6.50/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "90¢/pr. + 37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.19.00",
+     "indent": 6,
+     "description": "Valued over $6.50 but not over $12/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "90¢/pr. + 20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.21.00",
+     "indent": 6,
+     "description": "Valued over $12/pair",
+     "units": [
+      "prs."
+     ],
+     "general": "20%",
+     "special": "Free (AU,BH, CL,CO,D,IL, JO,KR,MA, OM,P,PA,PE,R,S, SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Having uppers of which over 90 percent of the external surface area (including any accessories or reinforcements such as those mentioned in note 4(a) to this chapter) is rubber or plastics (except footwear having a foxing or a foxing-like band applied or molded at the sole and overlapping the upper and except footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather):",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.23",
+     "indent": 5,
+     "description": "Made on a base or platform of wood",
+     "units": [],
+     "general": "8%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "33 1/3%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.23.30",
+     "indent": 6,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.23.60",
+     "indent": 6,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.23.90",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.25",
+     "indent": 5,
+     "description": "Made on a base or platform of cork",
+     "units": [],
+     "general": "12.5%",
+     "special": "Free (AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.25.30",
+     "indent": 6,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.25.60",
+     "indent": 6,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.25.90",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.27",
+     "indent": 6,
+     "description": "Sandals and similar footwear of plastics, produced in one piece by molding",
+     "units": [],
+     "general": "3%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.27.30",
+     "indent": 7,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.27.60",
+     "indent": 7,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.27.90",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31",
+     "indent": 6,
+     "description": "Other",
+     "units": [],
+     "general": "6%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.10",
+     "indent": 7,
+     "description": "House slippers",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.15",
+     "indent": 7,
+     "description": "Tennis shoes, basketball shoes, gym shoes, training shoes and the like",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.35",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.45",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.55",
+     "indent": 9,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.65",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.73",
+     "indent": 8,
+     "description": "For infants, as described in statistical note 2 to this chapter",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.31.77",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.32",
+     "indent": 5,
+     "description": "Protective active footwear",
+     "units": [],
+     "general": "20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.32.30",
+     "indent": 6,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.32.60",
+     "indent": 6,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.32.90",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33",
+     "indent": 5,
+     "description": "Footwear designed to be worn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals or cold or inclement weather",
+     "units": [],
+     "general": "37.5%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "For men:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33.10",
+     "indent": 7,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33.20",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "For women:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33.45",
+     "indent": 7,
+     "description": "Work footwear",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33.50",
+     "indent": 7,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.33.90",
+     "indent": 6,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Footwear with open toes or open heels; footwear of the slip-on type, that is held to the foot without the use of laces or buckles or other fasteners, the foregoing except footwear of subheading 6402.99.33 and except footwear having a foxing or a foxing-like band wholly or almost wholly of rubber or plastics applied or molded at the sole and overlapping the upper:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.41.00",
+     "indent": 6,
+     "description": "Having outer soles with textile materials having the greatest surface area in contact with the ground, but not taken into account under the terms of additional U.S. note 5 to this chapter",
+     "units": [
+      "prs."
+     ],
+     "general": "12.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.49",
+     "indent": 6,
+     "description": "Other",
+     "units": [],
+     "general": "37.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA,P, PA,PE,OM,R,S,SG)",
+     "other": "66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.49.20",
+     "indent": 7,
+     "description": "House slippers",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.49.40",
+     "indent": 8,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.49.60",
+     "indent": 8,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.49.80",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 5,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "Valued not over $3/pair:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.61.00",
+     "indent": 7,
+     "description": "Having outer soles with textile materials having the greatest surface area in contact with the ground, but not taken into account under the terms of additional U.S. note 5 to this chapter",
+     "units": [
+      "prs."
+     ],
+     "general": "12.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.69",
+     "indent": 7,
+     "description": "Other",
+     "units": [],
+     "general": "48%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA, PE,R,S,SG)",
+     "other": "84%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.69.15",
+     "indent": 8,
+     "description": "House slippers",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.69.30",
+     "indent": 9,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.69.60",
+     "indent": 9,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.69.90",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 6,
+     "description": "Valued over $3 but not over $6.50/pair:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.71.00",
+     "indent": 7,
+     "description": "Having outer soles with textile materials having the greatest surface area in contact with the ground, but not taken into account under the terms of additional U.S. note 5 to this chapter",
+     "units": [
+      "prs."
+     ],
+     "general": "12.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE, R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.79",
+     "indent": 7,
+     "description": "Other",
+     "units": [],
+     "general": "90¢/pr. + 37.5%",
+     "special": "Free (AU,BH, CL,CO,D,E,IL, JO,KR,MA, OM,P,PA, PE,R,S,SG)",
+     "other": "$1.58/pr. + 66%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.79.15",
+     "indent": 8,
+     "description": "House slippers",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 8,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.79.30",
+     "indent": 9,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.79.60",
+     "indent": 9,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.79.90",
+     "indent": 9,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.80",
+     "indent": 6,
+     "description": "Valued over $6.50 but not over $12/pair",
+     "units": [],
+     "general": "90¢/pr. + 20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "$1.58/pr. + 35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.80.05",
+     "indent": 7,
+     "description": "Tennis shoes, basketball shoes, gym shoes, training shoes and the like",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.80.31",
+     "indent": 8,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.80.61",
+     "indent": 8,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.80.91",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.90",
+     "indent": 6,
+     "description": "Valued over $12/pair",
+     "units": [],
+     "general": "20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.90.05",
+     "indent": 7,
+     "description": "Tennis shoes, basketball shoes, gym shoes, training shoes and the like",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 7,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.90.35",
+     "indent": 8,
+     "description": "For men",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.90.65",
+     "indent": 8,
+     "description": "For women",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6402.99.90.95",
+     "indent": 8,
+     "description": "Other",
+     "units": [
+      "prs."
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "6111",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "6111",
+     "indent": 0,
+     "description": "Babies' garments and clothing accessories, knitted or crocheted:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20",
+     "indent": 1,
+     "description": "Of cotton:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.10.00",
+     "indent": 2,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "19.7%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.20.00",
+     "indent": 2,
+     "description": "T-shirts, singlets and similar garments, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.30.00",
+     "indent": 2,
+     "description": "Sweaters, pullovers, sweatshirts, waistcoats (vests) and similar articles, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.40.00",
+     "indent": 2,
+     "description": "Dresses (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "11.5%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "45%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.50.00",
+     "indent": 3,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "8.1%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60.10",
+     "indent": 4,
+     "description": "Sunsuits, washsuits and similar apparel (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60.20",
+     "indent": 4,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60.30",
+     "indent": 5,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60.50",
+     "indent": 5,
+     "description": "Babiesʼ socks and booties (239)",
+     "units": [
+      "doz. prs.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.20.60.70",
+     "indent": 5,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30",
+     "indent": 1,
+     "description": "Of synthetic fibers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.10.00",
+     "indent": 2,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "28.2%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.20.00",
+     "indent": 2,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "32%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.30.00",
+     "indent": 2,
+     "description": "T-shirts, singlets and similar garments, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "32%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.40.00",
+     "indent": 2,
+     "description": "Sweaters, pullovers, sweatshirts, waistcoats (vests) and similar articles, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "30%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50",
+     "indent": 2,
+     "description": "Other",
+     "units": [],
+     "general": "16%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.10",
+     "indent": 3,
+     "description": "Sunsuits, washsuits and similar apparel (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.15",
+     "indent": 3,
+     "description": "Blanket sleepers (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.20",
+     "indent": 3,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.30",
+     "indent": 4,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.50",
+     "indent": 4,
+     "description": "Babiesʼ socks and booties (239)",
+     "units": [
+      "doz. prs.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.30.50.70",
+     "indent": 4,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90",
+     "indent": 1,
+     "description": "Of other textile materials:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.05",
+     "indent": 2,
+     "description": "Of wool or fine animal hair",
+     "units": [],
+     "general": "13.6%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "78.5%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.05.10",
+     "indent": 3,
+     "description": "Sweaters, pullovers, sweatshirts, waistcoats (vests) and similar articles (439)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.05.30",
+     "indent": 3,
+     "description": "Other (439)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Of artificial fibers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.10.00",
+     "indent": 3,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.20.00",
+     "indent": 3,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "17.3%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.30.00",
+     "indent": 3,
+     "description": "T-shirts, singlets and similar garments, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.40.00",
+     "indent": 3,
+     "description": "Sweaters, pullovers, sweatshirts, waistcoats (vests) and similar except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "26%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "14.9%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50.10",
+     "indent": 4,
+     "description": "Sunsuits, playsuits and washsuits (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50.20",
+     "indent": 4,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50.30",
+     "indent": 5,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50.50",
+     "indent": 5,
+     "description": "Babiesʼ socks and booties (239)",
+     "units": [
+      "doz. prs.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.50.70",
+     "indent": 5,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.70.00",
+     "indent": 2,
+     "description": "Containing 70 percent or more by weight of silk or silk waste",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "0.9%",
+     "special": "Free (AU,BH, CL,CO,E,IL,JO, KR,MA,OM, P,PA,PE,S,SG)",
+     "other": "60%",
+     "footnotes": []
+    },
+    {
+     "code": "6111.90.90.00",
+     "indent": 2,
+     "description": "Other (839)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "5.6%",
+     "special": "Free (AU,BH, CL,CO,E*,IL,JO, KR,MA,OM, P,PA,PE,S,SG)",
+     "other": "60%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "6209",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "6209",
+     "indent": 0,
+     "description": "Babies' garments and clothing accessories:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20",
+     "indent": 1,
+     "description": "Of cotton:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.10.00",
+     "indent": 2,
+     "description": "Dresses (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "11.8%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.20.00",
+     "indent": 2,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "37.5%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.30.00",
+     "indent": 3,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.50",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "9.3%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM, P,PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.50.30",
+     "indent": 4,
+     "description": "Sunsuits, washsuits and similar apparel (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.50.35",
+     "indent": 4,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.50.45",
+     "indent": 5,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.20.50.50",
+     "indent": 5,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30",
+     "indent": 1,
+     "description": "Of synthetic fibers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.10.00",
+     "indent": 2,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "22%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.20.00",
+     "indent": 2,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "28.6%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.30",
+     "indent": 2,
+     "description": "Other",
+     "units": [],
+     "general": "16%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.30.10",
+     "indent": 3,
+     "description": "Sunsuits, washsuits and similar apparel (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.30.20",
+     "indent": 3,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 3,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.30.30",
+     "indent": 4,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.30.30.40",
+     "indent": 4,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90",
+     "indent": 1,
+     "description": "Of other textile materials:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.05.00",
+     "indent": 2,
+     "description": "Of wool or fine animal hair (439)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "31.8¢/kg + 14.4%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "46.3¢/kg + 58.5%",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 2,
+     "description": "Of artificial fibers:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.10.00",
+     "indent": 3,
+     "description": "Blouses and shirts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "22%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.20.00",
+     "indent": 3,
+     "description": "Trousers, breeches and shorts, except those imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30",
+     "indent": 3,
+     "description": "Other",
+     "units": [],
+     "general": "14.9%",
+     "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+     "other": "90%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30.10",
+     "indent": 4,
+     "description": "Sunsuits, washsuits and similar apparel (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30.15",
+     "indent": 4,
+     "description": "Blanket sleepers (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30.20",
+     "indent": 4,
+     "description": "Sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "",
+     "indent": 4,
+     "description": "Other:",
+     "units": [],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30.30",
+     "indent": 5,
+     "description": "Imported as parts of sets (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.30.40",
+     "indent": 5,
+     "description": "Other (239)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "",
+     "special": "",
+     "other": "",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.50.00",
+     "indent": 2,
+     "description": "Containing 70 percent or more by weight of silk or silk waste",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "footnotes": []
+    },
+    {
+     "code": "6209.90.90.00",
+     "indent": 2,
+     "description": "Other (839)",
+     "units": [
+      "doz.",
+      "kg"
+     ],
+     "general": "2.8%",
+     "special": "Free (AU,BH, CL,CO,E,IL,JO, KR,MA,OM, P,PA,PE,S,SG)",
+     "other": "35%",
+     "footnotes": []
+    }
+   ]
+  },
+  {
+   "heading": "9401.20",
+   "category": "childrens-products",
+   "rows": [
+    {
+     "code": "9401.20.00.00",
+     "indent": 1,
+     "description": "Seats of a kind used for motor vehicles",
+     "units": [
+      "No."
+     ],
+     "general": "Free",
+     "special": "",
+     "other": "25%",
+     "footnotes": [
+      "See 9903.90.08."
+     ]
+    }
+   ]
+  }
+ ],
+ "chapter99": [
+  {
+   "code": "9903.90.08",
+   "indent": 0,
+   "description": "Articles the product of the Russian Federation, as provided for in U.S. note 30(a) to this subchapter and as provided for in the subheadings enumerated in U.S. note 30(b) to this subchapter",
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "35%",
+   "footnotes": [
+    "See chapter 99 statistical note 1."
+   ]
+  }
+ ]
+}
