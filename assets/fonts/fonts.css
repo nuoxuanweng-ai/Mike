@@ -1,0 +1,16 @@
+/* Self-hosted Google Fonts (SIL Open Font License): latin subset, variable weight.
+   Cormorant Garamond for headings and the wordmark, Inter for body and UI. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("cormorant-garamond-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("inter-latin.woff2") format("woff2");
+}

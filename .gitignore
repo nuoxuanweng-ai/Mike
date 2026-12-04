@@ -20,3 +20,6 @@ discovery*.html
 build.json
 build.html
 build-work/
+
+# Browser test screenshots
+.playwright-mcp/

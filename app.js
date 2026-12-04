@@ -22,107 +22,6 @@
     return row;
   }
 
-  function digits(s) { return String(s).replace(/[^0-9]/g, ""); }
-
-  // ---------- Search ----------
-
-  function score(p, query) {
-    var q = query.toLowerCase().trim();
-    if (!q) return 0;
-    var qd = digits(q);
-    var s = 0;
-    if (qd.length >= 2 && digits(p.hts).indexOf(qd) === 0) s += 10;
-    if (p.brand.toLowerCase().indexOf(q) !== -1 || q.indexOf(p.brand.toLowerCase()) !== -1) s += 8;
-    var hay = [p.name, p.brand, p.blurb, p.madeIn].concat(p.keywords).join(" ").toLowerCase();
-    var cat = (p.category || "").toLowerCase();
-    if (q === cat) s += 5;
-    q.split(/[^a-z0-9-]+/).forEach(function (word) {
-      if (word.length < 2 || /^[0-9]+$/.test(word)) return;
-      if (p.keywords.indexOf(word) !== -1) s += 3;
-      else if (hay.indexOf(word) !== -1) s += 1;
-      else if (word.length > 3 && cat.indexOf(word) !== -1) s += 1;
-    });
-    return s;
-  }
-
-  function search(query) {
-    return products
-      .map(function (p) { return { p: p, s: score(p, query) }; })
-      .filter(function (r) { return r.s > 0; })
-      .sort(function (a, b) { return b.s - a.s; })
-      .map(function (r) { return r.p; });
-  }
-
-  function showResults(query) {
-    var box = document.getElementById("results");
-    box.textContent = "";
-    if (!query.trim()) {
-      box.appendChild(el("p", { class: "message" }, "Type a product, brand or HTS code to search."));
-      return;
-    }
-    var exactCat = products.filter(function (p) { return p.category.toLowerCase() === query.trim().toLowerCase(); });
-    if (exactCat.length) {
-      listProducts(box, exactCat, exactCat[0].category + ": " + exactCat.length + " sample products");
-      return;
-    }
-    var found = search(query);
-    if (found.length === 1) {
-      location.hash = "#/p/" + found[0].id + "/overview";
-      return;
-    }
-    if (!found.length) {
-      box.appendChild(el("p", { class: "message" }, "No sample product matches \"" + query + "\" yet. This demo has " + products.length + " sample products. Try earbuds, olive oil, ibuprofen or toys, or browse by category below."));
-      return;
-    }
-    listProducts(box, found, found.length + " sample products match");
-  }
-
-  function listProducts(box, found, heading) {
-    box.appendChild(el("p", { class: "result-count" }, heading));
-    var list = el("ul", { class: "result-list" });
-    found.forEach(function (p) {
-      var li = el("li");
-      var a = el("a", { href: "#/p/" + p.id + "/overview" });
-      var top = el("span", { class: "result-top" });
-      top.appendChild(el("strong", {}, p.name));
-      top.appendChild(el("span", { class: "cat-tag" }, p.category));
-      a.appendChild(top);
-      a.appendChild(el("span", {}, p.brand + (p.realLink ? "" : " (sample)") + " · HTS " + p.hts + " · made in " + p.madeIn));
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    box.appendChild(list);
-  }
-
-  // Browse by category
-  var catGrid = document.getElementById("category-grid");
-  if (catGrid && window.CATEGORIES) {
-    window.CATEGORIES.forEach(function (c) {
-      var count = products.filter(function (p) { return p.category === c.name; }).length;
-      var b = el("button", { type: "button", class: "cat-tile" });
-      b.appendChild(el("strong", {}, c.name));
-      b.appendChild(el("span", {}, c.blurb));
-      b.appendChild(el("span", { class: "cat-count" }, count + " sample products"));
-      b.addEventListener("click", function () {
-        var box = document.getElementById("results");
-        box.textContent = "";
-        listProducts(box, products.filter(function (p) { return p.category === c.name; }), c.name + ": " + count + " sample products");
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-      catGrid.appendChild(b);
-    });
-  }
-
-  document.getElementById("search-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    showResults(document.getElementById("search-input").value);
-  });
-  document.querySelectorAll(".chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      document.getElementById("search-input").value = chip.getAttribute("data-q");
-      showResults(chip.getAttribute("data-q"));
-    });
-  });
 
   // ---------- Product page ----------
 
@@ -144,7 +43,7 @@
     }
     var info = el("div", { class: "product-info" });
     var tags = el("div", { class: "tag-row" });
-    tags.appendChild(el("span", { class: "sample-tag" }, p.realLink ? "Real brand, sample data" : "Sample product"));
+    tags.appendChild(el("span", { class: "sample-tag" }, "Sample / illustrative data"));
     tags.appendChild(el("span", { class: "cat-tag" }, p.category));
     info.appendChild(tags);
     var brand = el("p", { class: "brand" });
@@ -154,11 +53,6 @@
     if (p.company) info.appendChild(el("p", { class: "company" }, p.company));
     info.appendChild(el("h1", { class: "product-name" }, p.name));
     info.appendChild(el("p", {}, p.blurb));
-    if (p.realLink) {
-      var real = el("p", { class: "real-link" });
-      real.appendChild(el("a", { href: p.realLink, target: "_blank", rel: "noopener noreferrer" }, p.realLinkText));
-      info.appendChild(real);
-    }
     var facts = el("dl", { class: "facts" });
     facts.appendChild(el("dt", {}, "HTS code"));
     var htsDd = el("dd", {}, p.hts);
@@ -180,9 +74,6 @@
       var note = el("p", { class: "origin-note" }, p.origin.text + " ");
       if (p.origin.url) note.appendChild(el("a", { href: p.origin.url, target: "_blank", rel: "noopener noreferrer" }, "Source: " + p.origin.source));
       info.appendChild(note);
-    }
-    if (p.realLink) {
-      info.appendChild(el("p", { class: "real-note" }, "Real brand and product. Landit is not affiliated with " + p.brand + ". Tariff notices, rates, costs, sales and plans on this page are sample data."));
     }
     head.appendChild(info);
   }
@@ -590,7 +481,6 @@
   }
 
   function showProduct(p, tab) {
-    document.getElementById("search-view").hidden = true;
     document.getElementById("product-view").hidden = false;
     renderHead(p);
     renderProfile(p);
@@ -609,13 +499,12 @@
     if (tab === "overview") renderOverview(p, panel);
     if (tab === "notice") renderNotice(p, panel);
     if (tab === "plan") renderPlan(p, panel);
-    document.title = p.name + " · Landit";
+    document.title = p.name + " (sample) · Landit";
   }
 
-  function showSearch() {
+  // Everything that isn't a product page is drawn by landing.js.
+  function hideProduct() {
     document.getElementById("product-view").hidden = true;
-    document.getElementById("search-view").hidden = false;
-    document.title = "Landit";
   }
 
   // ---------- Routes: #/p/<id>/<tab> ----------
@@ -624,7 +513,7 @@
   function route() {
     var m = location.hash.match(/^#\/p\/([a-z0-9-]+)(?:\/([a-z]+))?/);
     var p = m && products.filter(function (x) { return x.id === m[1]; })[0];
-    if (!p) { lastId = null; showSearch(); return; }
+    if (!p) { lastId = null; hideProduct(); return; }
     var tab = TABS.indexOf(m[2]) !== -1 ? m[2] : "overview";
     var sameProduct = lastId === p.id;
     showProduct(p, tab);

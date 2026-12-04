@@ -1,0 +1,37 @@
+{
+  "_about": "Filter categories. The order here is the order on screen. 'group' puts a small heading over related chips. 'keywords' feed the simple matcher in classify.js (single words or short phrases, lower case). 'sampleProducts' lists ids of the illustrative product pages linked at the bottom of results. Accent colours live in theme.css as --accent-<id>, --accent-<id>-ink and --accent-<id>-fill.",
+  "categories": [
+    {
+      "id": "using-landit",
+      "label": "Using Landit",
+      "group": "Guides",
+      "blurb": "How the platform works, what it covers and doesn't, and how to read results.",
+      "keywords": ["landit", "how does this work", "how it works", "what do you cover", "coverage", "read results", "results", "help"],
+      "sampleProducts": []
+    },
+    {
+      "id": "import-basics",
+      "label": "Import & Export Basics",
+      "group": "Guides",
+      "blurb": "HTS codes, duties, customs entry, brokers, the importer of record and origin marking.",
+      "keywords": ["import", "importing", "export", "exporting", "hts", "harmonized", "tariff", "tariffs", "duty", "duties", "customs", "broker", "brokers", "entry", "bond", "importer of record", "ior", "country of origin", "origin", "marking", "classification", "classify", "cbp", "section 301"],
+      "sampleProducts": ["mug", "tshirt", "bottle", "greentea", "oliveoil", "ibuprofen", "vitamind"]
+    },
+    {
+      "id": "consumer-electronics",
+      "label": "Consumer Electronics",
+      "group": "Highly regulated products",
+      "blurb": "Anything that plugs in, charges, or sends a wireless signal.",
+      "keywords": ["electronic", "electronics", "bluetooth", "wifi", "wi-fi", "wireless", "speaker", "headphone", "headphones", "earbud", "earbuds", "earphone", "charger", "charging", "power bank", "power supply", "adapter", "battery", "batteries", "lithium", "usb", "cable", "phone", "smartphone", "tablet", "laptop", "computer", "keyboard", "mouse", "monitor", "tv", "television", "camera", "webcam", "drone", "router", "smart watch", "smartwatch", "fitness tracker", "alarm clock", "radio", "remote control", "gaming", "console", "led", "smart home", "e-reader", "projector", "microphone"],
+      "sampleProducts": ["earbuds", "powerbank", "smartwatch", "clock"]
+    },
+    {
+      "id": "childrens-products",
+      "label": "Children's Products",
+      "group": "Highly regulated products",
+      "blurb": "Products designed or intended mainly for children 12 or younger.",
+      "keywords": ["kid", "kids", "child", "children", "childrens", "baby", "babies", "infant", "infants", "toddler", "toddlers", "toy", "toys", "crib", "stroller", "pacifier", "teether", "teething", "rattle", "bib", "onesie", "nursery", "high chair", "car seat", "doll", "dolls", "plush", "stuffed animal", "building blocks", "blocks", "puzzle", "boys", "girls", "youth", "sleepwear"],
+      "sampleProducts": ["toyblocks"]
+    }
+  ]
+}

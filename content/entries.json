@@ -1,0 +1,246 @@
+{
+  "_about": "Landit content. Every regulatory claim cites a source by id. A source with verified: true was opened and its text checked on the lastChecked date. A source with verified: false, or a claim with a 'todo' field, is shown as 'TODO: verify' on screen and must be checked before anyone relies on it. Do not add rule numbers, limits or dates without a source.",
+  "sources": {
+    "usitc-hts": { "label": "Harmonized Tariff Schedule (HTSUS)", "agency": "USITC", "url": "https://hts.usitc.gov/", "verified": false, "note": "TODO: verify. Official HTS site; it refused our automated link check, so open it by hand to confirm the address still works." },
+    "cbp-cross": { "label": "CBP rulings search (CROSS)", "agency": "CBP", "url": "https://rulings.cbp.gov/", "verified": true },
+    "cbp-basics": { "label": "Basic Importing and Exporting", "agency": "CBP", "url": "https://www.cbp.gov/trade/basic-import-export", "verified": true },
+    "cbp-tips": { "label": "Tips for New Importers and Exporters", "agency": "CBP", "url": "https://www.cbp.gov/trade/basic-import-export/importer-exporter-tips", "verified": true },
+    "cbp-duty": { "label": "Determining Duty Rates", "agency": "CBP", "url": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates", "verified": true },
+    "cbp-brokers": { "label": "Customs Brokers", "agency": "CBP", "url": "https://www.cbp.gov/trade/programs-administration/customs-brokers", "verified": true },
+    "cbp-ace": { "label": "ACE: the import and export processing system", "agency": "CBP", "url": "https://www.cbp.gov/trade/automated", "verified": true },
+    "ustr-301": { "label": "Section 301 Investigations", "agency": "USTR", "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations", "verified": true },
+    "19cfr24-5": { "label": "19 CFR 24.5: Filing identification number (CBP Form 5106)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-24.5", "verified": true },
+    "19cfr111-2": { "label": "19 CFR 111.2: Broker license required", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-111.2", "verified": true },
+    "19cfr113": { "label": "19 CFR Part 113: CBP bonds", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/part-113", "verified": true },
+    "19cfr134-11": { "label": "19 CFR 134.11: Country of origin marking", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-134.11", "verified": true },
+    "19cfr141-1": { "label": "19 CFR 141.1: Liability of importer for duties", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.1", "verified": true },
+    "19cfr141-81": { "label": "19 CFR 141.81: Invoice for each shipment", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.81", "verified": true },
+    "19cfr142-4": { "label": "19 CFR 142.4: Bond requirements at entry", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-142.4", "verified": true },
+    "19cfr143-21": { "label": "19 CFR 143.21: Merchandise eligible for informal entry", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-143.21", "verified": true },
+    "19cfr177": { "label": "19 CFR Part 177: Binding rulings", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/part-177", "verified": true },
+    "19usc1484": { "label": "19 U.S.C. 1484: Entry of merchandise (reasonable care)", "agency": "U.S. Code (govinfo)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title19/html/USCODE-2023-title19-chap4-subtitleIII-partIII-sec1484.htm", "verified": true },
+
+    "fcc-ea": { "label": "FCC Equipment Authorization", "agency": "FCC", "url": "https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization", "verified": true },
+    "fcc-id": { "label": "FCC ID search", "agency": "FCC", "url": "https://www.fcc.gov/oet/ea/fccid", "verified": true },
+    "47cfr15-201": { "label": "47 CFR 15.201: Intentional radiators, equipment authorization", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-15.201", "verified": true },
+    "47cfr15-101": { "label": "47 CFR 15.101: Unintentional radiators, equipment authorization", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-15.101", "verified": true },
+    "47cfr15-19": { "label": "47 CFR 15.19: Labeling requirements", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-15.19", "verified": true },
+    "47cfr2-925": { "label": "47 CFR 2.925: Identification of equipment (FCC ID)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.925", "verified": true },
+    "47cfr2-906": { "label": "47 CFR 2.906: Supplier's Declaration of Conformity", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.906", "verified": true },
+    "47cfr2-907": { "label": "47 CFR 2.907: Certification", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.907", "verified": true },
+    "47cfr2-1204": { "label": "47 CFR 2.1204: Import conditions for radio frequency devices", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-47/section-2.1204", "verified": true },
+    "10cfr430-32": { "label": "10 CFR 430.32: Energy conservation standards (external power supplies, battery chargers)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-10/section-430.32", "verified": true },
+    "49cfr173-185": { "label": "49 CFR 173.185: Lithium cells and batteries", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-49/section-173.185", "verified": true },
+
+    "16cfr1110-7": { "label": "16 CFR 1110.7: Who must certify (the importer, for foreign-made products)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/section-1110.7", "verified": true },
+    "16cfr1110": { "label": "16 CFR Part 1110: Certificates of compliance", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1110", "verified": true },
+    "16cfr1200-2": { "label": "16 CFR 1200.2: Definition of children's product", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/section-1200.2", "verified": true },
+    "16cfr1107-20": { "label": "16 CFR 1107.20: Third-party testing of children's products", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/section-1107.20", "verified": true },
+    "15usc1278a": { "label": "15 U.S.C. 1278a: Lead content limits for children's products", "agency": "U.S. Code (govinfo)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap30-sec1278a.htm", "verified": true },
+    "15usc2063": { "label": "15 U.S.C. 2063: Certificates and tracking labels", "agency": "U.S. Code (govinfo)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap47-sec2063.htm", "verified": true },
+    "16cfr1303": { "label": "16 CFR Part 1303: Lead-containing paint ban", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1303", "verified": true },
+    "16cfr1307": { "label": "16 CFR Part 1307: Phthalates in children's toys and child care articles", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1307", "verified": true },
+    "16cfr1250": { "label": "16 CFR Part 1250: Toy safety (ASTM F963)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1250", "verified": true },
+    "16cfr1501": { "label": "16 CFR Part 1501: Small parts, children under 3", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1501", "verified": true },
+    "16cfr1500-19": { "label": "16 CFR 1500.19: Choking-hazard warnings on toys", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/section-1500.19", "verified": true },
+    "16cfr1615": { "label": "16 CFR Part 1615: Children's sleepwear, sizes 0 through 6X", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1615", "verified": true },
+    "16cfr1616": { "label": "16 CFR Part 1616: Children's sleepwear, sizes 7 through 14", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1616", "verified": true },
+    "16cfr1130": { "label": "16 CFR Part 1130: Durable infant or toddler products, registration cards", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-16/part-1130", "verified": true },
+    "cpsc-labs": { "label": "CPSC-accepted testing laboratories", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation", "verified": false, "note": "TODO: verify. cpsc.gov refused our automated link check; confirm this page address by hand." },
+    "cpsc-business": { "label": "CPSC Business Education", "agency": "CPSC", "url": "https://www.cpsc.gov/Business--Manufacturing", "verified": false, "note": "TODO: verify. cpsc.gov refused our automated link check; confirm this page address by hand." }
+  },
+
+  "entries": [
+    {
+      "id": "using-how",
+      "category": "using-landit",
+      "title": "How Landit works",
+      "summary": "Type the product you plan to import. Landit matches it to one or more product categories, then shows the federal rules that commonly apply to that category: which agencies are involved, what requirements may apply, and which documents you'll usually need. Every requirement links to the official government source.",
+      "agencies": [],
+      "requirements": [],
+      "documents": [],
+      "sources": [],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "using-coverage",
+      "category": "using-landit",
+      "title": "What Landit covers, and what it doesn't",
+      "summary": "Landit covers federal rules for importing into the United States, starting with consumer electronics and children's products. It doesn't cover state laws (such as California's Proposition 65), retailer or marketplace rules, or exact duty quotes. It's general information, not legal advice. Confirm your own product with a licensed customs broker or the relevant agency.",
+      "agencies": [],
+      "requirements": [],
+      "documents": [],
+      "sources": [],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "using-read",
+      "category": "using-landit",
+      "title": "How to read your results",
+      "summary": "Requirements are listed as things that may apply, because the answer depends on exactly what your product is, who it's for and where it's made. Each line links to its official source. Lines marked 'TODO: verify' haven't been checked against an official page yet, so don't rely on them. Each topic shows when it was last reviewed. Sample product pages are illustrative only: their brands, rates and notices are made up.",
+      "agencies": [],
+      "requirements": [],
+      "documents": [],
+      "sources": [],
+      "lastReviewed": "2026-12-03"
+    },
+
+    {
+      "id": "basics-hts",
+      "category": "import-basics",
+      "title": "HTS classification",
+      "summary": "Every product imported into the US is classified under a code in the Harmonized Tariff Schedule of the United States (HTSUS). The code sets the duty rate and often decides which other agency rules apply, so getting it right comes first.",
+      "agencies": ["USITC", "CBP"],
+      "requirements": [
+        { "text": "Find the HTS code that describes your product in the Harmonized Tariff Schedule.", "source": "usitc-hts" },
+        { "text": "Check how CBP has classified similar products before, in its rulings database.", "source": "cbp-cross" },
+        { "text": "If you're unsure, you can ask CBP for a binding ruling on your product's classification before you import.", "source": "19cfr177" }
+      ],
+      "documents": [
+        { "text": "Binding ruling request (optional)", "source": "19cfr177" }
+      ],
+      "sources": ["usitc-hts", "cbp-cross", "19cfr177"],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "basics-duties",
+      "category": "import-basics",
+      "title": "Duties and tariffs",
+      "summary": "The duty you pay depends on the HTS code, the product's value and its country of origin. Some goods face extra duties on top of the regular rate, such as Section 301 tariffs on certain products from China. The importer is liable for paying duties.",
+      "agencies": ["CBP", "USTR"],
+      "requirements": [
+        { "text": "Work out the duty rate from your HTS code, value and country of origin.", "source": "cbp-duty" },
+        { "text": "Check whether extra duties, such as Section 301 tariffs, apply to your product and origin.", "source": "ustr-301" },
+        { "text": "The importer is liable for paying the duties owed.", "source": "19cfr141-1" }
+      ],
+      "documents": [],
+      "sources": ["cbp-duty", "ustr-301", "19cfr141-1"],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "basics-entry",
+      "category": "import-basics",
+      "title": "Customs entry",
+      "summary": "To bring goods into the US, someone has to make entry with CBP, almost always electronically through ACE. Shipments worth $2,500 or less can often use a simpler informal entry (some goods are excluded). Formal entries generally need a customs bond before CBP releases the goods.",
+      "agencies": ["CBP"],
+      "requirements": [
+        { "text": "File entry documents with CBP, usually electronically through ACE.", "source": "cbp-ace" },
+        { "text": "Shipments not exceeding $2,500 in value may qualify for informal entry, with exceptions.", "source": "19cfr143-21" },
+        { "text": "A bond is generally required before goods are released at the time of entry.", "source": "19cfr142-4" },
+        { "text": "Present a commercial invoice for each shipment.", "source": "19cfr141-81" }
+      ],
+      "documents": [
+        { "text": "Commercial invoice", "source": "19cfr141-81" },
+        { "text": "Customs bond (single-entry or continuous)", "source": "19cfr113" },
+        { "text": "Packing list and bill of lading or air waybill", "todo": "TODO: verify. Standard shipping documents; no official source linked yet." }
+      ],
+      "sources": ["cbp-ace", "19cfr143-21", "19cfr142-4", "19cfr141-81", "19cfr113", "cbp-basics"],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "basics-broker",
+      "category": "import-basics",
+      "title": "Customs brokers",
+      "summary": "A customs broker is licensed by CBP to handle customs business for importers, such as filing entries and paying duties. You can make entry yourself as the importer, but most small importers hire a broker.",
+      "agencies": ["CBP"],
+      "requirements": [
+        { "text": "Anyone handling customs business for others as a broker must hold a CBP broker license.", "source": "19cfr111-2" },
+        { "text": "Learn what brokers do and how to find one.", "source": "cbp-brokers" }
+      ],
+      "documents": [
+        { "text": "Power of attorney letting your broker act for you", "todo": "TODO: verify. Common practice; the governing section of 19 CFR is not linked yet." }
+      ],
+      "sources": ["19cfr111-2", "cbp-brokers"],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "basics-ior",
+      "category": "import-basics",
+      "title": "Importer of Record",
+      "summary": "The Importer of Record (IOR) is the party responsible for making sure imported goods follow US law, for filing entry, and for paying duties. The IOR must use 'reasonable care'. If you buy from overseas and sell in the US, this is often you.",
+      "agencies": ["CBP"],
+      "requirements": [
+        { "text": "The importer of record must make entry using reasonable care.", "source": "19usc1484" },
+        { "text": "File CBP Form 5106 to get an importer identification number with your first formal entry.", "source": "19cfr24-5" }
+      ],
+      "documents": [
+        { "text": "CBP Form 5106 (Create/Update Importer Identity Form)", "source": "19cfr24-5" }
+      ],
+      "sources": ["19usc1484", "19cfr24-5", "cbp-tips"],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "id": "basics-marking",
+      "category": "import-basics",
+      "title": "Country-of-origin marking",
+      "summary": "Unless an exception applies, every imported article (or its container) must be marked with the English name of its country of origin, so the final buyer in the US can see where it was made.",
+      "agencies": ["CBP"],
+      "requirements": [
+        { "text": "Mark the article or its container legibly, indelibly and permanently with the English name of the country of origin.", "source": "19cfr134-11" }
+      ],
+      "documents": [],
+      "sources": ["19cfr134-11"],
+      "lastReviewed": "2026-12-03"
+    },
+
+    {
+      "id": "electronics-overview",
+      "category": "consumer-electronics",
+      "title": "Consumer electronics",
+      "summary": "Most electronics that plug in, charge, or send a wireless signal such as Bluetooth or Wi-Fi need FCC authorization before they can be imported or sold. Lithium batteries have their own shipping rules, and power supplies and chargers must meet federal energy standards. Like every import, they also need the right HTS code and a country-of-origin mark.",
+      "agencies": ["FCC", "DOE", "DOT / PHMSA", "CBP", "CPSC"],
+      "requirements": [
+        { "text": "Devices that intentionally transmit radio signals (Bluetooth, Wi-Fi, other radios) must be certified before marketing.", "source": "47cfr15-201" },
+        { "text": "Most other digital electronics need authorization too, through certification or a Supplier's Declaration of Conformity (SDoC), depending on the device type.", "source": "47cfr15-101" },
+        { "text": "Radio frequency devices may be imported only if an FCC import condition is met, usually a valid equipment authorization.", "source": "47cfr2-1204" },
+        { "text": "Many devices must carry an FCC compliance statement, and certified devices are identified with an FCC ID.", "source": "47cfr15-19" },
+        { "text": "External power supplies and battery chargers must meet DOE energy conservation standards.", "source": "10cfr430-32" },
+        { "text": "Lithium cells and batteries, including those in or packed with a device, must be shipped under federal hazardous materials rules.", "source": "49cfr173-185" },
+        { "text": "If a CPSC rule applies to the product, the importer of a foreign-made product must issue a certificate of compliance.", "source": "16cfr1110-7" },
+        { "text": "Products from China may face Section 301 duties on top of the regular rate.", "source": "ustr-301" },
+        { "text": "Mark the product or its container with its country of origin.", "source": "19cfr134-11" }
+      ],
+      "documents": [
+        { "text": "FCC Grant of Equipment Authorization (FCC ID), for certified devices", "source": "47cfr2-907" },
+        { "text": "Supplier's Declaration of Conformity compliance information, where SDoC applies", "source": "47cfr2-906" },
+        { "text": "Lithium battery test summary, made available by the manufacturer or distributor", "source": "49cfr173-185" },
+        { "text": "Test reports from an accredited lab", "todo": "TODO: verify. Which lab accreditation the FCC requires for each authorization path is not yet cited." },
+        { "text": "Certificate of compliance, if a CPSC rule applies", "source": "16cfr1110" }
+      ],
+      "sources": ["fcc-ea", "fcc-id", "47cfr15-201", "47cfr15-101", "47cfr2-1204", "47cfr15-19", "47cfr2-925", "47cfr2-906", "47cfr2-907", "10cfr430-32", "49cfr173-185", "16cfr1110-7", "ustr-301", "19cfr134-11"],
+      "lastReviewed": "2026-12-03"
+    },
+
+    {
+      "id": "childrens-overview",
+      "category": "childrens-products",
+      "title": "Children's products",
+      "summary": "A children's product is one designed or intended mainly for children 12 or younger. These products face some of the strictest federal rules: limits on lead and certain phthalates, testing by an independent lab, a certificate issued by the importer, and permanent tracking labels. Toys, sleepwear and infant products have extra standards.",
+      "agencies": ["CPSC", "CBP"],
+      "requirements": [
+        { "text": "Check whether your product counts as a children's product: designed or intended primarily for children 12 or younger.", "source": "16cfr1200-2" },
+        { "text": "Have the product tested by a third-party lab to support certification.", "source": "16cfr1107-20" },
+        { "text": "For products made abroad, the importer issues the certificate showing the product complies.", "source": "16cfr1110-7" },
+        { "text": "Total lead content is limited to 100 parts per million in any part of the product, with some exceptions.", "source": "15usc1278a" },
+        { "text": "Paint and surface coatings may not contain more than 0.009% lead (90 ppm).", "source": "16cfr1303" },
+        { "text": "Children's toys and child care articles may not contain more than 0.1% of certain phthalates.", "source": "16cfr1307" },
+        { "text": "Place permanent tracking marks on the product and its packaging, where practical, showing where and when it was made.", "source": "15usc2063" },
+        { "text": "Toys must meet the mandatory toy safety standard (ASTM F963).", "source": "16cfr1250" },
+        { "text": "Toys and articles for children under 3 may not contain small parts.", "source": "16cfr1501" },
+        { "text": "Some toys for older children need choking-hazard warnings, for example ones with small parts, balls, marbles or balloons.", "source": "16cfr1500-19" },
+        { "text": "Children's sleepwear must meet flammability standards (sizes 0 to 6X and 7 to 14).", "source": "16cfr1615" },
+        { "text": "Durable infant or toddler products (for children under 5) need a product registration card.", "source": "16cfr1130" },
+        { "text": "Certificates may need to be filed electronically with CBP at entry.", "todo": "TODO: verify. CPSC's certificate eFiling rule and the date it applies were not confirmed against an official page." }
+      ],
+      "documents": [
+        { "text": "Children's Product Certificate, issued by the importer", "source": "16cfr1110" },
+        { "text": "Test reports from a CPSC-accepted third-party lab", "source": "16cfr1107-20" },
+        { "text": "List of CPSC-accepted labs, to choose your testing lab", "source": "cpsc-labs" },
+        { "text": "Tracking label details for the product and packaging", "source": "15usc2063" },
+        { "text": "Product registration card, for durable infant or toddler products", "source": "16cfr1130" }
+      ],
+      "sources": ["16cfr1200-2", "16cfr1107-20", "16cfr1110-7", "15usc1278a", "16cfr1303", "16cfr1307", "15usc2063", "16cfr1250", "16cfr1501", "16cfr1500-19", "16cfr1615", "16cfr1616", "16cfr1130", "cpsc-labs", "cpsc-business"],
+      "lastReviewed": "2026-12-03"
+    }
+  ]
+}

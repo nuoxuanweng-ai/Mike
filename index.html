@@ -3,99 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build-id" content="build-btorxmhpic">
+<meta name="description" content="Landit helps US importers see which federal rules may apply to a product before they import it.">
 <title>Landit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ctext x=%2716%27 y=%2724%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2724%27 fill=%27%231F5E5B%27%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
-  <a href="#" class="wordmark">Landit</a>
-</header>
-<main id="app">
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <section id="search-view" aria-labelledby="search-heading">
+<header class="site-header">
+  <button type="button" class="icon-button" id="menu-open" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+  </button>
+  <a href="#/" class="header-mark" id="header-mark" aria-label="Landit home">Landit</a>
+  <button type="button" class="icon-button" id="header-search" aria-label="Search">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.2"/></svg>
+  </button>
+</header>
+
+<dialog id="menu" class="menu-panel" aria-label="Menu">
+  <div class="menu-inner">
+    <button type="button" class="icon-button menu-close" id="menu-close" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <nav aria-label="Pages">
+      <ul class="menu-list">
+        <li><a href="#/">Search</a></li>
+        <li><a href="#/about">About</a></li>
+        <li><a href="#/how-it-works">How it works</a></li>
+        <li><a href="#/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="menu-foot">Federal import rules, in plain English.</p>
+  </div>
+</dialog>
+
+<main id="main" tabindex="-1">
+
+  <!-- ===================== Landing ===================== -->
+  <section id="home-view" class="view" aria-labelledby="logo">
     <div class="hero">
-      <h1 id="search-heading">What do you <span class="hero-accent">import</span>?</h1>
-      <p class="lead">Search a product, brand or HTS code to see its rules, tariff changes and plans.</p>
-      <form id="search-form" role="search" novalidate>
-        <label for="search-input" class="visually-hidden">Product, brand or HTS code</label>
-        <div class="search-row">
-          <input id="search-input" type="search" autocomplete="off" placeholder="e.g. wireless earbuds, Loftie or 8518.30">
-          <button type="submit" class="primary">Search</button>
+      <h1 class="logo" id="logo">
+        <!-- LOGO: to use a logo file, put it at assets/logo.svg and replace the span below with:
+             <img src="assets/logo.svg" alt="Landit" class="logo-img"> -->
+        <span class="wordmark">Landit</span>
+      </h1>
+
+      <form id="home-search" class="search" role="search" novalidate>
+        <label for="home-q" class="search-label">What are you importing?</label>
+        <div class="search-field">
+          <input id="home-q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="e.g., Bluetooth speakers, kids' rain boots, phone chargers"
+                 aria-describedby="home-hint">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
         </div>
+        <p class="search-hint" id="home-hint" role="status"></p>
       </form>
-      <p class="try">Try:
-        <button type="button" class="chip" data-q="earbuds">earbuds</button>
-        <button type="button" class="chip" data-q="acetaminophen">acetaminophen</button>
-        <button type="button" class="chip" data-q="Graza">Graza</button>
-        <button type="button" class="chip" data-q="9503.00">9503.00</button>
-      </p>
-      <div id="results" role="status"></div>
+
+      <div id="home-filters" class="filters-slot"></div>
     </div>
 
-    <section class="block" aria-labelledby="cat-heading">
-      <h2 id="cat-heading" class="block-title">Browse sample products by category</h2>
-      <div id="category-grid" class="cat-grid"></div>
-    </section>
-
-    <section class="block" id="guide" aria-labelledby="guide-heading">
-      <h2 id="guide-heading" class="block-title">How to use Landit</h2>
-      <ol class="tiles tiles-4">
-        <li class="tile c-navy">
-          <span class="tile-num" aria-hidden="true">1</span>
-          <h3>Search and add details</h3>
-          <p>Find your product, then add where it's made and your sales.</p>
+    <section class="how" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section-title">How Landit works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Describe your product</h3>
+          <p>Type what you plan to import, in your own words.</p>
         </li>
-        <li class="tile c-slate">
-          <span class="tile-num" aria-hidden="true">2</span>
-          <h3>Check the rules</h3>
-          <p>Overview lists the rules and official links.</p>
+        <li>
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>See the rules that may apply</h3>
+          <p>Landit matches it to a category and lists the federal agencies, requirements and documents involved.</p>
         </li>
-        <li class="tile c-teal">
-          <span class="tile-num" aria-hidden="true">3</span>
-          <h3>See what changed</h3>
-          <p>Tariff notice shows the new rate and your cost.</p>
-        </li>
-        <li class="tile c-forest">
-          <span class="tile-num" aria-hidden="true">4</span>
-          <h3>Pick a plan</h3>
-          <p>Compare ways to respond and their cost.</p>
+        <li>
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Check the source</h3>
+          <p>Every requirement links to the official government page, so you can confirm it with your broker.</p>
         </li>
       </ol>
-    </section>
-
-    <section class="block" aria-labelledby="why-heading">
-      <h2 id="why-heading" class="block-title">Why staying updated matters</h2>
-      <div class="tiles tiles-2">
-        <article class="tile c-teal">
-          <h3>Rates change quickly</h3>
-          <p>New tariffs appear in the Federal Register, often with short notice.</p>
-          <a href="https://www.federalregister.gov/" target="_blank" rel="noopener noreferrer">Federal Register</a>
-        </article>
-        <article class="tile c-slate">
-          <h3>The right code sets your duty</h3>
-          <p>A wrong HTS code can mean back duties and penalties.</p>
-          <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">Tariff schedule</a>
-        </article>
-        <article class="tile c-navy">
-          <h3>Goods can be held at the border</h3>
-          <p>Missing safety, label or origin rules can stop a shipment.</p>
-          <a href="https://www.cbp.gov/trade/basic-import-export" target="_blank" rel="noopener noreferrer">CBP import basics</a>
-        </article>
-        <article class="tile c-forest">
-          <h3>Early notice gives you options</h3>
-          <p>Order early, switch suppliers or reprice before a rate starts.</p>
-          <a href="https://www.regulations.gov/" target="_blank" rel="noopener noreferrer">Comment on rules</a>
-        </article>
-      </div>
+      <p class="more"><a href="#/how-it-works" class="arrow-link">Learn more <span aria-hidden="true">⟶</span></a></p>
     </section>
   </section>
 
-  <section id="product-view" hidden>
-    <p class="back"><a href="#">&larr; New search</a></p>
+  <!-- ===================== Results ===================== -->
+  <section id="results-view" class="view" hidden aria-labelledby="results-heading"></section>
+
+  <!-- ===================== Sample products list ===================== -->
+  <section id="samples-view" class="view" hidden></section>
+
+  <!-- ===================== About / How it works / Contact ===================== -->
+  <section id="page-view" class="view" hidden></section>
+
+  <!-- ===================== Sample product page (illustrative) ===================== -->
+  <section id="product-view" class="view" hidden>
+    <p class="back"><a href="#/" id="product-back">&larr; Back</a></p>
+    <p class="sample-banner"><span class="sample-tag">Sample / illustrative data</span>
+      This page is an example of how Landit could alert you to a rule change. The brand, HTS code, rates, notice, costs and plans are made up. It is not verified compliance advice.</p>
     <div id="product-head" class="panel"></div>
     <section id="profile" class="panel profile" aria-labelledby="profile-heading" tabindex="-1"></section>
     <nav class="tabs" aria-label="Product sections">
@@ -107,10 +117,24 @@
   </section>
 
 </main>
+
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#/about">About</a></li>
+      <li><a href="#/how-it-works">How it works</a></li>
+      <li><a href="#/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <p class="footer-note">General information, not legal advice.</p>
+  <p>&copy; <span id="year">2026</span> Landit</p>
+</footer>
+
 <script src="sample-data.js"></script>
 <script src="more-products.js"></script>
-<script src="real-brands.js"></script>
 <script src="forecast.js"></script>
+<script src="classify.js"></script>
 <script src="app.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>

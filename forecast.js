@@ -146,10 +146,15 @@
   }
 
   // ---------- Chart: monthly gross profit, past and 6 months ahead ----------
+  // Colours come from theme.css (--chart-history, --chart-keep, --chart-raise).
+  function themeColor(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
   var SERIES = [
-    { key: "history", name: "Past sales", color: "#8A949E", dash: "" },
-    { key: "keep", name: "Keep your price", color: "#257DE0", dash: "" },
-    { key: "raise", name: "Raise your price", color: "#F47230", dash: "" }
+    { key: "history", name: "Past sales", color: themeColor("--chart-history", "#8A9199"), dash: "" },
+    { key: "keep", name: "Keep your price", color: themeColor("--chart-keep", "#2F4B6E"), dash: "" },
+    { key: "raise", name: "Raise your price", color: themeColor("--chart-raise", "#1F5E5B"), dash: "" }
   ];
 
   function drawChart(f) {

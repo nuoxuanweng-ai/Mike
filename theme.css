@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Landit theme: every colour, font, size and timing lives here.
+   Change a value once and the whole site follows.
+   ========================================================================== */
+
+:root {
+  /* ---- Page ---- */
+  --bg: #F6F4EE;              /* warm off-white page */
+  --bg-raised: #FBFAF7;       /* very slightly lighter, for inputs and panels */
+  --ink: #1F2A33;             /* main text */
+  --ink-soft: #3A4650;        /* body copy that should feel a touch lighter */
+  --muted: #646B73;           /* secondary text: 4.9:1 on --bg, passes WCAG AA */
+  --muted-soft: #8A9199;      /* icons, chevrons and hairline details only (2.9:1, not for text) */
+  --placeholder: #6F767E;     /* search placeholder: still readable */
+  --line: #D9D6CE;            /* 1px dividers and underlines */
+  --line-strong: #BDB9AF;     /* input borders at rest */
+
+  /* ---- Brand (muted, mature) ---- */
+  --brand: #1F5E5B;           /* deep teal-green: logo, focus, links */
+  --brand-2: #2F4B6E;         /* slate blue: secondary links and hover */
+  --focus-ring: rgba(31, 94, 91, 0.16);
+
+  /* ---- Category accents ----
+     Each category uses three values:
+       --accent-<id>       border on hover and fill when selected
+       --accent-<id>-ink   text colour on the light tint (kept at 4.5:1 or more)
+       --accent-<id>-fill  solid fill behind white text when selected (4.5:1 or more)
+     To add a category, add its three lines here and its entry in content/categories.json. */
+  --accent-using-landit: #2563A8;
+  --accent-using-landit-ink: #2563A8;
+  --accent-using-landit-fill: #2563A8;
+
+  --accent-import-basics: #0F766E;
+  --accent-import-basics-ink: #0C6760;
+  --accent-import-basics-fill: #0F766E;
+
+  --accent-consumer-electronics: #3B5BDB;
+  --accent-consumer-electronics-ink: #3451C4;
+  --accent-consumer-electronics-fill: #3B5BDB;
+
+  /* #2F8F5B is too light behind white text (4.0:1), so the fill and text use a deeper shade. */
+  --accent-childrens-products: #2F8F5B;
+  --accent-childrens-products-ink: #24724A;
+  --accent-childrens-products-fill: #26774A;
+
+  /* Ready for later (uncomment and pick colours):
+  --accent-cosmetics: #B04A7A;      --accent-cosmetics-ink: #9C3F6C;      --accent-cosmetics-fill: #A4426F;
+  --accent-supplements: #A8661F;    --accent-supplements-ink: #8A5317;    --accent-supplements-fill: #8F5718;
+  --accent-food: #8A6D1F;           --accent-food-ink: #735A18;           --accent-food-fill: #735A18;
+  */
+
+  --tint-strength: 10%;       /* how much accent colour shows behind a hovered chip */
+
+  /* ---- Sample pages (tariff notices, plans, forecast) ---- */
+  --sample: #8A5A14;          /* "Sample / illustrative data" tag text */
+  --sample-bg: #F3EBDD;
+  --chart-history: #8A9199;
+  --chart-keep: #2F4B6E;
+  --chart-raise: #1F5E5B;
+  --danger: #A33A2B;
+
+  /* ---- Type ---- */
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-label: 500;        /* only for very small labels */
+
+  --text-xs: 0.75rem;         /* 12px */
+  --text-sm: 0.8125rem;       /* 13px: labels, nav, filters */
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --label-tracking: 0.06em;
+
+  --logo-size: clamp(3.75rem, 9vw, 6.5rem);
+  --h1-size: clamp(2.4rem, 5vw, 3.5rem);
+  --h2-size: clamp(1.7rem, 3vw, 2.2rem);
+  --h3-size: 1.45rem;
+
+  /* ---- Space ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --page-pad: clamp(20px, 5vw, 56px);
+  --content-width: 46rem;
+  --wide-width: 70rem;
+  --search-width: 680px;
+
+  /* ---- Shape and motion ---- */
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --speed: 180ms;
+}
