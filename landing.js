@@ -756,10 +756,23 @@
     "/about": {
       title: "About",
       body: [
-        "Landit helps small and mid-size US importers understand which federal rules may apply to a product before they import it, without an in-house compliance team.",
-        "We start with heavily regulated categories, consumer electronics and children's products, and explain them in plain English with a link to the official source for every requirement.",
-        "Landit is general information, not legal advice. Confirm requirements with a licensed customs broker or the relevant agency."
-      ]
+        "When tariffs or import rules change, importers usually hear about it from their customs broker or freight forwarder, and there's often a grace period before the change takes effect. What's hard is using that window well: knowing early enough, understanding what it means for your business, and deciding what to do.",
+        "Landit helps small and mid-size US businesses that import from China and Asia turn regulatory changes into clear, timely decisions. We start with consumer electronics, one of the most heavily regulated and fastest-changing categories."
+      ],
+      // Each step wears one of the theme's section accents (see theme.css).
+      steps: {
+        title: "How Landit works",
+        items: [
+          { accent: "using-landit", title: "Know your rules", text: "See which federal requirements apply to each of your products today, in plain English, with a link to the official source for every requirement." },
+          { accent: "import-basics", title: "See changes coming", text: "Track new and proposed tariffs, rules, and deadlines that affect your products, with key dates such as when a change takes effect and how much time you have to act." },
+          { accent: "childrens-products", title: "Act at the right time", text: "Landit uses your own sales and cost data to show what each change will cost you, and lays out your options side by side: adjust order timing and volume, review pricing, explore other manufacturing locations, or rethink the product's design. Every number shows its math, and every plan shows what to do and by when." }
+        ]
+      },
+      after: [
+        "Landit works alongside your customs broker: they handle the filing, and we help you make the business decisions around it.",
+        "Coming later: planning for new product lines, including expected import costs and manufacturer options."
+      ],
+      note: "Landit provides general information and decision support, not legal or customs advice. Confirm requirements with a licensed customs broker or the relevant agency."
     },
     "/how-it-works": {
       title: "How it works",
@@ -788,6 +801,22 @@
     var wrap = el("article", { class: "page" });
     wrap.appendChild(el("h1", { class: "query" }, page.title));
     page.body.forEach(function (t, i) { wrap.appendChild(el("p", { class: i === 0 ? "lead" : "" }, t)); });
+    if (page.steps) {
+      var sec = el("section", { class: "page-steps", "aria-labelledby": "page-steps-title" });
+      sec.appendChild(el("h2", { class: "page-steps-title", id: "page-steps-title" }, page.steps.title));
+      var ol = el("ol", { class: "accent-steps" });
+      page.steps.items.forEach(function (st, i) {
+        var li = el("li", { style: "--accent: var(--accent-" + st.accent + "); --accent-ink: var(--accent-" + st.accent + "-ink)" });
+        li.appendChild(el("span", { class: "step-num", "aria-hidden": "true" }, "0" + (i + 1)));
+        li.appendChild(el("h3", {}, st.title));
+        li.appendChild(el("p", {}, st.text));
+        ol.appendChild(li);
+      });
+      sec.appendChild(ol);
+      wrap.appendChild(sec);
+    }
+    (page.after || []).forEach(function (t) { wrap.appendChild(el("p", {}, t)); });
+    if (page.note) wrap.appendChild(el("p", { class: "disclaimer" }, page.note));
     if (page.link) {
       var a = el("a", { href: page.link.href, class: "arrow-link" });
       a.appendChild(document.createTextNode(page.link.text + " "));

@@ -802,3 +802,12 @@ label.primary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3
 .s301 .doclist .cell-sub { display: block; margin-top: var(--space-1); }
 .s301-excl { margin-top: var(--space-4); }
 .s301-fresh, .s301-other { font-size: var(--text-sm); color: var(--ink-soft); margin: var(--space-3) 0 0; }
+
+/* About page: three steps, each in its section accent */
+.page-steps { margin: var(--space-7) 0; }
+.page-steps-title { font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: var(--h2-size); line-height: 1.15; margin: 0 0 var(--space-5); }
+.accent-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.accent-steps li { border-top: 2px solid var(--accent); padding-top: var(--space-4); }
+.accent-steps .step-num { color: var(--accent-ink); margin-bottom: var(--space-2); }
+.accent-steps h3 { font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: 1.6rem; line-height: 1.2; margin: 0 0 var(--space-2); color: var(--accent-ink); }
+.accent-steps p { margin: 0; }
