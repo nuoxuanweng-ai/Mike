@@ -454,13 +454,13 @@
       }
 
       // Pricing plans: forecast the effect with the user's own sales history.
-      if (way.kind === "price" && window.LanditForecast) {
+      if (way.kind === "price" && window.MikeForecast) {
         var fcId = "fc-" + p.id + "-" + i;
         var fcBtn = el("button", { type: "button", class: "why-button fc-button", "aria-expanded": "false", "aria-controls": fcId }, "Forecast with my sales");
         actions.appendChild(fcBtn);
         var fcBox = el("div", { class: "fc-box", id: fcId });
         fcBox.hidden = true;
-        fcBox.appendChild(window.LanditForecast.render(p, way, profiles[p.id]));
+        fcBox.appendChild(window.MikeForecast.render(p, way, profiles[p.id]));
         item.appendChild(fcBox);
         toggle(fcBtn, fcBox, "Hide the forecast", "Forecast with my sales");
       }
@@ -499,7 +499,7 @@
     if (tab === "overview") renderOverview(p, panel);
     if (tab === "notice") renderNotice(p, panel);
     if (tab === "plan") renderPlan(p, panel);
-    document.title = p.name + " (sample) · Landit";
+    document.title = p.name + " (sample) · Mike";
   }
 
   // Everything that isn't a product page is drawn by landing.js.

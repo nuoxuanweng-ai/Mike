@@ -1,4 +1,4 @@
-// Thin-line SVG charts in the Landit theme. Every chart ships with a text summary,
+// Thin-line SVG charts in the Mike theme. Every chart ships with a text summary,
 // a legend when it has 2+ series, a crosshair tooltip (mouse and arrow keys), and a data table.
 (function () {
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -236,5 +236,5 @@
     return fig;
   }
 
-  window.LanditCharts = { line: line, bars: bars, compact: compact, cssVar: cssVar };
+  window.MikeCharts = { line: line, bars: bars, compact: compact, cssVar: cssVar };
 })();

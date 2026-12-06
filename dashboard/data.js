@@ -134,7 +134,7 @@
     try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
   }
 
-  window.LanditData = {
+  window.MikeData = {
     COLUMNS: COLUMNS, parse: parse, templateCSV: templateCSV, toCSV: toCSV, download: download,
     save: save, load: load, clear: clear, loadScenarios: loadScenarios, saveScenarios: saveScenarios
   };

@@ -3,7 +3,7 @@
 
 Run from the project folder:   python3 scripts/fetch-hts.py
 
-It downloads the HTS lines for the headings Landit covers, plus the Chapter 99 lines
+It downloads the HTS lines for the headings Mike covers, plus the Chapter 99 lines
 their footnotes point to (for example Section 301 headings), and writes them as-is.
 Descriptions and rates are copied word for word; nothing is computed or guessed.
 Uses curl so it works with the system's certificates.
@@ -12,7 +12,7 @@ import json, re, subprocess, sys, datetime, os
 
 API = "https://hts.usitc.gov/reststop"
 
-# Headings to include, grouped by Landit category. Edit this list to cover more products.
+# Headings to include, grouped by Mike category. Edit this list to cover more products.
 HEADINGS = {
     "consumer-electronics": [
         "8504.40",  # static converters: chargers, power supplies

@@ -2,7 +2,7 @@
 // and concrete suggestions with the math behind every number.
 // Suggestions based on the user's data, not legal or financial advice.
 (function () {
-  var M = function () { return window.LanditForecastModel; };
+  var M = function () { return window.MikeForecastModel; };
   var COVER_MONTHS = 3;      // stock to bring in early: 3 months of forecast sales
   var BUFFER_DAYS = 14;      // slack for customs clearance and delays
 
@@ -150,7 +150,7 @@
     return { sku: sku, scenario: s, impact: imp, headline: headline, steps: steps, alternatives: alternatives, orderBy: orderBy, orderUnits: orderUnits, passed: passed };
   }
 
-  window.LanditPlans = {
+  window.MikePlans = {
     sampleScenarios: sampleScenarios, matches: matches, summarise: summarise, impact: impact, plan: plan,
     money: money, pct: pct, round: round, niceDate: niceDate, parseDate: parseDate,
     COVER_MONTHS: COVER_MONTHS, BUFFER_DAYS: BUFFER_DAYS

@@ -2,12 +2,12 @@
   "_about": "Filter categories. The order here is the order on screen. 'group' puts a small heading over related chips. 'keywords' feed the simple matcher in classify.js (single words or short phrases, lower case). 'sampleProducts' lists ids of the illustrative product pages linked at the bottom of results. Accent colours live in theme.css as --accent-<id>, --accent-<id>-ink and --accent-<id>-fill. 'htsHeadings' links HTS headings (from content/hts.json) to the category; 'condition', when set, says when the category's rules apply to that heading.",
   "categories": [
     {
-      "id": "using-landit",
-      "label": "Using Landit",
+      "id": "using-mike",
+      "label": "Using Mike",
       "group": "Guides",
       "blurb": "How the platform works, what it covers and doesn't, and how to read results.",
       "keywords": [
-        "landit",
+        "mike",
         "how does this work",
         "how it works",
         "what do you cover",

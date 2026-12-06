@@ -1,9 +1,9 @@
-// Matches a product description to Landit categories.
+// Matches a product description to Mike categories.
 //
 // This MVP uses keyword matching. To swap in a smarter classifier or an AI call,
-// replace window.LanditClassify.classify with a function that has the same shape:
+// replace window.MikeClassify.classify with a function that has the same shape:
 //   classify(query, categories) -> Promise<[{ id, score, matched: [words] }]>
-// The rest of the app only calls it through LanditClassify.classify and awaits the result.
+// The rest of the app only calls it through MikeClassify.classify and awaits the result.
 (function () {
   function normalise(text) {
     return " " + String(text || "")
@@ -45,5 +45,5 @@
     return Promise.resolve(results);
   }
 
-  window.LanditClassify = { classify: keywordClassify, normalise: normalise };
+  window.MikeClassify = { classify: keywordClassify, normalise: normalise };
 })();

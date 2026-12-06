@@ -1,7 +1,7 @@
 // Forecast model: a simple, explainable baseline (trend + seasonality) and a "with change"
 // scenario that adds duty changes to landed cost.
 //
-// To swap in a better model or an AI call, replace window.LanditForecastModel with an object
+// To swap in a better model or an AI call, replace window.MikeForecastModel with an object
 // that has the same functions and return shapes. The dashboard only uses this interface:
 //   monthlySeries(rows)                     -> [{ month, units, revenue, landedTotal, fobTotal }]
 //   forecastSeries(series, horizon)         -> { months, units, revenue, landed, fob, grossProfit, method }
@@ -134,7 +134,7 @@
     };
   }
 
-  window.LanditForecastModel = {
+  window.MikeForecastModel = {
     monthlySeries: monthlySeries, forecastSeries: forecastSeries, applyChanges: applyChanges,
     addMonths: addMonths, monthLabel: monthLabel, sum: sum, mean: mean
   };

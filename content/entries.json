@@ -1,5 +1,5 @@
 {
-  "_about": "Landit content. Every regulatory claim cites a source by id. A source with verified: true was opened and its text checked on the lastChecked date. A source with verified: false, or a claim with a 'todo' field, is shown as 'TODO: verify' on screen and must be checked before anyone relies on it. Do not add rule numbers, limits or dates without a source.",
+  "_about": "Mike content. Every regulatory claim cites a source by id. A source with verified: true was opened and its text checked on the lastChecked date. A source with verified: false, or a claim with a 'todo' field, is shown as 'TODO: verify' on screen and must be checked before anyone relies on it. Do not add rule numbers, limits or dates without a source.",
   "sources": {
     "usitc-hts": { "label": "Harmonized Tariff Schedule (HTSUS)", "agency": "USITC", "url": "https://hts.usitc.gov/", "verified": true },
     "cbp-cross": { "label": "CBP rulings search (CROSS)", "agency": "CBP", "url": "https://rulings.cbp.gov/", "verified": true },
@@ -66,9 +66,9 @@
   "entries": [
     {
       "id": "using-how",
-      "category": "using-landit",
-      "title": "How Landit works",
-      "summary": "Type the product you plan to import. Landit matches it to one or more product categories, then shows the federal rules that commonly apply to that category: which agencies are involved, what requirements may apply, and which documents you'll usually need. Every requirement links to the official government source.",
+      "category": "using-mike",
+      "title": "How Mike works",
+      "summary": "Type the product you plan to import. Mike matches it to one or more product categories, then shows the federal rules that commonly apply to that category: which agencies are involved, what requirements may apply, and which documents you'll usually need. Every requirement links to the official government source.",
       "agencies": [],
       "requirements": [],
       "documents": [],
@@ -77,9 +77,9 @@
     },
     {
       "id": "using-coverage",
-      "category": "using-landit",
-      "title": "What Landit covers, and what it doesn't",
-      "summary": "Landit covers federal rules for importing into the United States, starting with consumer electronics and children's products. It doesn't cover state laws (such as California's Proposition 65), retailer or marketplace rules, or exact duty quotes. It's general information, not legal advice. Confirm your own product with a licensed customs broker or the relevant agency.",
+      "category": "using-mike",
+      "title": "What Mike covers, and what it doesn't",
+      "summary": "Mike covers federal rules for importing into the United States, starting with consumer electronics and children's products. It doesn't cover state laws (such as California's Proposition 65), retailer or marketplace rules, or exact duty quotes. It's general information, not legal advice. Confirm your own product with a licensed customs broker or the relevant agency.",
       "agencies": [],
       "requirements": [],
       "documents": [],
@@ -88,7 +88,7 @@
     },
     {
       "id": "using-read",
-      "category": "using-landit",
+      "category": "using-mike",
       "title": "How to read your results",
       "summary": "Requirements are listed as things that may apply, because the answer depends on exactly what your product is, who it's for and where it's made. Each line links to its official source. Lines marked 'TODO: verify' haven't been checked against an official page yet, so don't rely on them. Each topic shows when it was last reviewed. Sample product pages are illustrative only: their brands, rates and notices are made up.",
       "agencies": [],

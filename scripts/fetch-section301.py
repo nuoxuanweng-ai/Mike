@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build content/section301.json: which Section 301 (China) tariff lists cover the codes Landit holds.
+"""Build content/section301.json: which Section 301 (China) tariff lists cover the codes Mike holds.
 
 Run from the project folder, after scripts/fetch-hts.py:
     python3 -m pip install pypdf        (once)
@@ -212,7 +212,7 @@ def main():
                                "text": desc[:300], "codes": codes})
     print("  exclusions in force:", len(exclusions))
 
-    # Match every code Landit holds.
+    # Match every code Mike holds.
     ours = sorted(set(digits(r["code"]) for h in hts["headings"] for r in h["rows"] if r.get("code")))
     matches, excl = {}, {}
     for d in ours:

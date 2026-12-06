@@ -87,14 +87,14 @@
     } else if (r.path === "/dashboard") {
       lastListHash = location.hash;
       show("dashboard-view");
-      document.title = "Dashboard · Landit";
-      if (window.LanditDashboard) window.LanditDashboard.render(document.getElementById("dashboard-view"), r.params);
+      document.title = "Dashboard · Mike";
+      if (window.MikeDashboard) window.MikeDashboard.render(document.getElementById("dashboard-view"), r.params);
     } else if (r.path === "/search") {
       lastListHash = lastResultsHash = location.hash;
       var f = (r.params.get("f") || "").split(",").filter(function (id) { return cat(id); });
       renderResults(r.params.get("q") || "", f);
       show("results-view");
-      document.title = (r.params.get("q") || "Browse") + " · Landit";
+      document.title = (r.params.get("q") || "Browse") + " · Mike";
     } else if (/^\/samples\//.test(r.path)) {
       lastListHash = location.hash;
       renderSamples(r.path.split("/")[2]);
@@ -102,10 +102,10 @@
     } else if (PAGES[r.path]) {
       renderPage(r.path);
       show("page-view");
-      document.title = PAGES[r.path].title + " · Landit";
+      document.title = PAGES[r.path].title + " · Mike";
     } else {
       show("home-view");
-      document.title = "Landit";
+      document.title = "Mike";
       renderFilters(document.getElementById("home-filters"), homeSelected, function (next) {
         homeSelected = next;
         updateHomeHint();
@@ -209,7 +209,7 @@
 
   // A code goes to its HTS page; anything else is a product search.
   function searchTarget(q, filters) {
-    var code = q && window.LanditHTS.detect(q);
+    var code = q && window.MikeHTS.detect(q);
     if (code) return "#/hts/" + (code.code || code.digits);
     return searchHash(q, filters);
   }
@@ -260,7 +260,7 @@
     wrap.appendChild(el("p", { class: "disclaimer" }, "General information, not legal advice. Confirm requirements with a licensed customs broker or the relevant agency."));
 
     if (q) {
-      var suggestions = window.LanditHTS.suggest(q);
+      var suggestions = window.MikeHTS.suggest(q);
       if (suggestions.length) wrap.appendChild(renderClassifications(suggestions));
     }
 
@@ -269,7 +269,7 @@
 
     var matched = [];
     var classifying = q
-      ? window.LanditClassify.classify(q, CATS).then(function (r) { matched = r.map(function (m) { return m.id; }); })
+      ? window.MikeClassify.classify(q, CATS).then(function (r) { matched = r.map(function (m) { return m.id; }); })
       : Promise.resolve();
 
     classifying.then(function () { draw(filters); });
@@ -319,7 +319,7 @@
   var CLASSIFY_NOTE = "Suggestions only. Final classification should be confirmed with a licensed customs broker or a CBP binding ruling.";
 
   function htsSourceLine() {
-    var src = window.LanditHTS.source();
+    var src = window.MikeHTS.source();
     var p = el("p", { class: "hts-source" });
     p.appendChild(document.createTextNode("Official data: "));
     var a = el("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, src.label);
@@ -330,7 +330,7 @@
   }
 
   function rateText(row) {
-    var r = window.LanditHTS.generalRate(row);
+    var r = window.MikeHTS.generalRate(row);
     var wrap = el("span", { class: "rate" });
     if (!r.verified) {
       wrap.appendChild(el("span", { class: "rate-missing" }, "Rate not verified"));
@@ -361,12 +361,12 @@
     var li = el("li");
     var a = el("a", { href: "#/hts/" + row.code, class: "code-link" });
     a.appendChild(el("span", { class: "code" }, row.code));
-    var path = window.LanditHTS.descriptionPath(row);
+    var path = window.MikeHTS.descriptionPath(row);
     var desc = path.length > 1 && /^other/i.test(row.description) ? path[path.length - 2].text.replace(/:$/, "") + ": " + row.description : row.description;
     a.appendChild(el("span", { class: "code-desc" }, desc));
     var rate = el("span", { class: "code-rate" });
     rate.appendChild(el("span", { class: "code-rate-label" }, "General duty "));
-    if (!window.LanditHTS.generalRate(row).verified && row.children && row.children.length) {
+    if (!window.MikeHTS.generalRate(row).verified && row.children && row.children.length) {
       rate.appendChild(el("span", { class: "rate-note" }, "set at the more specific codes"));
     } else rate.appendChild(rateText(row));
     a.appendChild(rate);
@@ -392,12 +392,12 @@
     return a;
   }
 
-  // How fresh the lists are: the HTS release they come from and the day Landit copied them.
+  // How fresh the lists are: the HTS release they come from and the day Mike copied them.
   function section301Freshness(src) {
     var p = el("p", { class: "s301-fresh" });
     p.appendChild(document.createTextNode("Lists last updated: "));
     p.appendChild(extLink(src.url, "HTS Chapter 99, " + (src.releaseTitle || src.release)));
-    p.appendChild(document.createTextNode(", in effect from " + usDate(src.releaseStart) + ". Copied by Landit " + niceIso(src.fetched) + ". "));
+    p.appendChild(document.createTextNode(", in effect from " + usDate(src.releaseStart) + ". Copied by Mike " + niceIso(src.fetched) + ". "));
     p.appendChild(extLink(src.ustr, "USTR tariff actions"));
     return p;
   }
@@ -410,12 +410,12 @@
   }
 
   function renderSection301(row) {
-    var H = window.LanditHTS;
+    var H = window.MikeHTS;
     var box = el("div", { class: "s301" });
     box.appendChild(el("h3", { class: "s301-title" }, "If made in China: Section 301 tariffs"));
     var info = H.section301(row);
     if (!info) {
-      box.appendChild(el("p", { class: "extra-note" }, "Landit couldn't load its Section 301 data."));
+      box.appendChild(el("p", { class: "extra-note" }, "Mike couldn't load its Section 301 data."));
       box.appendChild(otherDutiesLine());
       return box;
     }
@@ -445,7 +445,7 @@
       });
       box.appendChild(ul);
       if (info.lists.filter(function (a) { return a.scope === "all"; }).length > 1) {
-        box.appendChild(el("p", { class: "extra-note" }, "This code is on more than one list. Landit doesn't add them together: your customs broker will confirm how they apply."));
+        box.appendChild(el("p", { class: "extra-note" }, "This code is on more than one list. Mike doesn't add them together: your customs broker will confirm how they apply."));
       }
     }
     if (info.exclusions.length) {
@@ -468,7 +468,7 @@
   }
 
   function renderHTS(raw) {
-    var H = window.LanditHTS;
+    var H = window.MikeHTS;
     var view = document.getElementById("hts-view");
     view.textContent = "";
     var wrap = el("div", { class: "results" });
@@ -478,7 +478,7 @@
     var detected = H.detect(raw);
     var heading = el("h1", { class: "query code-heading", id: "hts-heading", tabindex: "-1" }, detected && detected.code ? detected.code : raw);
     wrap.appendChild(heading);
-    document.title = "HTS " + (detected && detected.code ? detected.code : raw) + " · Landit";
+    document.title = "HTS " + (detected && detected.code ? detected.code : raw) + " · Mike";
 
     function friendly(title, text) {
       var box = el("div", { class: "no-match" });
@@ -502,7 +502,7 @@
       if (H.covered(detected.digits)) {
         friendly("We couldn't find " + detected.code + " in the current schedule.", "Check the digits: this code isn't in " + (H.source().releaseTitle || "the current HTS") + " for this heading. Codes change between revisions.");
       } else {
-        friendly("Landit doesn't hold " + detected.code + " yet.", "Our local copy of the HTS covers consumer electronics and children's products so far. The official schedule has every code.");
+        friendly("Mike doesn't hold " + detected.code + " yet.", "Our local copy of the HTS covers consumer electronics and children's products so far. The official schedule has every code.");
       }
       return;
     }
@@ -595,7 +595,7 @@
   function renderNoMatch(body, q) {
     var box = el("div", { class: "no-match" });
     box.appendChild(el("h2", {}, "We couldn't match “" + q + "” to a category yet."));
-    box.appendChild(el("p", {}, "Landit covers consumer electronics and children's products so far. Every import still follows the same basics: an HTS code, duties, customs entry and an origin mark."));
+    box.appendChild(el("p", {}, "Mike covers consumer electronics and children's products so far. Every import still follows the same basics: an HTS code, duties, customs entry and an origin mark."));
     var a = el("a", { href: searchHash("", ["import-basics"]), class: "arrow-link" });
     a.appendChild(document.createTextNode("Start with Import & Export Basics "));
     a.appendChild(el("span", { "aria-hidden": "true" }, "⟶"));
@@ -730,7 +730,7 @@
     wrap.appendChild(back);
     wrap.appendChild(el("span", { class: "sample-tag" }, "Sample / illustrative data"));
     wrap.appendChild(el("h1", { class: "query" }, "Sample products" + (c ? ": " + c.label : "")));
-    wrap.appendChild(el("p", { class: "lead" }, "These made-up products show how Landit could alert you to a tariff or rule change and help you plan a response. Brands, HTS codes, rates, notices, costs and plans are illustrative, not real or verified."));
+    wrap.appendChild(el("p", { class: "lead" }, "These made-up products show how Mike could alert you to a tariff or rule change and help you plan a response. Brands, HTS codes, rates, notices, costs and plans are illustrative, not real or verified."));
     if (!list.length) {
       wrap.appendChild(el("p", {}, "No sample products for this category yet."));
     } else {
@@ -747,7 +747,7 @@
       wrap.appendChild(ul);
     }
     view.appendChild(wrap);
-    document.title = "Sample products · Landit";
+    document.title = "Sample products · Mike";
   }
 
   // ---------- simple pages ----------
@@ -757,32 +757,32 @@
       title: "About",
       body: [
         "When tariffs or import rules change, importers usually hear about it from their customs broker or freight forwarder, and there's often a grace period before the change takes effect. What's hard is using that window well: knowing early enough, understanding what it means for your business, and deciding what to do.",
-        "Landit helps small and mid-size US businesses that import from China and Asia turn regulatory changes into clear, timely decisions. We start with consumer electronics, one of the most heavily regulated and fastest-changing categories."
+        "Mike helps small and mid-size US businesses that import from China and Asia turn regulatory changes into clear, timely decisions. We start with consumer electronics, one of the most heavily regulated and fastest-changing categories."
       ],
       // Each step wears one of the theme's section accents (see theme.css).
       steps: {
-        title: "How Landit works",
+        title: "How Mike works",
         items: [
-          { accent: "using-landit", title: "Know your rules", text: "See which federal requirements apply to each of your products today, in plain English, with a link to the official source for every requirement." },
+          { accent: "using-mike", title: "Know your rules", text: "See which federal requirements apply to each of your products today, in plain English, with a link to the official source for every requirement." },
           { accent: "import-basics", title: "See changes coming", text: "Track new and proposed tariffs, rules, and deadlines that affect your products, with key dates such as when a change takes effect and how much time you have to act." },
-          { accent: "childrens-products", title: "Act at the right time", text: "Landit uses your own sales and cost data to show what each change will cost you, and lays out your options side by side: adjust order timing and volume, review pricing, explore other manufacturing locations, or rethink the product's design. Every number shows its math, and every plan shows what to do and by when." }
+          { accent: "childrens-products", title: "Act at the right time", text: "Mike uses your own sales and cost data to show what each change will cost you, and lays out your options side by side: adjust order timing and volume, review pricing, explore other manufacturing locations, or rethink the product's design. Every number shows its math, and every plan shows what to do and by when." }
         ]
       },
       after: [
-        "Landit works alongside your customs broker: they handle the filing, and we help you make the business decisions around it.",
+        "Mike works alongside your customs broker: they handle the filing, and we help you make the business decisions around it.",
         "Coming later: planning for new product lines, including expected import costs and manufacturer options."
       ],
-      note: "Landit provides general information and decision support, not legal or customs advice. Confirm requirements with a licensed customs broker or the relevant agency."
+      note: "Mike provides general information and decision support, not legal or customs advice. Confirm requirements with a licensed customs broker or the relevant agency."
     },
     "/how-it-works": {
       title: "How it works",
       body: [
-        "Describe your product in your own words. Landit matches it to one or more product categories. Today that's simple keyword matching; a smarter classifier will replace it later.",
+        "Describe your product in your own words. Mike matches it to one or more product categories. Today that's simple keyword matching; a smarter classifier will replace it later.",
         "For each matched category you'll see a plain-English overview, the federal agencies likely involved, a checklist of requirements that may apply, and the documents you'll typically need.",
         "Every requirement links to an official government page. Anything we haven't confirmed yet is marked “TODO: verify” so you know not to rely on it.",
         "Use the filters to narrow or widen what you see. Import & Export Basics covers what applies to every shipment: HTS codes, duties, customs entry, brokers, the importer of record and origin marking."
       ],
-      link: { href: "#/search?f=using-landit", text: "Read the Using Landit guides" }
+      link: { href: "#/search?f=using-mike", text: "Read the Using Mike guides" }
     },
     "/contact": {
       title: "Contact",
@@ -853,15 +853,15 @@
   Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json"), load("content/section301.json")])
     .then(function (res) {
       CATS = res[0].categories;
-      window.LanditHTS.load(res[2], res[3], CATS);
-      window.LanditHTS.loadSection301(res[4]);
-      window.LanditContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
+      window.MikeHTS.load(res[2], res[3], CATS);
+      window.MikeHTS.loadSection301(res[4]);
+      window.MikeContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;
       window.addEventListener("hashchange", route);
       route();
     })
     .catch(function () {
-      document.getElementById("home-hint").textContent = "Landit couldn't load its content. Open it from a local server (see README), not as a file.";
+      document.getElementById("home-hint").textContent = "Mike couldn't load its content. Open it from a local server (see README), not as a file.";
     });
 })();

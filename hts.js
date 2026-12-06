@@ -63,7 +63,7 @@
     return null;
   }
 
-  // Is this code inside a heading Landit holds data for?
+  // Is this code inside a heading Mike holds data for?
   function covered(d) {
     return DATA.headings.some(function (b) { var h = digits(b.heading); return d.indexOf(h) === 0 || h.indexOf(d) === 0; });
   }
@@ -113,7 +113,7 @@
     return { notes: notes, refs: refs };
   }
 
-  // Which Landit categories cover this code, with any condition.
+  // Which Mike categories cover this code, with any condition.
   function categoriesFor(d) {
     var out = [];
     CATS.forEach(function (c) {
@@ -127,13 +127,13 @@
     return out;
   }
 
-  // Product name -> likely codes, from Landit's hint list (suggestions, not classifications).
+  // Product name -> likely codes, from Mike's hint list (suggestions, not classifications).
   function suggest(query) {
-    var norm = window.LanditClassify.normalise(query);
+    var norm = window.MikeClassify.normalise(query);
     var found = [];
     HINTS.forEach(function (h) {
       var hit = h.keywords.some(function (k) {
-        var kn = window.LanditClassify.normalise(k);
+        var kn = window.MikeClassify.normalise(k);
         return norm.indexOf(kn) !== -1 || norm.indexOf(kn.replace(/ $/, "s ")) !== -1;
       });
       if (!hit) return;
@@ -177,7 +177,7 @@
     };
   }
 
-  window.LanditHTS = {
+  window.MikeHTS = {
     loadSection301: loadSection301, section301: section301,
     load: load, detect: detect, format: format, lookup: lookup, covered: covered,
     generalRate: generalRate, otherRate: otherRate, specialRate: specialRate,

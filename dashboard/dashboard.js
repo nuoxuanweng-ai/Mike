@@ -1,6 +1,6 @@
 // Business dashboard: #/dashboard?view=overview|products|exposure|forecast|plans
-// Uses: LanditData (CSV + storage), LanditSampleCompany, LanditForecastModel, LanditPlans,
-// LanditCharts, LanditHTS. Everything stays in this browser.
+// Uses: MikeData (CSV + storage), MikeSampleCompany, MikeForecastModel, MikePlans,
+// MikeCharts, MikeHTS. Everything stays in this browser.
 (function () {
   var VIEWS = [
     { id: "overview", label: "Overview" },
@@ -27,7 +27,7 @@
   function monthLabel(m, short) { return F.monthLabel(m, true); }
 
   function sourceLink(id) {
-    var s = window.LanditContent && window.LanditContent.sources[id];
+    var s = window.MikeContent && window.MikeContent.sources[id];
     var wrap = el("span", { class: "source" });
     if (!s) { wrap.appendChild(el("span", { class: "todo" }, "TODO: verify (source missing)")); return wrap; }
     var a = el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.label);
@@ -64,7 +64,7 @@
     if (String(sku.origin).trim().toLowerCase() !== "china") { td.appendChild(el("span", { class: "cell-sub" }, "Only applies to goods from China")); return td; }
     var row = H.lookup(digits(sku.hts));
     var info = row && H.section301(row);
-    if (!info) { td.appendChild(el("span", { class: "cell-sub" }, "Code not in Landit's data")); return td; }
+    if (!info) { td.appendChild(el("span", { class: "cell-sub" }, "Code not in Mike's data")); return td; }
     if (!info.lists.length) td.appendChild(el("span", { class: "cell-sub" }, "Not on a list"));
     info.lists.forEach(function (a) {
       td.appendChild(el("span", { class: "cell-line" }, (a.scope === "some" ? "Maybe: " : "") + a.name + " " + (a.rate || "")));
@@ -85,7 +85,7 @@
   // ---------- page ----------
 
   function render(container, params) {
-    D = window.LanditData; P = window.LanditPlans; F = window.LanditForecastModel; C = window.LanditCharts; H = window.LanditHTS;
+    D = window.MikeData; P = window.MikePlans; F = window.MikeForecastModel; C = window.MikeCharts; H = window.MikeHTS;
     var view = (params && params.get("view")) || "overview";
     if (!VIEWS.some(function (v) { return v.id === view; })) view = "overview";
     container.textContent = "";
@@ -155,7 +155,7 @@
     if (dataset) {
       var dl = el("button", { type: "button", class: "link-button" }, "Download my data");
       actions.appendChild(dl);
-      dl.addEventListener("click", function () { D.download("landit-data.csv", D.toCSV(dataset.rows)); });
+      dl.addEventListener("click", function () { D.download("mike-data.csv", D.toCSV(dataset.rows)); });
       var rm = el("button", { type: "button", class: "link-button danger-link" }, "Remove my data");
       actions.appendChild(rm);
       rm.addEventListener("click", function () {
@@ -183,12 +183,12 @@
     columns.appendChild(el("p", { class: "hub-note" }, "One row per SKU per month. Duty changes are applied to the FOB cost."));
     box.appendChild(columns);
 
-    box.appendChild(el("p", { class: "privacy-note" }, "Your data stays in this browser. It's saved in this device's local storage so it's here next time, and it's never uploaded to Landit or anyone else. Remove it any time."));
+    box.appendChild(el("p", { class: "privacy-note" }, "Your data stays in this browser. It's saved in this device's local storage so it's here next time, and it's never uploaded to Mike or anyone else. Remove it any time."));
 
-    tpl.addEventListener("click", function () { D.download("landit-sales-template.csv", D.templateCSV()); });
+    tpl.addEventListener("click", function () { D.download("mike-sales-template.csv", D.templateCSV()); });
     sample.addEventListener("click", function () {
       state.uploadNotes = null;
-      D.save(window.LanditSampleCompany.generate());
+      D.save(window.MikeSampleCompany.generate());
       go("overview");
     });
     file.addEventListener("change", function () {
@@ -296,15 +296,15 @@
   // ---------- Products ----------
 
   function products(panel, skus, exp) {
-    panel.appendChild(el("p", { class: "dash-intro" }, "Each SKU with its official general duty rate from the HTS, the Landit category whose rules apply, and any tariff scenario that touches it."));
+    panel.appendChild(el("p", { class: "dash-intro" }, "Each SKU with its official general duty rate from the HTS, the Mike category whose rules apply, and any tariff scenario that touches it."));
     var wrapT = el("div", { class: "table-wrap" });
     var table = el("table", { class: "dash-table" });
     var head = el("tr");
     ["SKU", "Product", "HTS code", "Origin", "General duty", "Section 301 (China)", "Rules to review", "Exposure", ""].forEach(function (h) { head.appendChild(el("th", { scope: "col" }, h)); });
     var thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
     var tbody = el("tbody");
-    var entries = (window.LanditContent && window.LanditContent.entries) || [];
-    var cats = (window.LanditContent && window.LanditContent.categories) || [];
+    var entries = (window.MikeContent && window.MikeContent.entries) || [];
+    var cats = (window.MikeContent && window.MikeContent.categories) || [];
     skus.forEach(function (s) {
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row" }, s.sku));
@@ -326,7 +326,7 @@
         var reqs = entries.filter(function (e) { return e.category === cat.id; }).reduce(function (n, e) { return n + e.requirements.length; }, 0);
         cTd.appendChild(el("span", { class: "cat-chip", style: "--accent: var(--accent-" + cat.id + ")" }, c ? c.label : cat.id));
         cTd.appendChild(el("span", { class: "cell-sub" }, reqs + " requirements, status not tracked"));
-      } else cTd.appendChild(el("span", { class: "cell-sub" }, "Not in a Landit category yet"));
+      } else cTd.appendChild(el("span", { class: "cell-sub" }, "Not in a Mike category yet"));
       tr.appendChild(cTd);
       var hits = exp.filter(function (e) { return e.sku.sku === s.sku; });
       var eTd = el("td");
@@ -349,7 +349,7 @@
     table.appendChild(tbody);
     wrapT.appendChild(table);
     panel.appendChild(wrapT);
-    panel.appendChild(el("p", { class: "hub-note" }, "General duty is the official HTS column 1 general rate (" + (H.source().releaseTitle || "") + "). Section 301 is the extra China tariff on top of it, from the same schedule's Chapter 99; open a code for the list, heading and notice. Your landed costs come from your own file, so check they include it. Landit doesn't track whether each requirement is met yet."));
+    panel.appendChild(el("p", { class: "hub-note" }, "General duty is the official HTS column 1 general rate (" + (H.source().releaseTitle || "") + "). Section 301 is the extra China tariff on top of it, from the same schedule's Chapter 99; open a code for the list, heading and notice. Your landed costs come from your own file, so check they include it. Mike doesn't track whether each requirement is met yet."));
     var s301src = H.section301(H.lookup("8518") || {});
     var fresh = el("p", { class: "hub-note" });
     if (s301src) {
@@ -365,7 +365,7 @@
   function exposure(panel, skus, exp, container, params) {
     var note = el("p", { class: "dash-intro" });
     note.appendChild(el("span", { class: "sample-tag tag-inline" }, "Sample scenario"));
-    note.appendChild(document.createTextNode(" Sample scenarios come from Landit's illustrative tariff notices. They are not real rule changes: rates and dates are made up. Add your own what-if below to model a real change you've heard about."));
+    note.appendChild(document.createTextNode(" Sample scenarios come from Mike's illustrative tariff notices. They are not real rule changes: rates and dates are made up. Add your own what-if below to model a real change you've heard about."));
     panel.appendChild(note);
 
     if (!exp.length) {
@@ -654,5 +654,5 @@
     panel.appendChild(el("p", { class: "hub-note" }, "Assumptions: duty is charged on FOB value; early orders cover " + P.COVER_MONTHS + " months of forecast sales; order-by dates leave a " + P.BUFFER_DAYS + "-day buffer after your lead time."));
   }
 
-  window.LanditDashboard = { render: rerender };
+  window.MikeDashboard = { render: rerender };
 })();

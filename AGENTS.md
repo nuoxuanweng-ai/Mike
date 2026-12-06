@@ -1,4 +1,4 @@
-# Landit: working rules
+# Mike: working rules
 
 The Build kit (Session 2) rules no longer apply here. Its steps are finished, and from now on this project is built freely. There's no step limit, no fixed run kit, and features don't have to fit the brief. `BRIEF.md`, `STEPS.md` and `CHECK.md` are kept only as a record of the first MVP.
 

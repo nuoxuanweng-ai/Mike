@@ -1,6 +1,6 @@
-# Landit
+# Mike
 
-Landit helps small and mid-size US importers without an in-house compliance team see which federal rules may apply to a product before they import it, starting with consumer electronics and children's products.
+Mike helps small and mid-size US importers without an in-house compliance team see which federal rules may apply to a product before they import it, starting with consumer electronics and children's products.
 
 General information, not legal advice. Confirm requirements with a licensed customs broker or the relevant agency.
 
@@ -26,10 +26,10 @@ Then open http://localhost:3000. It must be served (not opened as a file) becaus
 | `landing.js` | Landing page, menu, filters, results, simple pages. |
 | `app.js`, `forecast.js`, `sample-data.js`, `more-products.js` | Illustrative sample product pages: tariff notice, plans, forecast. |
 | `hts.js` | HTS code detection, lookup and rate inheritance (4, 6, 8 or 10 digits, dots optional). |
-| `content/hts.json` | Official USITC HTS lines for the headings Landit covers. Generated, don't edit by hand. |
-| `content/hts-suggestions.json` | Landit's keyword hints from product names to likely codes. Suggestions, not official classifications. |
+| `content/hts.json` | Official USITC HTS lines for the headings Mike covers. Generated, don't edit by hand. |
+| `content/hts-suggestions.json` | Mike's keyword hints from product names to likely codes. Suggestions, not official classifications. |
 | `scripts/fetch-hts.py` | Refreshes `content/hts.json` from the USITC HTS REST API. |
-| `content/section301.json` | Which Section 301 (China) lists cover each code Landit holds, with heading, note, rate and exclusions. Generated, don't edit by hand. |
+| `content/section301.json` | Which Section 301 (China) lists cover each code Mike holds, with heading, note, rate and exclusions. Generated, don't edit by hand. |
 | `scripts/fetch-section301.py` | Refreshes `content/section301.json` from the official HTS Chapter 99 PDF and Chapter 99 lines. |
 | `dashboard/data.js` | CSV template, parsing, and browser storage (localStorage). |
 | `dashboard/sample-company.js` | The fictional sample company (8 SKUs, 30 months). |

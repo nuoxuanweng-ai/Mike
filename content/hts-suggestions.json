@@ -1,5 +1,5 @@
 {
-  "_about": "Landit's own hints for turning a product name into likely HTS headings. These are suggestions, not classifications: the descriptions and rates shown next to them come from content/hts.json (official USITC data). Each code here must exist in content/hts.json.",
+  "_about": "Mike's own hints for turning a product name into likely HTS headings. These are suggestions, not classifications: the descriptions and rates shown next to them come from content/hts.json (official USITC data). Each code here must exist in content/hts.json.",
   "hints": [
     {
       "keywords": [

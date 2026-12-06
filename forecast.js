@@ -322,7 +322,7 @@
   function render(p, way, profile) {
     var root = el("div", { class: "fc" });
     root.appendChild(el("h4", { class: "fc-title" }, "Forecast this plan with your sales history"));
-    root.appendChild(el("p", { class: "fc-intro" }, "Add your past monthly sales. Landit follows your trend and seasons, then shows the next 6 months two ways: keep your price, or raise it."));
+    root.appendChild(el("p", { class: "fc-intro" }, "Add your past monthly sales. Mike follows your trend and seasons, then shows the next 6 months two ways: keep your price, or raise it."));
 
     // Step 1: data
     var data = el("div", { class: "fc-data" });
@@ -333,7 +333,7 @@
     data.appendChild(file);
     var useSample = el("button", { type: "button", class: "fc-sample" }, "Use sample sales history");
     data.appendChild(useSample);
-    var template = el("a", { class: "fc-template", download: "landit-sales-template.csv" }, "Download the template");
+    var template = el("a", { class: "fc-template", download: "mike-sales-template.csv" }, "Download the template");
     template.href = URL.createObjectURL(new Blob([toCsv(sampleHistory(p))], { type: "text/csv" }));
     data.appendChild(template);
     root.appendChild(data);
@@ -454,5 +454,5 @@
     return root;
   }
 
-  window.LanditForecast = { render: render };
+  window.MikeForecast = { render: render };
 })();

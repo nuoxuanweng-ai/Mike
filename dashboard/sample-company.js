@@ -38,7 +38,7 @@
 
   // Official general rate as a fraction, when it's a plain percentage or "Free".
   function dutyFraction(code) {
-    var H = window.LanditHTS;
+    var H = window.MikeHTS;
     var row = H && H.lookup(H.digits(code));
     if (!row) return { rate: 0, text: null };
     var r = H.generalRate(row);
@@ -75,5 +75,5 @@
     return { source: "sample", name: COMPANY, rows: rows, savedAt: new Date().toISOString() };
   }
 
-  window.LanditSampleCompany = { generate: generate, name: COMPANY };
+  window.MikeSampleCompany = { generate: generate, name: COMPANY };
 })();

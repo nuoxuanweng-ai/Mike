@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Landit theme: every colour, font, size and timing lives here.
+   Mike theme: every colour, font, size and timing lives here.
    Change a value once and the whole site follows.
    ========================================================================== */
 
@@ -26,9 +26,9 @@
        --accent-<id>-ink   text colour on the light tint (kept at 4.5:1 or more)
        --accent-<id>-fill  solid fill behind white text when selected (4.5:1 or more)
      To add a category, add its three lines here and its entry in content/categories.json. */
-  --accent-using-landit: #2563A8;
-  --accent-using-landit-ink: #2563A8;
-  --accent-using-landit-fill: #2563A8;
+  --accent-using-mike: #2563A8;
+  --accent-using-mike-ink: #2563A8;
+  --accent-using-mike-fill: #2563A8;
 
   --accent-import-basics: #0F766E;
   --accent-import-basics-ink: #0C6760;
