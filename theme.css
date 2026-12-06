@@ -65,6 +65,18 @@
   --chart-zone: #EFECE4;      /* forecast shading */
   --danger: #A33A2B;
 
+  /* ---- Dashboard cards ---- */
+  --card: #FFFFFF;            /* white cards on the off-white page */
+  --card-border: #ECE9E1;
+  --card-radius: 14px;
+  --card-shadow: 0 1px 2px rgba(31, 42, 51, 0.04), 0 8px 24px rgba(31, 42, 51, 0.05);
+
+  /* ---- Highlights for changes (text passes 4.5:1 on both the page and the tint) ----
+     cost-up: costs or duties going up, with ▲.  cost-down: going down, with ▼.  date: when something happens. */
+  --cost-up: #A33A2B;   --cost-up-bg: #F7E9E5;
+  --cost-down: #24724A; --cost-down-bg: #E5F1EA;
+  --date: #2F4B6E;      --date-bg: #E8EDF4;
+
   /* ---- Type ---- */
   --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;

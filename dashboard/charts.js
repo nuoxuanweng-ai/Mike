@@ -36,7 +36,8 @@
   }
 
   // opts: { title, summary, months: ["2026-01", ...], series: [{ name, color, values, dashFrom }],
-  //         format: fn(value) -> string, axisFormat: fn, forecastFrom: index, labelFor: fn(month) }
+  //         format: fn(value) -> string, axisFormat: fn, forecastFrom: index, labelFor: fn(month), zero: false,
+  //         width / height: drawing size, so a chart in a narrow card keeps readable text }
   function line(opts) {
     var id = "chart-" + (++uid);
     var fig = el("figure", { class: "chart" + (opts.wide ? " chart-wide" : ""), "aria-labelledby": id + "-t" });
@@ -57,11 +58,13 @@
       fig.appendChild(legend);
     }
 
-    var W = opts.wide ? 900 : 640, H = opts.height || 220, L = 52, R = 64, T = 12, B = 26;
+    var W = opts.width || (opts.wide ? 900 : 640), H = opts.height || 220, L = 52, R = 64, T = 12, B = 26;
     var n = opts.months.length;
     var all = [];
     series.forEach(function (s) { s.values.forEach(function (v) { if (v != null && isFinite(v)) all.push(v); }); });
-    var min = Math.min(0, Math.min.apply(null, all)), max = Math.max.apply(null, all);
+    // opts.zero === false lets the axis start near the data (for margins and unit costs).
+    var lo = Math.min.apply(null, all), max = Math.max.apply(null, all);
+    var min = opts.zero === false ? lo - (max - lo) * 0.15 : Math.min(0, lo);
     var ticks = niceTicks(min, max, 4);
     var y0 = ticks[0], y1 = ticks[ticks.length - 1];
     function x(i) { return L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)); }
@@ -87,7 +90,7 @@
       t.textContent = axisFmt(v);
       root.appendChild(t);
     });
-    var every = n > 24 ? 6 : n > 12 ? 3 : n > 6 ? 2 : 1;
+    var every = opts.every || (n > 24 ? 6 : n > 12 ? 3 : n > 6 ? 2 : 1);
     var lastTick = Math.floor((n - 1) / every) * every;
     // Always label the last month. If it sits close to the previous tick, drop that tick so the two don't collide.
     var dropTick = lastTick !== n - 1 && (n - 1) - lastTick < every ? lastTick : -1;
