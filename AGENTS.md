@@ -12,6 +12,7 @@ The Build kit (Session 2) rules no longer apply here. Its steps are finished, an
 
 - **Honest numbers.** Any rate, date, cost or notice that hasn't been checked against a primary source (Federal Register, HTS, CBP, eCFR) is labelled sample. Rules content cites an official source for every claim or is marked `TODO: verify`.
 - **No real brands next to sample data.** Sample product pages use fictional brands and carry the "Sample / illustrative data" tag.
+  - **Class-demo exception (Loftie only).** For a class presentation, the dashboard may show Loftie, a real brand, as its demo company (`dashboard/demo-companies.js`). Real facts (prices from loftie.com, official HTS codes, public shipment records cited as a third-party source) are shown as-is. Every generated number carries "Illustrative, not Loftie's actual data." Loftie images come only from the user's saved copy of loftie.com and carry "Images © Loftie, used for class demonstration only." Before any public pitch, set `DEFAULT_COMPANY = "brightpath"` (the fictional company) in that file.
 - **No secrets in code.** API keys go in `.env`, which stays out of git.
 - **No interview notes or personal details** in this folder. A person is a role.
 - **Save often.** Commit each working feature with a plain message. Pushing to GitHub is fine when we decide to.

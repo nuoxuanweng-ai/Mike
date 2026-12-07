@@ -40,6 +40,11 @@ HEADINGS = {
         "6209",     # babies' garments, not knitted
         "9401.20",  # seats for motor vehicles (car seats)
     ],
+    # Not in a Mike category yet; held so the Loftie class-demo products have their official lines.
+    "other": [
+        "9405",     # luminaires and lighting fittings (bedside lamps, night lights)
+        "6307.90",  # other made up textile articles (sleep masks are often classified here)
+    ],
 }
 
 

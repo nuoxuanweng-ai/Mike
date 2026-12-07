@@ -40,3 +40,6 @@ build-work/
 
 # Browser test screenshots
 .playwright-mcp/
+
+# Saved copy of loftie.com (third-party page, scripts and customer photos): never commit
+/Loftie Alarm Clock*

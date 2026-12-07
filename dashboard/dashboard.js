@@ -31,15 +31,22 @@
     return wrap;
   }
   function tag(kind) {
+    if (kind === "tracked") return el("span", { class: "tracked-tag" }, "Tracked rule");
     return kind === "sample"
       ? el("span", { class: "sample-tag tag-inline" }, "Sample scenario")
       : el("span", { class: "whatif-tag" }, "Your what-if");
   }
+  function demo() { return window.MikeDemo ? window.MikeDemo.current() : null; }
+  // The small tag shown next to generated numbers, or null for the user's own upload.
+  var illus = null;
+  function illusTag() { return illus ? el("span", { class: "sample-tag tag-inline illus-tag" }, illus) : null; }
 
   // ---------- data ----------
 
   function allScenarios() {
-    return P.sampleScenarios().concat(D.loadScenarios().map(function (s) { s.kind = "whatif"; return s; }));
+    var co = demo();
+    var base = co && co.scenarios ? co.scenarios() : P.sampleScenarios();
+    return base.concat(D.loadScenarios().map(function (s) { s.kind = "whatif"; return s; }));
   }
   function categoryOf(sku) {
     var c = H.categoriesFor(digits(sku.hts));
@@ -69,7 +76,8 @@
     var out = [];
     skus.forEach(function (sku) {
       scenarios.forEach(function (s) {
-        if (P.matches(s, sku)) out.push({ sku: sku, scenario: s, impact: P.impact(sku, s) });
+        var hit = s.all ? true : s.skus ? s.skus.indexOf(sku.sku) !== -1 : P.matches(s, sku);
+        if (hit) out.push({ sku: sku, scenario: s, impact: P.impact(sku, s) });
       });
     });
     return out;
@@ -125,7 +133,10 @@
   }
   function cardFoot(c, updated, link) {
     var f = el("div", { class: "card-foot" });
-    f.appendChild(el("span", {}, updated));
+    var left = el("span", { class: "card-foot-left" });
+    left.appendChild(el("span", {}, updated));
+    if (illus) left.appendChild(illusTag());
+    f.appendChild(left);
     if (link) f.appendChild(link);
     c.appendChild(f);
   }
@@ -143,7 +154,9 @@
   function saveStatus(o) { try { localStorage.setItem(STATUS_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } }
 
   // Official general rate as a fraction, when it's a plain percentage or "Free"; otherwise null.
-  function rateOf(sku) {
+  function generalOf(sku) {
+    var co = demo(), a = co && co.dutyAssumptions && co.dutyAssumptions[sku.hts];
+    if (a) return a.rate;
     var row = H.lookup(digits(sku.hts));
     if (!row) return null;
     var r = H.generalRate(row);
@@ -152,6 +165,13 @@
     var m = r.text.match(/^([\d.]+)%$/);
     return m ? +m[1] / 100 : null;
   }
+  function s301Of(sku) { return window.MikeDemo ? window.MikeDemo.dutyParts(sku.hts, sku.origin).s301 : 0; }
+  // Duty as a share of FOB: general rate (or the demo's stated assumption) + Section 301 where the code is fully on a list.
+  function rateOf(sku) {
+    var g = generalOf(sku);
+    return g == null ? null : g + s301Of(sku);
+  }
+  function pctText(r) { return (r * 100).toFixed(1).replace(/\.0$/, "") + "%"; }
 
   function render(container, params) {
     D = window.MikeData; P = window.MikePlans; F = window.MikeForecastModel; C = window.MikeCharts; H = window.MikeHTS;
@@ -191,14 +211,17 @@
     var saved = D.load();
     var hasData = !!(saved && saved.rows && saved.rows.length);
     // No data yet: show the fictional sample company so every card has something in it.
-    var dataset = hasData ? saved : window.MikeSampleCompany.generate();
+    var co = demo();
+    var dataset = hasData ? saved : (co ? co.generate() : window.MikeSampleCompany.generate());
+    var dco = dataset.company && window.MikeDemo ? window.MikeDemo.companies[dataset.company] : null;
+    illus = dataset.source === "sample" ? ((dco && dco.tag) || "Sample / illustrative data") : null;
 
     var head = el("header", { class: "dash-head" });
     head.appendChild(el("h1", { class: "dash-title", id: "dash-heading", tabindex: "-1" }, view === "overview" ? "Dashboard" : item.label));
     head.appendChild(el("p", { class: "dash-sub" }, item.sub));
     if (view !== "upload" && view !== "settings") {
       var src = el("p", { class: "dash-source" });
-      if (dataset.source === "sample") src.appendChild(el("span", { class: "sample-tag tag-inline" }, "Sample / illustrative data"));
+      if (illus) src.appendChild(illusTag());
       src.appendChild(el("span", {}, dataset.name || dataset.fileName || "Your upload"));
       if (!hasData) src.appendChild(arrowLink("#/dashboard?view=upload", "Use your own data"));
       head.appendChild(src);
@@ -215,10 +238,16 @@
     var exp = exposures(skus, allScenarios());
     var box;
     if (view === "overview") overview(panel, rows, skus, exp, dataset);
-    if (view === "products") { box = card("card-pad"); products(box, skus, exp); panel.appendChild(box); }
+    if (view === "products") {
+      if (dco && dco.skus) panel.appendChild(catalog(dco));
+      box = card("card-pad");
+      if (illus) { var t = el("p", { class: "dash-intro" }); t.appendChild(illusTag()); box.appendChild(t); }
+      products(box, skus, exp); panel.appendChild(box);
+    }
     if (view === "alerts") { box = card("card-pad"); exposure(box, skus, exp, container, params); panel.appendChild(box); }
     if (view === "forecast") { box = card("card-pad"); forecast(box, rows, skus, exp, container, params); panel.appendChild(box); }
     if (view === "plans") plans(panel, skus, exp);
+    if (view === "forecast" && illus) box.insertBefore(illusTag(), box.firstChild);
   }
 
   function sidebar(current) {
@@ -275,7 +304,7 @@
     upload.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
     actions.appendChild(file);
     actions.appendChild(upload);
-    var sample = el("button", { type: "button", class: "ghost-button" }, "Load sample company");
+    var sample = el("button", { type: "button", class: "ghost-button" }, "Load the demo company");
     actions.appendChild(sample);
     var tpl = el("button", { type: "button", class: "link-button" }, "Download the CSV template");
     actions.appendChild(tpl);
@@ -315,7 +344,7 @@
     tpl.addEventListener("click", function () { D.download("mike-sales-template.csv", D.templateCSV()); });
     sample.addEventListener("click", function () {
       state.uploadNotes = null;
-      D.save(window.MikeSampleCompany.generate());
+      D.save(demo() ? demo().generate() : window.MikeSampleCompany.generate());
       go("overview");
     });
     file.addEventListener("change", function () {
@@ -352,12 +381,26 @@
 
   // ---------- Overview ----------
 
+  // A change's cost: paperwork (no cost), already paid (in effect), or extra from a date.
+  function costPill(scenario, monthly) {
+    if (!scenario.points) return el("span", { class: "hl hl-note" }, scenario.impactText || "No added cost");
+    var pill = el("span", { class: "hl hl-up" });
+    pill.appendChild(el("span", { class: "hl-arrow", "aria-hidden": "true" }, "▲"));
+    pill.appendChild(document.createTextNode(scenario.inEffect ? wholeMoney(monthly) + "/mo now" : "+" + wholeMoney(monthly) + "/mo"));
+    return pill;
+  }
+  function rateLabel(s) {
+    var g = generalOf(s), x = s301Of(s);
+    if (g == null) return "rate not a plain %";
+    return (g ? pctText(g) : "Free") + (x ? " + " + pctText(x) + " Section 301" : "");
+  }
+
   function overview(panel, rows, skus, exp, dataset) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var updated = "Updated " + whenText(dataset.savedAt);
     var c1 = C.cssVar("--chart-1", "#2563A8"), c2 = C.cssVar("--chart-2", "#2F8F5B");
 
-    // One entry per change, with the products it touches.
+    // One entry per change, with the products it touches. In-effect changes have no future date.
     var byScen = {};
     exp.forEach(function (e) {
       var k = e.scenario.id;
@@ -365,17 +408,23 @@
     });
     var changes = Object.keys(byScen).map(function (k) {
       var c = byScen[k];
-      c.date = P.parseDate(c.scenario.effective);
-      c.monthly = F.sum(c.hits.map(function (h) { return h.impact.monthly; }));
+      c.date = c.scenario.effective ? P.parseDate(c.scenario.effective) : null;
+      c.past = c.scenario.inEffect || (c.date && c.date < today);
+      c.monthly = c.scenario.points ? F.sum(c.hits.map(function (h) { return h.impact.monthly; })) : 0;
       return c;
-    }).filter(function (c) { return c.date; }).sort(function (a, b) { return a.date - b.date; });
-    var upcoming = changes.filter(function (c) { return c.date >= today; });
+    }).filter(function (c) { return c.date || c.scenario.inEffect; });
+    // Coming up first (soonest first), then those already in effect.
+    changes.sort(function (a, b) {
+      if (a.past !== b.past) return a.past ? 1 : -1;
+      return (a.date || 0) - (b.date || 0);
+    });
+    var upcoming = changes.filter(function (c) { return !c.past; });
     var affected = {};
-    upcoming.forEach(function (c) { c.hits.forEach(function (h) { affected[h.sku.sku] = 1; }); });
+    changes.forEach(function (c) { if (c.monthly > 0) c.hits.forEach(function (h) { affected[h.sku.sku] = 1; }); });
     var affectedN = Object.keys(affected).length;
-    var anySample = upcoming.some(function (c) { return c.scenario.kind === "sample"; });
+    var anySample = changes.some(function (c) { return c.scenario.kind === "sample"; });
 
-    // Duty paid each month: FOB cost × each code's official general rate.
+    // Duty paid each month: FOB cost × (general rate + Section 301 where it fully applies).
     var dutyByMonth = {}, unrated = [];
     skus.forEach(function (s) {
       var r = rateOf(s);
@@ -400,26 +449,32 @@
       if (o.arrow) line.appendChild(el("span", { class: "hl-arrow", "aria-hidden": "true" }, o.arrow));
       line.appendChild(el("span", {}, o.line));
       c.appendChild(line);
-      if (o.sample) c.appendChild(el("span", { class: "sample-tag tag-inline kpi-sample" }, "Sample"));
+      if (o.sample) c.appendChild(el("span", { class: "sample-tag tag-inline kpi-sample" }, o.sample));
       row.appendChild(c);
     }
     kpi({ label: "Products tracked", value: String(skus.length), icon: "products", style: accentStyle("consumer-electronics"),
-      line: affectedN ? affectedN + " affected by upcoming changes" : "None affected by upcoming changes", tone: affectedN ? "up" : "" });
+      line: affectedN ? affectedN + " hit by extra duties" : "None hit by extra duties", tone: affectedN ? "up" : "" });
     var thisMonth = upcoming.filter(function (c) { return c.date.getFullYear() === today.getFullYear() && c.date.getMonth() === today.getMonth(); }).length;
     var next = upcoming[0];
     var days = next ? Math.round((next.date - today) / 86400000) : 0;
-    kpi({ label: "Active alerts", value: String(upcoming.length), icon: "alerts", style: accentStyle("import-basics"), tone: "date", sample: anySample,
-      line: thisMonth ? thisMonth + (thisMonth === 1 ? " takes" : " take") + " effect this month" : next ? "Next one takes effect in " + days + " days" : "Nothing coming up" });
+    kpi({ label: "Active alerts", value: String(changes.length), icon: "alerts", style: accentStyle("import-basics"), tone: "date", sample: anySample ? "Sample" : null,
+      line: thisMonth ? thisMonth + (thisMonth === 1 ? " takes" : " take") + " effect this month"
+        : next ? upcoming.length + " coming up, the next in " + days + " days" : "All already in effect" });
     var change = dPrev ? (dNow - dPrev) / dPrev * 100 : 0;
+    var flat = !dPrev || Math.abs(change) < 0.05;
     kpi({ label: "Monthly duty exposure", value: wholeMoney(dNow), icon: "dollar", style: accentStyle("using-mike"),
-      tone: !dPrev || Math.abs(change) < 0.05 ? "" : change > 0 ? "up" : "down", arrow: !dPrev || Math.abs(change) < 0.05 ? "" : change > 0 ? "▲" : "▼",
+      tone: flat ? "" : change > 0 ? "up" : "down", arrow: flat ? "" : change > 0 ? "▲" : "▼", sample: illus ? "Illustrative" : null,
       line: dPrev ? (change >= 0 ? "+" : "−") + Math.abs(change).toFixed(0) + "% vs. last quarter" : "Not enough history to compare" });
     kpi({ label: "Next deadline", value: next ? next.date.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "None", icon: "calendar", style: accentStyle("date"),
-      tone: "date", sample: next && next.scenario.kind === "sample", line: next ? next.scenario.title : "No change touches your products" });
+      tone: "date", sample: next && next.scenario.kind === "sample" ? "Sample" : null,
+      line: next ? (next.scenario.short || next.scenario.title) : "No upcoming change touches your products" });
     panel.appendChild(row);
-    panel.appendChild(el("p", { class: "kpi-note" }, "Duty is your FOB cost × each code's official general rate (HTS column 1), averaged over the last 3 months" +
-      (unrated.length ? ", leaving out " + unrated.length + " product" + (unrated.length > 1 ? "s" : "") + " whose rate isn't a plain percentage" : "") +
-      ". Section 301 and other extra duties aren't included. Alerts and deadlines come from sample scenarios unless you add your own what-if."));
+    var co = demo();
+    var assumed = skus.filter(function (s) { return co && co.dutyAssumptions && co.dutyAssumptions[s.hts]; });
+    panel.appendChild(el("p", { class: "kpi-note" }, "Duty is your FOB cost × each code's official general rate (HTS column 1), plus Section 301 where the code is fully on a list and the goods are from China, averaged over the last 3 months" +
+      (unrated.length ? ", leaving out " + unrated.length + " product" + (unrated.length > 1 ? "s" : "") + " whose rate isn't a plain percentage" : "") + ". " +
+      assumed.map(function (s) { return co.dutyAssumptions[s.hts].note + " "; }).join("") +
+      "Other extra duties aren't included." + (anySample ? " Alerts and deadlines marked Sample come from sample scenarios, not real rules." : "")));
 
     // ---- Landed cost and duty by product ----
     var series = F.monthlySeries(rows);
@@ -438,12 +493,12 @@
       var r = rateOf(s);
       if (r == null) return null;
       var d = F.sum(s.series.slice(-12).map(function (p) { return p.fobTotal; })) * r;
-      return { label: s.product, sub: s.sku + " · " + (r ? (r * 100).toFixed(1).replace(/\.0$/, "") + "%" : "Free"), value: d };
+      return { label: s.product, sub: s.sku + " · " + rateLabel(s), value: d };
     }).filter(Boolean).sort(function (a, b) { return b.value - a.value; });
     var dc = card("card-pad");
     var top = dutyItems[0];
     dc.appendChild(C.bars({ title: "Duty cost by product", format: wholeMoney, items: dutyItems,
-      summary: "Duty paid over the last 12 months at each code's general rate." + (top && top.value ? " Highest: " + top.label + "." : "") }));
+      summary: "Duty over the last 12 months: general rate plus Section 301 where it applies." + (top && top.value ? " Highest: " + top.label + "." : "") }));
     cardFoot(dc, updated, arrowLink("#/dashboard?view=products", "All products"));
     grid.appendChild(dc);
     panel.appendChild(grid);
@@ -457,37 +512,34 @@
     var last = f.months.length - 1;
     var mc = card("card-pad");
     mc.appendChild(C.line({ title: "Margin forecast", months: f.months, labelFor: monthLabel, zero: false, width: 600, height: 340,
-      format: function (v) { return v.toFixed(1) + "%"; }, axisFormat: function (v) { return v.toFixed(0) + "%"; },
-      series: [
+      format: function (v) { return v.toFixed(1) + "%"; }, axisFormat: function (v) { return v.toFixed(1) + "%"; },
+      series: hit ? [
         { name: "Current", color: c1, values: mNow },
         { name: "After the changes", color: c2, values: mAfter, dashFrom: 0, dash: true }
-      ],
+      ] : [{ name: "Current", color: c1, values: mNow }],
       summary: hit
         ? "Gross margin over the next 12 months: " + mNow[last].toFixed(1) + "% as things are, " + mAfter[last].toFixed(1) + "% by " + monthLabel(f.months[last]) + " if the changes go ahead."
-        : "No change touches your products in the next 12 months, so both lines are the same." }));
+        : "Gross margin over the next 12 months, about " + mNow[last].toFixed(1) + "% by " + monthLabel(f.months[last]) + ". No upcoming change adds cost, so there's no second line; duties already in force are in this one." }));
     cardFoot(mc, updated, arrowLink("#/dashboard?view=forecast", "Full forecast"));
     grid2.appendChild(mc);
 
     var tl = card("card-pad timeline-card");
-    cardHead(tl, "Upcoming changes", "Tariff and rule changes that touch your products, soonest first.");
+    cardHead(tl, "Upcoming changes", "Tariff and rule changes that touch your products: coming up first, then those already in effect.");
     if (!changes.length) tl.appendChild(el("p", { class: "dash-empty" }, "No change touches your products yet. Add a what-if under Alerts."));
     var list = el("ol", { class: "timeline" });
     changes.forEach(function (c) {
-      var past = c.date < today;
+      var past = c.past;
       var li = el("li", { class: "tl-item" + (past ? " is-past" : "") });
       li.appendChild(icon("tariff", "tl-icon"));
       var body = el("div", { class: "tl-body" });
       var t = el("p", { class: "tl-title" });
       if (c.scenario.link) t.appendChild(el("a", { href: c.scenario.link }, c.scenario.title)); else t.textContent = c.scenario.title;
       body.appendChild(t);
-      body.appendChild(el("p", { class: "tl-date hl-date" }, (past ? "In effect since " : "Takes effect ") + P.niceDate(c.date)));
-      body.appendChild(el("p", { class: "tl-products" }, c.hits.map(function (h) { return h.sku.product; }).join(", ")));
+      body.appendChild(el("p", { class: "tl-date hl-date" }, !c.date ? "In effect now" : (past ? "In effect since " : "Takes effect ") + P.niceDate(c.date)));
+      body.appendChild(el("p", { class: "tl-products" }, c.scenario.all ? "All products" : (c.scenario.maybe ? "May apply to: " : "") + c.hits.map(function (h) { return h.sku.product; }).join(", ")));
       var meta = el("p", { class: "tl-meta" });
       meta.appendChild(tag(c.scenario.kind));
-      var cost = el("span", { class: "hl hl-up" });
-      cost.appendChild(el("span", { class: "hl-arrow", "aria-hidden": "true" }, "▲"));
-      cost.appendChild(document.createTextNode("+" + wholeMoney(c.monthly) + "/mo"));
-      meta.appendChild(cost);
+      meta.appendChild(costPill(c.scenario, c.monthly));
       body.appendChild(meta);
       li.appendChild(body);
       list.appendChild(li);
@@ -510,16 +562,28 @@
     skus.forEach(function (s) {
       var tr = el("tr");
       var name = el("th", { scope: "row" });
-      name.appendChild(el("span", { class: "cell-main" }, s.product));
-      name.appendChild(el("span", { class: "cell-sub" }, s.sku + " · " + s.origin));
+      var meta = co && co.skus ? co.skus.filter(function (x) { return x.sku === s.sku; })[0] : null;
+      var nameBox = el("div", { class: "prod-cell" });
+      if (meta) nameBox.appendChild(meta.image ? el("img", { src: meta.image, alt: "", class: "prod-thumb"}) : el("span", { class: "prod-thumb prod-thumb-empty", "aria-hidden": "true" }));
+      var nameText = el("span");
+      nameText.appendChild(el("span", { class: "cell-main" }, s.product));
+      nameText.appendChild(el("span", { class: "cell-sub" }, s.sku + " · " + s.origin));
+      nameBox.appendChild(nameText);
+      name.appendChild(nameBox);
       tr.appendChild(name);
       var htsTd = el("td", { class: "num" });
       htsTd.appendChild(el("a", { href: "#/hts/" + s.hts }, s.hts));
       tr.appendChild(htsTd);
       var duty = dutyOf(s);
       var dTd = el("td", { class: "num" });
-      if (duty.text) dTd.textContent = duty.text;
-      else { dTd.appendChild(el("span", { class: "rate-missing" }, "Not verified")); dTd.appendChild(el("span", { class: "todo" }, "TODO: verify")); }
+      if (duty.text) dTd.appendChild(el("span", { class: "cell-main" }, duty.text));
+      else if (duty.row && duty.row.general) {
+        // Official rate in more than one part (e.g. clocks): show it word for word.
+        dTd.appendChild(el("span", { class: "cell-main rate-multi" }, duty.row.general));
+        if (co && co.dutyAssumptions && co.dutyAssumptions[s.hts]) dTd.appendChild(el("span", { class: "cell-sub", title: co.dutyAssumptions[s.hts].note }, "Treated as " + pctText(co.dutyAssumptions[s.hts].rate) + " here (illustrative)"));
+      } else { dTd.appendChild(el("span", { class: "rate-missing" }, "Not verified")); dTd.appendChild(el("span", { class: "todo" }, "TODO: verify")); }
+      if (s301Of(s)) dTd.appendChild(el("span", { class: "cell-sub" }, "+ " + pctText(s301Of(s)) + " Section 301"));
+      if (meta && meta.htsTodo) dTd.appendChild(el("span", { class: "todo", title: meta.htsTodo }, "Code: TODO: verify"));
       tr.appendChild(dTd);
       var stTd = el("td");
       var selId = "status-" + s.sku;
@@ -534,24 +598,25 @@
       });
       stTd.appendChild(sel);
       tr.appendChild(stTd);
-      var hits = upcoming.reduce(function (list, c) { return list.concat(c.hits.filter(function (h) { return h.sku.sku === s.sku; })); }, []);
-      var iTd = el("td", { class: "num" });
-      if (hits.length) {
-        var m = F.sum(hits.map(function (h) { return h.impact.monthly; }));
-        var pill = el("span", { class: "hl hl-up" });
-        pill.appendChild(el("span", { class: "hl-arrow", "aria-hidden": "true" }, "▲"));
-        pill.appendChild(document.createTextNode("+" + wholeMoney(m) + "/mo"));
-        iTd.appendChild(pill);
-        var first = hits.map(function (h) { return P.parseDate(h.scenario.effective); }).sort(function (a, b) { return a - b; })[0];
-        iTd.appendChild(el("span", { class: "cell-sub hl-date" }, "from " + P.niceDate(first)));
-      } else iTd.appendChild(el("span", { class: "cell-sub" }, "No change"));
+      var iTd = el("td", { class: "impact-cell" });
+      var mine = changes.filter(function (c) { return c.hits.some(function (h) { return h.sku.sku === s.sku; }); });
+      mine.forEach(function (c) {
+        var h = c.hits.filter(function (x) { return x.sku.sku === s.sku; })[0];
+        var line = el("span", { class: "impact-line" });
+        line.appendChild(costPill(c.scenario, c.scenario.points ? h.impact.monthly : 0));
+        line.appendChild(el("span", { class: "cell-sub" + (c.past ? "" : " hl-date") }, (c.scenario.short || c.scenario.title) +
+          (c.date && !c.past ? " · from " + P.niceDate(c.date) : "")));
+        iTd.appendChild(line);
+      });
+      if (!mine.length) iTd.appendChild(el("span", { class: "cell-sub" }, "No change"));
       tr.appendChild(iTd);
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
     wrapT.appendChild(table);
     pc.appendChild(wrapT);
-    pc.appendChild(el("p", { class: "hub-note" }, "Status is your own tracking, saved in this browser. Duty rate is the official general rate; China goods may also carry Section 301 tariffs (see Products)."));
+    pc.appendChild(el("p", { class: "hub-note" }, "Status is your own tracking, saved in this browser. Duty rate is the official general rate, with Section 301 shown under it where the code is fully on a list. Hover a TODO to see what's unconfirmed."));
+    if (co && co.credit && dataset.company === co.id) pc.appendChild(el("p", { class: "image-credit-inline" }, co.credit));
     cardFoot(pc, updated, arrowLink("#/dashboard?view=products", "Product details"));
     panel.appendChild(pc);
   }
@@ -559,6 +624,32 @@
   // ---------- Settings ----------
 
   function settings(panel, saved, hasData) {
+    if (window.MikeDemo) {
+      var M = window.MikeDemo;
+      var dc = card("card-pad");
+      cardHead(dc, "Demo company", "Which example company the dashboard shows when you haven't uploaded your own data.");
+      var fs = el("fieldset", { class: "demo-choice" });
+      fs.appendChild(el("legend", { class: "visually-hidden" }, "Demo company"));
+      Object.keys(M.companies).forEach(function (id) {
+        var co = M.companies[id];
+        var lab = el("label", { class: "demo-option" });
+        var r = el("input", { type: "radio", name: "demo-company", value: id });
+        if (M.currentId() === id) r.checked = true;
+        r.addEventListener("change", function () { M.choose(id); go("settings"); });
+        lab.appendChild(r);
+        var txt = el("span");
+        txt.appendChild(el("strong", {}, co.label));
+        txt.appendChild(el("span", { class: "cell-sub" }, co.realBrand
+          ? "Real brand with illustrative numbers. For class demonstration only."
+          : "Fictional company. Use this before any public pitch."));
+        lab.appendChild(txt);
+        fs.appendChild(lab);
+      });
+      dc.appendChild(fs);
+      dc.appendChild(el("p", { class: "hub-note" }, "This switch is saved in this browser only. The setting for everyone is DEFAULT_COMPANY in dashboard/demo-companies.js (now “" + M.companies[M.defaultId].label + "”)." +
+        (hasData ? " You have your own data saved, so the dashboard shows that instead of a demo company." : "")));
+      panel.appendChild(dc);
+    }
     var c = card("card-pad");
     cardHead(c, "Your data", hasData
       ? (saved.name || saved.fileName || "Your upload") + " · " + saved.rows.length.toLocaleString("en-US") + " rows, saved " + whenText(saved.savedAt) + "."
@@ -592,6 +683,40 @@
 
   // ---------- Products ----------
 
+  function catalog(co) {
+    var c = card("card-pad");
+    cardHead(c, "Product catalog", co.blurb + " Names and prices from " + co.pricesChecked + ".");
+    var ul = el("ul", { class: "catalog" });
+    function item(o) {
+      var li = el("li", { class: "catalog-item" });
+      li.appendChild(o.image ? el("img", { src: o.image, alt: o.product, class: "catalog-img"})
+        : el("div", { class: "catalog-img catalog-img-empty" }, "No image saved"));
+      li.appendChild(el("p", { class: "catalog-name" }, o.product));
+      if (o.price) li.appendChild(el("p", { class: "catalog-price" }, "$" + o.price.toFixed(2)));
+      if (o.hts) {
+        var code = el("p", { class: "cell-sub" });
+        code.appendChild(document.createTextNode("HTS "));
+        code.appendChild(el("a", { href: "#/hts/" + o.hts }, o.hts));
+        code.appendChild(document.createTextNode(" · made in " + o.origin + (o.origin === "China" && o.sku === "LF-MASK" ? " (assumed)" : "")));
+        li.appendChild(code);
+      }
+      if (o.htsNote) li.appendChild(el("p", { class: "cell-sub" }, o.htsNote));
+      if (o.htsSource) {
+        var src = el("a", { href: o.htsSource.url, target: "_blank", rel: "noopener noreferrer", class: "cell-sub" }, o.htsSource.label);
+        src.appendChild(el("span", { class: "visually-hidden" }, " (opens in a new tab)"));
+        li.appendChild(src);
+      }
+      if (o.htsTodo) li.appendChild(el("p", { class: "todo-text" }, o.htsTodo));
+      if (o.note) li.appendChild(el("p", { class: "todo-text" }, o.note));
+      ul.appendChild(li);
+    }
+    co.skus.forEach(item);
+    if (co.bundle) item(co.bundle);
+    c.appendChild(ul);
+    if (co.credit) c.appendChild(el("p", { class: "image-credit-inline" }, co.credit));
+    return c;
+  }
+
   function products(panel, skus, exp) {
     panel.appendChild(el("p", { class: "dash-intro" }, "Each SKU with its official general duty rate from the HTS, the Mike category whose rules apply, and any tariff scenario that touches it."));
     var wrapT = el("div", { class: "table-wrap" });
@@ -613,6 +738,7 @@
       var duty = dutyOf(s);
       var dTd = el("td");
       if (duty.text) dTd.textContent = duty.text;
+      else if (duty.row && duty.row.general) dTd.appendChild(el("span", { class: "rate-multi" }, duty.row.general));
       else { dTd.appendChild(el("span", { class: "rate-missing" }, "Rate not verified")); dTd.appendChild(el("span", { class: "todo" }, "TODO: verify")); }
       tr.appendChild(dTd);
       tr.appendChild(s301Cell(s));
@@ -630,7 +756,8 @@
       if (hits.length) hits.forEach(function (h) {
         var line = el("span", { class: "cell-line" });
         line.appendChild(tag(h.scenario.kind));
-        line.appendChild(document.createTextNode(" +" + h.scenario.points + " pts, " + money(h.impact.monthly) + "/mo"));
+        line.appendChild(document.createTextNode(" " + (h.scenario.short || h.scenario.title) + " "));
+        line.appendChild(costPill(h.scenario, h.impact.monthly));
         eTd.appendChild(line);
       });
       else eTd.appendChild(el("span", { class: "cell-sub" }, "None found"));
@@ -661,36 +788,51 @@
 
   function exposure(panel, skus, exp, container, params) {
     var note = el("p", { class: "dash-intro" });
-    note.appendChild(el("span", { class: "sample-tag tag-inline" }, "Sample scenario"));
-    note.appendChild(document.createTextNode(" Sample scenarios come from Mike's illustrative tariff notices. They are not real rule changes: rates and dates are made up. Add your own what-if below to model a real change you've heard about."));
+    if (exp.some(function (e) { return e.scenario.kind === "tracked"; })) {
+      note.appendChild(tag("tracked"));
+      note.appendChild(document.createTextNode(" Tracked rules are real changes, each linked to its official source. Their dollar amounts use this company's sales and costs" + (illus ? ", which here are illustrative" : "") + "."));
+      if (illus) { note.appendChild(document.createTextNode(" ")); note.appendChild(illusTag()); }
+    } else {
+      note.appendChild(el("span", { class: "sample-tag tag-inline" }, "Sample scenario"));
+      note.appendChild(document.createTextNode(" Sample scenarios come from Mike's illustrative tariff notices. They are not real rule changes: rates and dates are made up."));
+    }
+    note.appendChild(document.createTextNode(" Add your own what-if below to model a change you've heard about."));
     panel.appendChild(note);
 
     if (!exp.length) {
       panel.appendChild(el("p", { class: "dash-empty" }, "None of your SKUs match a scenario yet. Add a what-if below."));
     } else {
-      var total = F.sum(exp.map(function (e) { return e.impact.monthly; }));
+      var total = F.sum(exp.map(function (e) { return e.scenario.points ? e.impact.monthly : 0; }));
       var tiles = el("div", { class: "stat-row" });
-      [["Estimated extra landed cost a month", money(total)], ["SKUs touched", String(Object.keys(exp.reduce(function (o, e) { o[e.sku.sku] = 1; return o; }, {})).length) + " of " + skus.length], ["Scenarios matched", String(exp.length)]]
+      [[exp.some(function (e) { return e.scenario.inEffect; }) ? "Duty from these changes a month" : "Estimated extra landed cost a month", money(total)], ["SKUs touched", String(Object.keys(exp.reduce(function (o, e) { o[e.sku.sku] = 1; return o; }, {})).length) + " of " + skus.length], ["Change × product matches", String(exp.length)]]
         .forEach(function (t) { var d = el("div", { class: "stat" }); d.appendChild(el("p", { class: "stat-label" }, t[0])); d.appendChild(el("p", { class: "stat-value" }, t[1])); tiles.appendChild(d); });
       panel.appendChild(tiles);
 
       var wrapT = el("div", { class: "table-wrap" });
       var table = el("table", { class: "dash-table" });
       var hr = el("tr");
-      ["SKU", "Scenario", "Starts", "Change", "Extra duty / unit", "Monthly impact", "Gross margin"].forEach(function (h) { hr.appendChild(el("th", { scope: "col" }, h)); });
+      ["SKU", "Change", "Starts", "Rate", "Duty / unit", "Monthly impact", "Gross margin"].forEach(function (h) { hr.appendChild(el("th", { scope: "col" }, h)); });
       var th = el("thead"); th.appendChild(hr); table.appendChild(th);
       var tb = el("tbody");
+      var explained = {};     // long explanation and sources once per change, not on every row
       exp.sort(function (a, b) { return b.impact.monthly - a.impact.monthly; }).forEach(function (e) {
         var tr = el("tr");
         var sk = el("th", { scope: "row" }); sk.appendChild(document.createTextNode(e.sku.sku)); sk.appendChild(el("span", { class: "cell-sub" }, e.sku.product)); tr.appendChild(sk);
-        var sc = el("td"); sc.appendChild(tag(e.scenario.kind)); sc.appendChild(el("span", { class: "cell-sub" }, e.scenario.title));
-        if (e.scenario.link) { var l = el("a", { href: e.scenario.link, class: "cell-sub" }, "See the sample notice"); sc.appendChild(l); }
+        var sc_ = e.scenario;
+        var sc = el("td"); sc.appendChild(tag(sc_.kind)); sc.appendChild(el("span", { class: "cell-sub" }, sc_.title));
+        var first = !explained[sc_.id]; explained[sc_.id] = 1;
+        if (sc_.what && first) sc.appendChild(el("span", { class: "cell-sub" }, sc_.what));
+        if (sc_.todo) sc.appendChild(el("span", { class: "todo", title: sc_.todo }, "TODO: verify"));
+        if (sc_.link && first) sc.appendChild(el("a", { href: sc_.link, class: "cell-sub", target: sc_.kind === "tracked" ? "_blank" : null, rel: sc_.kind === "tracked" ? "noopener noreferrer" : null },
+          sc_.kind === "tracked" ? "Official notice: " + (sc_.linkLabel || "open") : "See the sample notice"));
+        if (first) (sc_.sources || []).forEach(function (id) { sc.appendChild(sourceLink(id)); });
         tr.appendChild(sc);
-        tr.appendChild(el("td", {}, P.niceDate(P.parseDate(e.scenario.effective))));
-        tr.appendChild(el("td", { class: "num" }, "+" + e.scenario.points + " pts"));
-        tr.appendChild(el("td", { class: "num" }, money(e.impact.extraPerUnit)));
-        tr.appendChild(el("td", { class: "num" }, money(e.impact.monthly)));
-        tr.appendChild(el("td", { class: "num" }, P.pct(e.impact.marginBefore) + " → " + P.pct(e.impact.marginAfter)));
+        tr.appendChild(el("td", { class: sc_.inEffect || (sc_.effective && P.parseDate(sc_.effective) < new Date()) ? "" : "hl-date" },
+          sc_.effective ? P.niceDate(P.parseDate(sc_.effective)) : "In effect"));
+        tr.appendChild(el("td", { class: "num" }, sc_.points ? "+" + sc_.points + (sc_.inEffect ? "%" : " pts") : "Paperwork"));
+        tr.appendChild(el("td", { class: "num" }, sc_.points ? money(e.impact.extraPerUnit) : "–"));
+        var mTd = el("td", { class: "num" }); mTd.appendChild(costPill(sc_, e.impact.monthly)); tr.appendChild(mTd);
+        tr.appendChild(el("td", { class: "num" }, !sc_.points ? "No change" : sc_.inEffect ? P.pct(e.impact.marginBefore) + " (already included)" : P.pct(e.impact.marginBefore) + " → " + P.pct(e.impact.marginAfter)));
         tb.appendChild(tr);
       });
       table.appendChild(tb);
@@ -701,7 +843,8 @@
       var ul = el("ul");
       ["Extra duty per unit = your FOB cost × the change in percentage points ÷ 100. We assume duty is charged on the FOB value.",
        "Monthly impact = your average units a month over the last 12 months × extra duty per unit.",
-       "Gross margin uses your average price over the last 12 months and your average landed cost over the last 3 months."]
+       "Gross margin uses your average price over the last 12 months and your average landed cost over the last 3 months.",
+       "A duty already in force (like Section 301) is shown at what it costs you now; it's already part of your landed cost, so it isn't added again."]
         .forEach(function (t) { ul.appendChild(el("li", {}, t)); });
       how.appendChild(ul);
       panel.appendChild(how);
@@ -793,7 +936,7 @@
     var list = skuId === "all" ? skus : skus.filter(function (s) { return s.sku === skuId; });
     var parts = list.map(function (s) {
       var fc = F.forecastSeries(s.series, horizon);
-      var changes = exp.filter(function (e) { return e.sku.sku === s.sku; }).map(function (e) { return { effectiveMonth: e.scenario.effective.slice(0, 7), points: e.scenario.points }; });
+      var changes = exp.filter(function (e) { return e.sku.sku === s.sku && !e.scenario.inEffect && e.scenario.points && e.scenario.effective; }).map(function (e) { return { effectiveMonth: e.scenario.effective.slice(0, 7), points: e.scenario.points }; });
       return { sku: s, fc: fc, after: F.applyChanges(fc, changes), changes: changes };
     });
     var months = parts[0].fc.months;
@@ -908,7 +1051,49 @@
       panel.appendChild(el("p", { class: "dash-empty" }, "No SKU is touched by a scenario yet. Add a what-if under Alerts."));
       return;
     }
-    exp.forEach(function (e) {
+    var trackedSeen = {};
+    exp.filter(function (e) { return e.scenario.plan; }).forEach(function (e) {
+      if (trackedSeen[e.scenario.id]) return;
+      trackedSeen[e.scenario.id] = 1;
+      var sc = e.scenario;
+      var hits = exp.filter(function (x) { return x.scenario.id === sc.id; });
+      var card_ = el("article", { class: "plan", "aria-labelledby": "plan-" + sc.id });
+      var head = el("div", { class: "plan-head" });
+      head.appendChild(tag(sc.kind));
+      head.appendChild(costPill(sc, F.sum(hits.map(function (h) { return h.impact.monthly; }))));
+      if (sc.points && illus) head.appendChild(illusTag());
+      head.appendChild(el("h2", { class: "plan-title", id: "plan-" + sc.id }, sc.title));
+      card_.appendChild(head);
+      card_.appendChild(el("p", { class: "plan-headline" }, sc.plan.headline));
+      card_.appendChild(el("p", { class: "cell-sub" + (sc.inEffect ? "" : " hl-date") },
+        (sc.effective ? (P.parseDate(sc.effective) < new Date() ? "In effect since " : "Takes effect ") + P.niceDate(P.parseDate(sc.effective)) : "In effect now") +
+        " · " + (sc.all ? "All products" : (sc.maybe ? "May apply to: " : "Applies to: ") + hits.map(function (h) { return h.sku.product; }).join(", "))));
+      if (sc.todo) card_.appendChild(el("p", { class: "plan-todo" }, sc.todo));
+      var ol = el("ol", { class: "plan-steps" });
+      sc.plan.steps.forEach(function (st) {
+        var li = el("li");
+        li.appendChild(el("h3", {}, st.title));
+        li.appendChild(el("p", {}, st.text));
+        if (st.link === "#/hts/") {
+          var codes = el("p", { class: "cell-sub" });
+          hits.forEach(function (h, i) { if (i) codes.appendChild(document.createTextNode(" · ")); codes.appendChild(el("a", { href: "#/hts/" + h.sku.hts }, h.sku.product + " (" + h.sku.hts + ")")); });
+          li.appendChild(codes);
+        }
+        if (st.source) li.appendChild(sourceLink(st.source));
+        ol.appendChild(li);
+      });
+      card_.appendChild(ol);
+      if (sc.link) {
+        var a = el("a", { href: sc.link, target: "_blank", rel: "noopener noreferrer", class: "arrow-link" });
+        a.appendChild(document.createTextNode("Official notice: " + (sc.linkLabel || "open") + " "));
+        a.appendChild(el("span", { "aria-hidden": "true" }, "⟶"));
+        card_.appendChild(a);
+      }
+      var cited = sc.plan.steps.map(function (st) { return st.source; });
+      (sc.sources || []).filter(function (id) { return cited.indexOf(id) === -1; }).forEach(function (id) { card_.appendChild(sourceLink(id)); });
+      panel.appendChild(card_);
+    });
+    exp.filter(function (e) { return !e.scenario.plan; }).forEach(function (e) {
       var fc = F.forecastSeries(e.sku.series, 18);
       var plan = P.plan(e.sku, e.scenario, fc, (categoryOf(e.sku) || {}).id);
       var card = el("article", { class: "plan", "aria-labelledby": "plan-" + e.sku.sku + "-" + e.scenario.id });
