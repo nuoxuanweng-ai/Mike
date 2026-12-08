@@ -49,7 +49,8 @@
       var newRate = isHit ? d.general + SCENARIO.to : oldRate;
       var units = ORDER_UNITS[s.sku] || 1000;
       var extra = s.fob * units * (newRate - oldRate);
-      return { sku: s, units: units, oldRate: oldRate, newRate: newRate, hit: isHit, extra: extra, todo: !!s.htsTodo };
+      return { sku: s, units: units, oldRate: oldRate, newRate: newRate, hit: isHit, extra: extra, todo: !!s.htsTodo,
+        general: d.general, s301: d.s301, s301Name: d.s301Name, change: newRate - oldRate };
     });
   }
   function totals(list) {
@@ -60,7 +61,7 @@
   function tags(parent, scenario) {
     var p = add(parent, el("p", { class: "dm-tags" }));
     add(p, el("span", { class: "sample-tag" }, "Sample data"));
-    if (scenario) add(p, el("span", { class: "sample-tag" }, "Sample scenario, not a real announcement"));
+    if (scenario) add(p, el("span", { class: "sample-tag" }, "Sample scenario: illustrative"));
     add(p, el("span", { class: "dm-tag-note" }, company().tag + "."));
   }
 
@@ -115,47 +116,157 @@
   }
 
   // ---------- ② See your exposure ----------
+  var REQ_LINKS = { "LF-CLOCK": "#/search?q=Loftie%20alarm%20clock", "LF-LAMP": "#/search?q=Loftie%20lamp", "LF-NIGHT": "#/search?q=Loftie%20night%20lights" };
+  var PLACEHOLDER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>';
+  var INFO = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4M8 4.8v.1" stroke-linecap="round"/></svg>';
+
+  function thumb(sku, size) {
+    if (sku.image) return el("img", { src: sku.image, alt: "", width: String(size), height: String(size), class: "dm-thumb" });
+    var ph = el("span", { class: "dm-thumb dm-thumb-empty", "aria-hidden": "true", title: "No image saved for this product" });
+    ph.style.width = ph.style.height = size + "px";
+    ph.innerHTML = PLACEHOLDER;
+    return ph;
+  }
+  function reqLink(sku) { return REQ_LINKS[sku.sku] || "#/hts/" + sku.hts; }
+
   function exposureScreen(wrap) {
     var list = rows();
     var t = totals(list);
     var top = add(wrap, el("div", { class: "dm-top" }));
-    head(add(top, el("div")), "exposure", "Every Loftie product, by HTS code. The " + t.hit.length + " products hit by the change are highlighted.");
+    var left = add(top, el("div"));
+    head(left, "exposure", "Every Loftie product, by HTS code. Click one for details.");
+    var stags = add(left, el("p", { class: "dm-tags dm-tags-top" }));
+    add(stags, el("span", { class: "sample-tag" }, "Sample scenario: illustrative"));
+    add(stags, el("span", { class: "dm-tag-note" }, company().tag + "."));
 
-    var key = add(top, el("div", { class: "dm-key" }));
-    add(key, el("p", { class: "dm-key-label" }, "Extra duty per order, if nothing changes"));
-    add(key, el("p", { class: "dm-key-number" }, "+" + money(t.extra)));
-    add(key, el("p", { class: "dm-key-sub" }, t.hit.length + " of " + list.length + " products hit · starts " + SCENARIO.effective));
+    // Summary card: an added cost, so red with a warning tag, never green.
+    var key = add(top, el("section", { class: "dm-cost", "aria-labelledby": "dm-cost-label" }));
+    var tag = add(key, el("p", { class: "dm-cost-tag", id: "dm-cost-label" }));
+    add(tag, el("span", { "aria-hidden": "true" }, "⚠"));
+    tag.appendChild(document.createTextNode(" Extra duty"));
+    var num = add(key, el("p", { class: "dm-cost-number" }));
+    add(num, el("span", { class: "dm-cost-arrow", "aria-hidden": "true" }, "▲"));
+    num.appendChild(document.createTextNode("+" + money(t.extra)));
+    var sub = add(key, el("p", { class: "dm-cost-sub" }));
+    sub.appendChild(document.createTextNode("per order, if nothing changes · " + t.hit.length + " of " + list.length + " products affected · "));
+    add(sub, el("span", { class: "hl-date" }, "starts " + SCENARIO.effective));
 
-    var scroll = add(wrap, el("div", { class: "dm-table-wrap" }));
-    var table = add(scroll, el("table", { class: "dm-table" }));
-    add(table, el("caption", { class: "visually-hidden" }, "Loftie products: duty before and after the change"));
+    var tableWrap = add(wrap, el("div", { class: "dm-rows-wrap" }));
+    var table = add(tableWrap, el("table", { class: "dm-rows" }));
+    add(table, el("caption", { class: "visually-hidden" }, "Loftie products: duty change and extra cost per order"));
     var hr = add(add(table, el("thead")), el("tr"));
-    ["Product", "HTS code", "Old duty", "New duty", "Extra cost per order"].forEach(function (h, i) {
-      add(hr, el("th", { scope: "col", class: i > 1 ? "num" : null }, h));
+    [["Product", ""], ["HTS code", ""], ["Duty change", "num"], ["Extra cost per order", "num"]].forEach(function (h) {
+      add(hr, el("th", { scope: "col", class: h[1] || null }, h[0]));
     });
     var tb = add(table, el("tbody"));
     list.slice().sort(function (a, b) { return b.hit - a.hit; }).forEach(function (r) {
-      var tr = add(tb, el("tr", { class: r.hit ? "is-hit" : null }));
+      var tr = add(tb, el("tr", { class: r.hit ? "is-hit" : "is-ok" }));
       var th = add(tr, el("th", { scope: "row" }));
-      var pn = add(th, el("span", { class: "dm-prod" }));
-      if (r.sku.image) add(pn, el("img", { src: r.sku.image, alt: "", width: "44", height: "44" }));
-      var pt = add(pn, el("span"));
-      add(pt, el("span", { class: "dm-prod-name" }, r.sku.product));
+      var btn = add(th, el("button", { type: "button", class: "dm-prod-btn", "aria-haspopup": "dialog", "aria-label": r.sku.product + ": show details" }));
+      btn.appendChild(thumb(r.sku, 46));
+      var pt = add(btn, el("span", { class: "dm-prod-text" }));
+      var nm = add(pt, el("span", { class: "dm-prod-line" }));
+      add(nm, el("span", { class: "dm-prod-name" }, r.sku.product));
+      add(nm, el("span", { class: r.hit ? "dm-status dm-status-hit" : "dm-status dm-status-ok" }, r.hit ? "⚠ Affected" : "✓ No change"));
       add(pt, el("span", { class: "dm-prod-sub" }, r.units.toLocaleString("en-US") + " units per order"));
-      if (r.hit) add(pt, el("span", { class: "dm-hit-tag" }, "Hit"));
-      var code = add(tr, el("td", { class: "dm-code" }, r.sku.hts));
-      if (r.todo) add(code, el("span", { class: "dm-dagger", title: "Our best reading of the code. TODO: verify with your broker." }, " †"));
-      add(tr, el("td", { class: "num" }, pct(r.oldRate)));
-      var nd = add(tr, el("td", { class: "num" }));
-      if (r.hit) add(nd, el("span", { class: "hl-up" }, "▲ " + pct(r.newRate)));
-      else nd.textContent = pct(r.newRate);
-      add(tr, el("td", { class: "num dm-extra" }, r.hit ? "+" + money(r.extra) : "No change"));
+      btn.addEventListener("click", function () { openPanel(r); });
+
+      var code = add(tr, el("td", { class: "dm-code" }));
+      add(code, el("span", {}, r.sku.hts));
+      if (r.todo) {
+        var info = add(code, el("button", { type: "button", class: "dm-info", "aria-label": "About this code", "data-tip": "Our best reading of the code. To confirm with a customs broker." }));
+        info.innerHTML = INFO;
+      }
+      var dc = add(tr, el("td", { class: "num dm-duty" }));
+      if (r.hit) {
+        dc.appendChild(document.createTextNode(pct(r.oldRate) + " → "));
+        add(dc, el("strong", { class: "dm-up" }, "▲ " + pct(r.newRate)));
+      } else {
+        dc.appendChild(document.createTextNode(pct(r.oldRate)));
+        add(dc, el("span", { class: "dm-same" }, " unchanged"));
+      }
+      var ex = add(tr, el("td", { class: "num" }));
+      if (r.hit) add(ex, el("strong", { class: "dm-up" }, "+" + money(r.extra)));
+      else add(ex, el("span", { class: "dm-ok-text" }, "No change"));
     });
 
-    add(wrap, el("p", { class: "dm-foot" }, "Old duty = today's general rate plus any Section 301 tariff, from the official HTS. † Code is our best reading; confirm with your broker. Extra cost = unit cost × units × rate change."));
+    var legend = add(wrap, el("p", { class: "dm-legend" }));
+    var li = add(legend, el("span", { class: "dm-legend-icon", "aria-hidden": "true" })); li.innerHTML = INFO;
+    legend.appendChild(document.createTextNode(" Our best reading of the code; confirm with your broker.  ·  Duty = general rate + Section 301, from the official HTS.  ·  Extra cost = unit value × units × rate change."));
     var cta = add(wrap, el("p", { class: "dm-actions" }));
     nextLink(cta, "#/demo/decide", "Decide what to do");
-    tags(wrap, true);
+    if (company().credit) add(wrap, el("p", { class: "dm-credit" }, company().credit));
+  }
+
+  // ---------- Product side panel ----------
+  function htsDescription(code) {
+    var H = window.MikeHTS;
+    var row = H && H.lookup(code.replace(/\D/g, ""));
+    if (!row) return null;
+    // Narrow levels only: skip the long 4-digit heading and the "Other" steps.
+    var path = H.descriptionPath(row);
+    var parts = path.slice(path.length > 1 ? 1 : 0).map(function (p) { return p.text.replace(/:$/, ""); })
+      .filter(function (t) { return !/^other$/i.test(t); });
+    return parts.length ? parts.join(" › ") : path[0].text.replace(/:$/, "") + " › Other";
+  }
+
+  function openPanel(r) {
+    var opener = document.activeElement;
+    var old = document.getElementById("dm-panel");
+    if (old) old.remove();
+    var dlg = el("dialog", { id: "dm-panel", class: "dm-panel", "aria-labelledby": "dm-panel-title" });
+    var inner = add(dlg, el("div", { class: "dm-panel-inner" }));
+    var close = add(inner, el("button", { type: "button", class: "dm-panel-close", "aria-label": "Close" }, "✕"));
+    close.addEventListener("click", function () { dlg.close(); });
+
+    var pic = add(inner, el("div", { class: "dm-panel-pic" }));
+    if (r.sku.image) add(pic, el("img", { src: r.sku.image, alt: r.sku.product }));
+    else { var ph = add(pic, el("span", { class: "dm-thumb-empty dm-panel-ph", "aria-hidden": "true" })); ph.innerHTML = PLACEHOLDER; add(pic, el("span", { class: "dm-muted" }, "No image saved for this product")); }
+
+    add(inner, el("p", { class: r.hit ? "dm-status dm-status-hit" : "dm-status dm-status-ok" }, r.hit ? "⚠ Affected" : "✓ No change"));
+    add(inner, el("h2", { class: "dm-panel-title", id: "dm-panel-title" }, r.sku.product));
+    if (r.sku.desc) add(inner, el("p", { class: "dm-panel-desc" }, r.sku.desc));
+    add(inner, el("p", { class: "dm-panel-price" }, "$" + r.sku.price.toFixed(2) + " retail"));
+    add(inner, el("p", { class: "dm-panel-src" }, "Description and price: " + (company().descriptionsFrom || "loftie.com") + "."));
+
+    var dl = add(inner, el("dl", { class: "dm-panel-facts" }));
+    function fact(k, v) { add(dl, el("dt", {}, k)); var dd = add(dl, el("dd")); if (typeof v === "string") dd.textContent = v; else dd.appendChild(v); return dd; }
+    var codeBox = el("span");
+    add(codeBox, el("strong", {}, r.sku.hts));
+    var desc = htsDescription(r.sku.hts);
+    if (desc) add(codeBox, el("span", { class: "dm-panel-hts" }, desc));
+    var hd = fact("HTS code", codeBox);
+    if (r.sku.htsTodo) add(hd, el("span", { class: "todo", title: r.sku.htsTodo }, "TODO: verify"));
+    fact("Made in", r.sku.origin);
+    fact("Units per order", r.units.toLocaleString("en-US"));
+    fact("Unit value", "$" + r.sku.fob.toFixed(2));
+
+    add(inner, el("h3", { class: "dm-panel-h" }, "Duty breakdown"));
+    var bt = add(inner, el("table", { class: "dm-break" }));
+    var tbd = add(bt, el("tbody"));
+    function brow(label, val, cls) { var tr = add(tbd, el("tr", { class: cls || null })); add(tr, el("th", { scope: "row" }, label)); add(tr, el("td", {}, val)); }
+    brow("Regular rate (HTS general)", pct(r.general));
+    brow("Section 301 (China)" + (r.s301Name ? ", " + r.s301Name : ""), r.s301 ? "+" + pct(r.s301) : "None");
+    brow("Sample change from " + SCENARIO.effective, r.change ? "+" + pct(r.change) : "None", r.change ? "is-up" : null);
+    brow("Total", pct(r.newRate), "is-total");
+    var cost = add(inner, el("p", { class: "dm-panel-cost" }));
+    if (r.hit) {
+      cost.appendChild(document.createTextNode("Extra cost per order "));
+      add(cost, el("strong", { class: "dm-up" }, "▲ +" + money(r.extra)));
+    } else add(cost, el("span", { class: "dm-ok-text" }, "No extra cost from this change"));
+    var a = (company().dutyAssumptions || {})[r.sku.hts];
+    if (a) add(inner, el("p", { class: "dm-panel-src" }, a.note));
+    add(inner, el("p", { class: "dm-panel-src" }, "Rates from the official HTS. Units, unit value and costs: " + company().tag + ". The change is a sample scenario."));
+
+    var go = add(inner, el("a", { href: reqLink(r.sku), class: "dm-btn dm-panel-go" }, "View full requirements "));
+    add(go, el("span", { "aria-hidden": "true" }, "⟶"));
+    go.addEventListener("click", function () { dlg.close(); });
+
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // click outside
+    dlg.addEventListener("close", function () { dlg.remove(); if (opener && opener.focus) opener.focus(); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    close.focus();
   }
 
   // ---------- ③ Decide with confidence ----------
@@ -415,6 +526,9 @@
     var s = STEPS.filter(function (x) { return x.slug === slug; })[0];
     document.title = (s ? s.title : "Sign-ups") + " · Mike";
   }
+
+  // Leaving the page (Back, a link) closes the product panel.
+  window.addEventListener("hashchange", function () { var d = document.getElementById("dm-panel"); if (d && d.open) d.close(); });
 
   window.MikeDemoFlow = { render: render, count: function () { return readSignups().length; } };
 })();

@@ -18,23 +18,28 @@
   var ILLUSTRATIVE = "Illustrative, not Loftie's actual data";
   var CREDIT = "Images © Loftie, used for class demonstration only.";
   var PRICES_CHECKED = "loftie.com, Dec 7, 2026";
+  var DESCRIPTIONS_FROM = "loftie.com product list, read Dec 8, 2026 (shortened)";
   var IMPORTKEY = { label: "importkey.com: public US customs records for Loftie Inc. (third-party source, not official)", url: "https://importkey.com/i/loftie-inc" };
 
   var LOFTIE_SKUS = [
     { sku: "LF-CLOCK", product: "Loftie Clock", hts: "9105.11.40", origin: "China",
       supplier: "Victory Concept Electronics Ltd, Hong Kong (per public shipment records)",
+      desc: "Keeps your phone out of the bedroom, so you can wind down, sleep deeper and wake up calm.",
       fob: 38, freight: 2.4, price: 199.99, base: 1500, growth: 0.014, lead: 70, image: "assets/loftie/clock.jpg",
       htsNote: "Public US customs records list the “Loftie Smart WiFi Clock” under HS 9105.11.40.40 (one May 2026 shipment: 1,350 Black, 504 Red Shell, 252 Sage, 252 Rose Steel, shipped from Yantian, China to Los Angeles). The official HTS lists this line at 8 digits, 9105.11.40, which carries the rate; the last two digits are a statistical suffix.",
       htsSource: IMPORTKEY },
     { sku: "LF-LAMP", product: "Loftie Lamp", hts: "9405.21.80.10", origin: "China", supplier: "Not in public records (illustrative)",
+      desc: "A minimalist bedside lamp and sunrise wake-up light for warm evenings and brighter mornings.",
       fob: 62, freight: 4.6, price: 279.99, base: 520, growth: 0.02, lead: 75, image: "assets/loftie/lamp.png",
       htsTodo: "Code is our reading of the official HTS for an LED bedside lamp with a polycarbonate shell and steel shade (loftie.com). If the steel shade gives the lamp its essential character, 9405.21.60 (6%) may apply instead. TODO: verify." },
     { sku: "LF-NIGHT", product: "Night Lights (Amber)", hts: "9405.42.84.40", origin: "China",
       supplier: "Ningbo Zhaolong Optoelectronic Tech, China (per public shipment records)",
+      desc: "Warm-glow night lights that won't disrupt your sleep. They turn on at dusk and off at dawn.",
       fob: 6.2, freight: 0.7, price: 39.99, base: 820, growth: 0.012, lead: 60, image: null,
       htsTodo: "Public shipment records show “NIGHT LIGHT” under 9405.42.90.00, which is not a line in the current HTS. 9405.42.84.40 (other LED luminaires) is the closest current line. TODO: verify.",
       htsSource: IMPORTKEY },
     { sku: "LF-MASK", product: "Loftie Sleep Mask", hts: "6307.90.98.91", origin: "China", supplier: "Not in public records (illustrative)",
+      desc: "A synthetic-silk sleep mask that blocks out light and doesn't pill in the wash.",
       fob: 3.4, freight: 0.3, price: 25.99, base: 640, growth: 0.016, lead: 55, image: null,
       htsTodo: "Synthetic-silk sleep mask (loftie.com). 6307.90.98.91 (other made up textile articles) is a common reading; CBP rulings for eye masks vary. Country of origin is assumed. TODO: verify." }
   ];
@@ -179,7 +184,7 @@
   var COMPANIES = {
     loftie: {
       id: "loftie", label: "Loftie (class demo)", realBrand: true,
-      tag: ILLUSTRATIVE, credit: CREDIT, pricesChecked: PRICES_CHECKED,
+      tag: ILLUSTRATIVE, credit: CREDIT, pricesChecked: PRICES_CHECKED, descriptionsFrom: DESCRIPTIONS_FROM,
       generate: generateLoftie, scenarios: loftieScenarios, featured: "LF-LAMP",
       skus: LOFTIE_SKUS, bundle: LOFTIE_BUNDLE, dutyAssumptions: LOFTIE_DUTY_ASSUMPTIONS,
       blurb: "NYC-based sleep-wellness brand selling smart bedside products."
