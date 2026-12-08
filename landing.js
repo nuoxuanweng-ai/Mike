@@ -9,7 +9,7 @@
   var lastListHash = "#/";     // where "Back" on a product page goes
   var lastResultsHash = "#/";  // where "Back" on a sample list goes
 
-  var views = ["home-view", "results-view", "hts-view", "samples-view", "page-view", "dashboard-view"];
+  var views = ["home-view", "results-view", "hts-view", "samples-view", "page-view", "dashboard-view", "demo-view"];
 
   // ---------- small helpers ----------
 
@@ -68,6 +68,7 @@
     views.forEach(function (v) { document.getElementById(v).hidden = v !== id; });
     document.body.classList.toggle("is-home", id === "home-view");
     document.getElementById("header-mark").hidden = id === "home-view";
+    document.body.classList.remove("is-demo");
   }
 
   function route() {
@@ -90,6 +91,10 @@
       show("dashboard-view");
       document.title = "Dashboard · Mike";
       if (window.MikeDashboard) window.MikeDashboard.render(document.getElementById("dashboard-view"), r.params);
+    } else if (/^\/demo(\/|$)/.test(r.path)) {   // the 4-screen live demo (demo-flow.js)
+      show("demo-view");
+      document.body.classList.add("is-demo");
+      window.MikeDemoFlow.render(document.getElementById("demo-view"), r.path.split("/")[2] || "alert");
     } else if (r.path === "/search") {
       lastListHash = lastResultsHash = location.hash;
       var f = (r.params.get("f") || "").split(",").filter(function (id) { return cat(id); });

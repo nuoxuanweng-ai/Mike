@@ -1,7 +1,7 @@
 // Site settings you fill in once. Leave a value as "" to keep its placeholder.
 window.MikeConfig = {
   // The "Join the pilot" buttons open this link in a new tab (your Google Form).
-  // Until it's set, the buttons show a short "link not added yet" note instead.
+  // Until it's set, they go to Mike's own sign-up screen (#/demo/signup), which saves sign-ups in the browser.
   PILOT_FORM_URL: "",
 
   // Shown on the Contact page.
@@ -16,13 +16,7 @@ window.MikeConfig = {
       if (a.dataset.wired) return;
       a.dataset.wired = "1";
       if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return; }
-      a.href = "#";
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var note = a.parentNode.querySelector(".pilot-note");
-        if (!note) { note = document.createElement("p"); note.className = "pilot-note"; note.setAttribute("role", "status"); a.parentNode.appendChild(note); }
-        note.textContent = "Placeholder: the pilot sign-up form isn't linked yet.";
-      });
+      a.href = "#/demo/signup";
     });
   }
   window.MikePilot = { wire: wire };

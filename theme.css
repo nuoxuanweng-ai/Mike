@@ -5,20 +5,22 @@
 
 :root {
   /* ---- Page ---- */
-  --bg: #F6F4EE;              /* warm off-white page */
-  --bg-raised: #FBFAF7;       /* very slightly lighter, for inputs and panels */
-  --ink: #1F2A33;             /* main text */
-  --ink-soft: #3A4650;        /* body copy that should feel a touch lighter */
-  --muted: #646B73;           /* secondary text: 4.9:1 on --bg, passes WCAG AA */
+  --bg: #F2F1EA;              /* off-white page */
+  --bg-raised: #F8F7F2;       /* very slightly lighter, for inputs and panels */
+  --ink: #12291F;             /* main text: dark forest green */
+  --ink-soft: #2C4037;        /* body copy that should feel a touch lighter */
+  --muted: #5A665F;           /* secondary text: 5.3:1 on --bg, passes WCAG AA */
   --muted-soft: #8A9199;      /* icons, chevrons and hairline details only (2.9:1, not for text) */
-  --placeholder: #6F767E;     /* search placeholder: still readable */
-  --line: #D9D6CE;            /* 1px dividers and underlines */
-  --line-strong: #BDB9AF;     /* input borders at rest */
+  --placeholder: #636E67;     /* search placeholder: still readable */
+  --line: #D8D7CC;            /* 1px dividers and underlines */
+  --line-strong: #B5B6A9;     /* input borders at rest */
 
   /* ---- Brand (muted, mature) ---- */
-  --brand: #1F5E5B;           /* deep teal-green: logo, focus, links */
-  --brand-2: #2F4B6E;         /* slate blue: secondary links and hover */
-  --focus-ring: rgba(31, 94, 91, 0.16);
+  --brand: #12291F;           /* dark forest green: logo, focus, links, buttons */
+  --brand-2: #2E5A45;         /* lighter forest: hover */
+  --focus-ring: rgba(18, 41, 31, 0.16);
+  --forest: #12291F;          /* dark panels */
+  --mint: #5CFFA8;            /* ONLY the most important number or button on a demo screen; always on --forest or with --forest text */
 
   /* ---- Category accents ----
      Each category uses three values:

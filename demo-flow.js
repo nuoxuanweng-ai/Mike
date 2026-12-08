@@ -1,0 +1,372 @@
+// The 4-screen live demo: ① alert → ② exposure → ③ decide → ④ sign up.
+// Routes: #/demo/alert, #/demo/exposure, #/demo/decide, #/demo/signup, and #/demo/signups (count of saved sign-ups).
+// Example company: Loftie (class demo). The rule change is a SAMPLE SCENARIO, not a real announcement.
+// Order sizes, costs and option estimates are illustrative. Current duty rates come from the official
+// HTS and Section 301 data in content/ (via MikeDemo.dutyParts).
+(function () {
+  var SIGNUPS_KEY = "mike.signups.v1";
+
+  // ---- The sample scenario ----
+  var SCENARIO = {
+    sent: "Dec 8, 2026",
+    effective: "Feb 1, 2027",
+    from: 0.25, to: 0.50,
+    what: "The extra tariff on lamps and LED lights made in China (Section 301) rises from 25% to 50%.",
+    hit: ["LF-LAMP", "LF-NIGHT"]
+  };
+  // Units per purchase order (illustrative).
+  var ORDER_UNITS = { "LF-CLOCK": 2400, "LF-LAMP": 1000, "LF-NIGHT": 3000, "LF-MASK": 2000 };
+
+  var STEPS = [
+    { slug: "alert", num: "1", title: "Know before it hits" },
+    { slug: "exposure", num: "2", title: "See your exposure" },
+    { slug: "decide", num: "3", title: "Decide with confidence" },
+    { slug: "signup", num: "4", title: "Sign up" }
+  ];
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (attrs[k] === false || attrs[k] == null) return;
+      n.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function add(parent, child) { parent.appendChild(child); return child; }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function pct(r) { var p = r * 100; return (Math.round(p * 10) / 10) + "%"; }
+
+  function company() { return window.MikeDemo.companies.loftie; }
+
+  // One row per product: current rate (official data) and the sample new rate.
+  function rows() {
+    return company().skus.map(function (s) {
+      var d = window.MikeDemo.dutyParts(s.hts, s.origin);
+      var oldRate = d.general + d.s301;
+      var isHit = SCENARIO.hit.indexOf(s.sku) !== -1;
+      var newRate = isHit ? d.general + SCENARIO.to : oldRate;
+      var units = ORDER_UNITS[s.sku] || 1000;
+      var extra = s.fob * units * (newRate - oldRate);
+      return { sku: s, units: units, oldRate: oldRate, newRate: newRate, hit: isHit, extra: extra, todo: !!s.htsTodo };
+    });
+  }
+  function totals(list) {
+    var hit = list.filter(function (r) { return r.hit; });
+    return { hit: hit, extra: hit.reduce(function (a, r) { return a + r.extra; }, 0) };
+  }
+
+  function tags(parent, scenario) {
+    var p = add(parent, el("p", { class: "dm-tags" }));
+    add(p, el("span", { class: "sample-tag" }, "Sample data"));
+    if (scenario) add(p, el("span", { class: "sample-tag" }, "Sample scenario, not a real announcement"));
+    add(p, el("span", { class: "dm-tag-note" }, company().tag + "."));
+  }
+
+  function nav(wrap, active) {
+    var ol = add(wrap, el("ol", { class: "dm-nav", "aria-label": "Demo steps" }));
+    STEPS.forEach(function (s) {
+      var li = add(ol, el("li"));
+      var a = add(li, el("a", { href: "#/demo/" + s.slug, class: "dm-nav-link", "aria-current": s.slug === active ? "step" : null }));
+      add(a, el("span", { class: "dm-nav-num", "aria-hidden": "true" }, s.num));
+      add(a, el("span", {}, s.title));
+    });
+  }
+
+  function head(wrap, step, lead) {
+    var s = STEPS.filter(function (x) { return x.slug === step; })[0];
+    add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, s.title));
+    if (lead) add(wrap, el("p", { class: "dm-lead" }, lead));
+  }
+
+  function nextLink(parent, href, text, mint) {
+    var a = add(parent, el("a", { href: href, class: mint ? "dm-btn dm-btn-mint" : "dm-btn" }));
+    a.appendChild(document.createTextNode(text + " "));
+    add(a, el("span", { "aria-hidden": "true" }, "⟶"));
+    return a;
+  }
+
+  // ---------- ① Know before it hits ----------
+  function alertScreen(wrap) {
+    head(wrap, "alert", "Mike watches the rules for your products and emails you the moment one changes.");
+    var t = totals(rows());
+    var mail = add(wrap, el("article", { class: "dm-mail", "aria-label": "Example alert email" }));
+    var top = add(mail, el("div", { class: "dm-mail-head" }));
+    var meta = add(top, el("dl", { class: "dm-mail-meta" }));
+    [["From", "Mike Alerts"], ["To", "Loftie operations team"], ["Date", SCENARIO.sent]].forEach(function (p) {
+      add(meta, el("dt", {}, p[0])); add(meta, el("dd", {}, p[1]));
+    });
+    add(mail, el("h2", { class: "dm-mail-subject" }, "A trade rule changed that affects " + t.hit.length + " of your products."));
+    var body = add(mail, el("div", { class: "dm-mail-body" }));
+    var rows1 = add(body, el("dl", { class: "dm-facts" }));
+    add(rows1, el("dt", {}, "What changed"));
+    var dd = add(rows1, el("dd"));
+    dd.appendChild(document.createTextNode(SCENARIO.what + " "));
+    add(dd, el("span", { class: "hl-date" }, "Starts " + SCENARIO.effective));
+    add(rows1, el("dt", {}, "Your products hit"));
+    add(rows1, el("dd", {}, t.hit.map(function (r) { return r.sku.product; }).join(" and ")));
+    add(rows1, el("dt", {}, "Extra cost"));
+    var cost = add(rows1, el("dd"));
+    add(cost, el("span", { class: "hl-up" }, "▲ about " + money(t.extra) + " per order"));
+    var cta = add(body, el("p", { class: "dm-actions" }));
+    nextLink(cta, "#/demo/exposure", "See my exposure", true);
+    tags(wrap, true);
+  }
+
+  // ---------- ② See your exposure ----------
+  function exposureScreen(wrap) {
+    var list = rows();
+    var t = totals(list);
+    var top = add(wrap, el("div", { class: "dm-top" }));
+    head(add(top, el("div")), "exposure", "Every Loftie product, by HTS code. The " + t.hit.length + " products hit by the change are highlighted.");
+
+    var key = add(top, el("div", { class: "dm-key" }));
+    add(key, el("p", { class: "dm-key-label" }, "Extra duty per order, if nothing changes"));
+    add(key, el("p", { class: "dm-key-number" }, "+" + money(t.extra)));
+    add(key, el("p", { class: "dm-key-sub" }, t.hit.length + " of " + list.length + " products hit · starts " + SCENARIO.effective));
+
+    var scroll = add(wrap, el("div", { class: "dm-table-wrap" }));
+    var table = add(scroll, el("table", { class: "dm-table" }));
+    add(table, el("caption", { class: "visually-hidden" }, "Loftie products: duty before and after the change"));
+    var hr = add(add(table, el("thead")), el("tr"));
+    ["Product", "HTS code", "Old duty", "New duty", "Extra cost per order"].forEach(function (h, i) {
+      add(hr, el("th", { scope: "col", class: i > 1 ? "num" : null }, h));
+    });
+    var tb = add(table, el("tbody"));
+    list.slice().sort(function (a, b) { return b.hit - a.hit; }).forEach(function (r) {
+      var tr = add(tb, el("tr", { class: r.hit ? "is-hit" : null }));
+      var th = add(tr, el("th", { scope: "row" }));
+      var pn = add(th, el("span", { class: "dm-prod" }));
+      if (r.sku.image) add(pn, el("img", { src: r.sku.image, alt: "", width: "44", height: "44" }));
+      var pt = add(pn, el("span"));
+      add(pt, el("span", { class: "dm-prod-name" }, r.sku.product));
+      add(pt, el("span", { class: "dm-prod-sub" }, r.units.toLocaleString("en-US") + " units per order"));
+      if (r.hit) add(pt, el("span", { class: "dm-hit-tag" }, "Hit"));
+      var code = add(tr, el("td", { class: "dm-code" }, r.sku.hts));
+      if (r.todo) add(code, el("span", { class: "dm-dagger", title: "Our best reading of the code. TODO: verify with your broker." }, " †"));
+      add(tr, el("td", { class: "num" }, pct(r.oldRate)));
+      var nd = add(tr, el("td", { class: "num" }));
+      if (r.hit) add(nd, el("span", { class: "hl-up" }, "▲ " + pct(r.newRate)));
+      else nd.textContent = pct(r.newRate);
+      add(tr, el("td", { class: "num dm-extra" }, r.hit ? "+" + money(r.extra) : "No change"));
+    });
+
+    add(wrap, el("p", { class: "dm-foot" }, "Old duty = today's general rate plus any Section 301 tariff, from the official HTS. † Code is our best reading; confirm with your broker. Extra cost = unit cost × units × rate change."));
+    var cta = add(wrap, el("p", { class: "dm-actions" }));
+    nextLink(cta, "#/demo/decide", "Decide what to do");
+    tags(wrap, true);
+  }
+
+  // ---------- ③ Decide with confidence ----------
+  function decideScreen(wrap) {
+    var list = rows();
+    var t = totals(list);
+    head(wrap, "decide", "Three ways to respond, with cost and timing.");
+
+    // Absorb: margin on the hit products before and after (illustrative unit costs).
+    function margin(rate) {
+      var rev = 0, cost = 0;
+      t.hit.forEach(function (r) {
+        rev += r.sku.price * r.units;
+        cost += (r.sku.fob * (1 + rate(r)) + r.sku.freight) * r.units;
+      });
+      return (rev - cost) / rev;
+    }
+    var mOld = margin(function (r) { return r.oldRate; });
+    var mNew = margin(function (r) { return r.newRate; });
+    var raises = t.hit.map(function (r) {
+      var up = Math.ceil(r.sku.fob * (r.newRate - r.oldRate));
+      return r.sku.product.replace(/^Loftie /, "").replace(/ \(.*\)$/, "") + " +$" + up;
+    });
+
+    var options = [
+      { title: "Absorb the cost", cost: money(t.extra) + " per order", costNote: "Margin " + Math.round(mOld * 100) + "% → " + Math.round(mNew * 100) + "%",
+        timing: "Now", timingNote: "Nothing to change", risk: "Lower profit on every order." },
+      { title: "Raise the price", cost: "$0 per order", costNote: raises.join(", ") + " a unit",
+        timing: "1–2 weeks", timingNote: "Update store prices", risk: "Some shoppers may buy less." },
+      { title: "Switch supplier", cost: "$10k–$15k once", costNote: "Then saves " + money(t.extra) + " an order",
+        timing: "3–6 months", timingNote: "Make it in Vietnam", risk: "Must truly be made there, not just shipped from there." }
+    ];
+    var grid = add(wrap, el("div", { class: "dm-options" }));
+    options.forEach(function (o, i) {
+      var c = add(grid, el("article", { class: "dm-option", "aria-labelledby": "dm-opt-" + i }));
+      add(c, el("h2", { class: "dm-opt-title", id: "dm-opt-" + i }, o.title));
+      var dl = add(c, el("dl", { class: "dm-opt-facts" }));
+      add(dl, el("dt", {}, "Estimated cost"));
+      var dd1 = add(dl, el("dd"));
+      add(dd1, el("strong", {}, o.cost));
+      add(dd1, el("span", {}, o.costNote));
+      add(dl, el("dt", {}, "Timing"));
+      var dd2 = add(dl, el("dd"));
+      add(dd2, el("strong", {}, o.timing));
+      add(dd2, el("span", {}, o.timingNote));
+      add(c, el("p", { class: "dm-opt-risk" }, o.risk));
+    });
+
+    var acts = add(wrap, el("div", { class: "dm-decide-actions" }));
+    var connect = add(acts, el("button", { type: "button", class: "dm-btn dm-btn-mint", id: "dm-connect" }, "Connect me with suppliers or buyers"));
+    var broker = add(acts, el("button", { type: "button", class: "dm-btn dm-btn-outline", id: "dm-broker" }, "Send this summary to my broker"));
+    var note = add(wrap, el("div", { class: "dm-note", role: "status" }));
+
+    connect.addEventListener("click", function () {
+      note.textContent = "";
+      add(note, el("p", { class: "dm-note-title" }, "We'll find the right partners and make the intro."));
+      add(note, el("p", {}, "Suppliers outside China for the Lamp and Night Lights, or buyers in other markets. You close the deal."));
+      var p = add(note, el("p", {}));
+      nextLink(p, "#/demo/signup", "Sign up to get introductions");
+      note.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    broker.addEventListener("click", function () {
+      note.textContent = "";
+      add(note, el("p", { class: "dm-note-title" }, "Summary ready for your customs broker"));
+      var pre = add(note, el("ul", { class: "dm-summary" }));
+      add(pre, el("li", {}, "Change: " + SCENARIO.what + " Starts " + SCENARIO.effective + "."));
+      t.hit.forEach(function (r) {
+        add(pre, el("li", {}, r.sku.product + " (HTS " + r.sku.hts + "): " + pct(r.oldRate) + " → " + pct(r.newRate) + ", about +" + money(r.extra) + " per order."));
+      });
+      add(pre, el("li", {}, "Please confirm the codes and rates, and whether any exclusion applies."));
+      add(note, el("p", { class: "dm-muted" }, "Mike works alongside your customs broker, not instead of them. Demo: no email is sent."));
+      note.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    var nx = add(acts, el("a", { href: "#/demo/signup", class: "arrow-link dm-next-quiet" }, "Next: sign up "));
+    add(nx, el("span", { "aria-hidden": "true" }, "⟶"));
+    tags(wrap, true);
+  }
+
+  // ---------- ④ Sign up ----------
+  function readSignups() { try { return JSON.parse(localStorage.getItem(SIGNUPS_KEY)) || []; } catch (e) { return []; } }
+  function saveSignup(entry) {
+    var all = readSignups();
+    entry.at = new Date().toISOString();
+    all.push(entry);
+    try { localStorage.setItem(SIGNUPS_KEY, JSON.stringify(all)); } catch (e) { /* storage blocked */ }
+    return all.length;
+  }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function field(form, id, label, opts) {
+    var w = add(form, el("div", { class: "dm-field" }));
+    var l = add(w, el("label", { for: id }, label));
+    if (opts.optional) add(l, el("span", { class: "dm-optional" }, " (optional)"));
+    var input = add(w, el("input", { id: id, name: id, type: opts.type || "text", autocomplete: opts.autocomplete || "off", placeholder: opts.placeholder || null, required: opts.optional ? null : true }));
+    add(w, el("p", { class: "dm-error", id: id + "-err", role: "alert" }));
+    input.setAttribute("aria-describedby", id + "-err");
+    return input;
+  }
+
+  function signupScreen(wrap) {
+    add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, "Try Mike on your products"));
+    add(wrap, el("p", { class: "dm-lead" }, "Free during our pilot. Pick one, or both."));
+
+    var grid = add(wrap, el("div", { class: "dm-forms" }));
+
+    function makeForm(cfg) {
+      var card = add(grid, el("section", { class: "dm-form-card", "aria-labelledby": cfg.id + "-h" }));
+      add(card, el("h2", { class: "dm-form-title", id: cfg.id + "-h" }, cfg.title));
+      add(card, el("p", { class: "dm-form-sub" }, cfg.sub));
+      var form = add(card, el("form", { novalidate: true, id: cfg.id }));
+      var inputs = cfg.fields.map(function (f) { return field(form, cfg.id + "-" + f.name, f.label, f); });
+      add(form, el("button", { type: "submit", class: cfg.mint ? "dm-btn dm-btn-mint" : "dm-btn" }, cfg.button));
+      var done = add(card, el("p", { class: "dm-done", role: "status" }));
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = true, entry = { type: cfg.type };
+        cfg.fields.forEach(function (f, i) {
+          var v = inputs[i].value.trim();
+          var err = document.getElementById(inputs[i].id + "-err");
+          var msg = "";
+          if (!f.optional && !v) msg = "Please fill this in.";
+          else if (f.type === "email" && v && !validEmail(v)) msg = "Please enter an email like name@company.com.";
+          err.textContent = msg;
+          inputs[i].setAttribute("aria-invalid", msg ? "true" : "false");
+          if (msg && ok) { inputs[i].focus(); ok = false; }
+          entry[f.name] = v;
+        });
+        if (!ok) return;
+        saveSignup(entry);
+        form.reset();
+        done.textContent = cfg.thanks;
+      });
+    }
+
+    makeForm({ id: "dm-alerts", type: "alerts", title: "Sign up for alerts", mint: true, button: "Sign up for alerts",
+      sub: "Get an email when a rule or tariff changes for your products.",
+      thanks: "You're on the list. We'll email you when a change touches your products.",
+      fields: [{ name: "email", label: "Work email", type: "email", autocomplete: "email", placeholder: "name@company.com" },
+               { name: "company", label: "Company", optional: true, autocomplete: "organization" }] });
+    makeForm({ id: "dm-report", type: "sample-report", title: "Get a free sample report", button: "Get my free report",
+      sub: "On one of your products: the rules, duty and exposure, like the screens you just saw.",
+      thanks: "Thanks. We'll send your sample report within 2 business days.",
+      fields: [{ name: "product", label: "Product name", placeholder: "e.g. Sunrise alarm clock" },
+               { name: "hts", label: "HTS code, if you know it", optional: true, placeholder: "e.g. 9105.11.40" },
+               { name: "email", label: "Work email", type: "email", autocomplete: "email", placeholder: "name@company.com" }] });
+
+    var foot = add(wrap, el("p", { class: "dm-foot dm-foot-links" }));
+    var a = add(foot, el("a", { href: "#/demo/alert" }, "↺ Start the demo again"));
+    a.className = "arrow-link";
+    foot.appendChild(document.createTextNode("  ·  "));
+    add(foot, el("a", { href: "#/demo/signups", class: "dm-quiet" }, "Sign-ups saved on this device"));
+  }
+
+  // ---------- Saved sign-ups (for counting) ----------
+  function signupsScreen(wrap) {
+    var all = readSignups();
+    add(wrap, el("p", { class: "dm-eyebrow" }, "For the team"));
+    add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, "Sign-ups"));
+    var alerts = all.filter(function (s) { return s.type === "alerts"; }).length;
+    var reports = all.filter(function (s) { return s.type === "sample-report"; }).length;
+    var stats = add(wrap, el("div", { class: "dm-stats" }));
+    [["Alert sign-ups", alerts], ["Sample report requests", reports], ["Total", all.length]].forEach(function (s) {
+      var d = add(stats, el("div", { class: "dm-stat" }));
+      add(d, el("p", { class: "dm-stat-n" }, String(s[1])));
+      add(d, el("p", { class: "dm-stat-l" }, s[0]));
+    });
+    add(wrap, el("p", { class: "dm-foot" }, "Saved in this browser only, on this device. Download them before clearing your browser data."));
+    if (all.length) {
+      var scroll = add(wrap, el("div", { class: "dm-table-wrap" }));
+      var table = add(scroll, el("table", { class: "dm-table dm-table-small" }));
+      var hr = add(add(table, el("thead")), el("tr"));
+      ["When", "Type", "Email", "Company", "Product", "HTS code"].forEach(function (h) { add(hr, el("th", { scope: "col" }, h)); });
+      var tb = add(table, el("tbody"));
+      all.slice().reverse().forEach(function (s) {
+        var tr = add(tb, el("tr"));
+        [new Date(s.at).toLocaleString("en-US"), s.type === "alerts" ? "Alerts" : "Sample report", s.email, s.company, s.product, s.hts].forEach(function (v) { add(tr, el("td", {}, v || "")); });
+      });
+    }
+    var acts = add(wrap, el("p", { class: "dm-actions" }));
+    var dl = add(acts, el("button", { type: "button", class: "dm-btn", disabled: all.length ? null : true }, "Download as a spreadsheet (CSV)"));
+    dl.addEventListener("click", function () {
+      var cols = ["at", "type", "email", "company", "product", "hts"];
+      var csv = [cols.join(",")].concat(all.map(function (s) {
+        return cols.map(function (c) { return '"' + String(s[c] || "").replace(/"/g, '""') + '"'; }).join(",");
+      })).join("\n");
+      var a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "mike-signups.csv" });
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    var clear = add(acts, el("button", { type: "button", class: "link-button", disabled: all.length ? null : true }, "Clear all"));
+    clear.addEventListener("click", function () {
+      if (!confirm("Delete all " + all.length + " sign-ups saved on this device? Download them first if you need them.")) return;
+      localStorage.removeItem(SIGNUPS_KEY);
+      render(document.getElementById("demo-view"), "signups");
+    });
+    var back = add(wrap, el("p", {}));
+    add(back, el("a", { href: "#/demo/signup", class: "arrow-link" }, "← Back to the sign-up screen"));
+  }
+
+  var SCREENS = { alert: alertScreen, exposure: exposureScreen, decide: decideScreen, signup: signupScreen, signups: signupsScreen };
+
+  function render(view, slug) {
+    if (!SCREENS[slug]) slug = "alert";
+    view.textContent = "";
+    var wrap = add(view, el("div", { class: "demo dm-" + slug }));
+    if (slug !== "signups") nav(wrap, slug);
+    SCREENS[slug](wrap);
+    var h = document.getElementById("dm-heading");
+    if (h) h.focus({ preventScroll: true });
+    var s = STEPS.filter(function (x) { return x.slug === slug; })[0];
+    document.title = (s ? s.title : "Sign-ups") + " · Mike";
+  }
+
+  window.MikeDemoFlow = { render: render, count: function () { return readSignups().length; } };
+})();
