@@ -1,4 +1,6 @@
-// Homepage "See how it works" sample: one product from the demo company, in three steps.
+// Product example: one product from the demo company, in three steps (what changed, what it costs,
+// your options). Shown on the results page when a search names one of the demo company's products
+// (for example "Loftie lamp"); see match().
 // What changed comes from the tracked rule (or the sample notice); costs use the demo company's
 // illustrative numbers, so the whole block is tagged as a sample.
 (function () {
@@ -18,27 +20,45 @@
     return s;
   }
 
-  function render() {
-    var box = document.getElementById("home-sample");
+  // Which demo product a search names: by its distinctive name ("lamp", "night light", "sleep mask")
+  // or by the start of its HTS code. Returns the SKU id, or null.
+  function match(q) {
+    var M = window.MikeDemo;
+    var co = M && M.current();
+    if (!co || !co.skus || !q) return null;
+    var text = " " + q.toLowerCase().replace(/[^a-z0-9. ]+/g, " ").replace(/\s+/g, " ") + " ";
+    var digits = q.replace(/\D/g, "");
+    var hit = co.skus.filter(function (s) {
+      var name = s.product.toLowerCase().replace(/^loftie\s+/, "").replace(/\s*\(.*\)$/, "");
+      var single = name.replace(/s$/, "");
+      if (text.indexOf(" " + name + " ") !== -1 || text.indexOf(" " + single + " ") !== -1) return true;
+      return digits.length >= 6 && s.hts.replace(/\D/g, "").indexOf(digits) === 0;
+    })[0];
+    return hit ? hit.sku : null;
+  }
+
+  function render(box, skuId) {
+    box = box || document.getElementById("home-sample");
     var M = window.MikeDemo, P = window.MikePlans, F = window.MikeForecastModel;
-    if (!box || !M || !P || !F) return;
+    if (!box || !M || !P || !F) return false;
     var co = M.current();
     var rows = co.generate().rows;
-    var sku = P.summarise(rows).filter(function (s) { return s.sku === co.featured; })[0];
+    var want = skuId || co.featured;
+    var sku = P.summarise(rows).filter(function (s) { return s.sku === want; })[0];
     var scenarios = co.scenarios ? co.scenarios() : P.sampleScenarios();
     var sc = sku && scenarios.filter(function (s) {
       if (!s.points) return false;
       return s.skus ? s.skus.indexOf(sku.sku) !== -1 : P.matches(s, sku);
     })[0];
     box.textContent = "";
-    if (!sc) { box.hidden = true; return; }
+    if (!sc) { box.hidden = true; return false; }
     box.hidden = false;
     var imp = P.impact(sku, sc);
     var meta = (co.skus || []).filter(function (x) { return x.sku === sku.sku; })[0] || {};
     var listPrice = meta.price || sku.price;     // the real list price when the company has one
 
     var head = el("div", { class: "home-sample-head" });
-    head.appendChild(el("p", { class: "eyebrow" }, "See how it works"));
+    head.appendChild(el("p", { class: "eyebrow" }, skuId ? "Example for this product" : "See how it works"));
     head.appendChild(el("h2", { class: "home-title", id: "sample-heading" }, "One change, what it costs, what you can do"));
     var tags = el("p", { class: "tag-row" });
     tags.appendChild(el("span", { class: "sample-tag" }, "Sample: illustrative data"));
@@ -115,7 +135,8 @@
     more.appendChild(el("span", { "aria-hidden": "true" }, "⟶"));
     foot.appendChild(more);
     box.appendChild(foot);
+    return true;
   }
 
-  window.MikeHomeSample = { render: render };
+  window.MikeHomeSample = { render: render, match: match };
 })();

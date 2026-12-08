@@ -270,6 +270,14 @@
       if (suggestions.length) wrap.appendChild(renderClassifications(suggestions));
     }
 
+    // Searched one of the demo company's products (e.g. "Loftie lamp")? Show its worked example first.
+    var exampleSku = q && window.MikeHomeSample && window.MikeHomeSample.match(q);
+    if (exampleSku) {
+      var ex = el("section", { class: "home-sample results-example", "aria-labelledby": "sample-heading" });
+      wrap.appendChild(ex);
+      if (!window.MikeHomeSample.render(ex, exampleSku)) ex.remove();
+    }
+
     var body = el("div", { class: "results-body" });
     wrap.appendChild(body);
 
@@ -895,7 +903,6 @@
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;
       FUNNEL = res[5];
-      if (window.MikeHomeSample) window.MikeHomeSample.render();
       window.addEventListener("hashchange", route);
       route();
     })

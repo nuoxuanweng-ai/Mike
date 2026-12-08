@@ -113,7 +113,12 @@
         "smart home",
         "e-reader",
         "projector",
-        "microphone"
+        "microphone",
+        "lamp",
+        "lamps",
+        "night light",
+        "night lights",
+        "sunrise"
       ],
       "sampleProducts": [
         "earbuds",

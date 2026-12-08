@@ -71,37 +71,124 @@
       <div id="home-filters" class="filters-slot"></div>
 
       <div class="pilot-cta">
-        <a class="primary demo-start" href="#/demo/alert">See how Mike works <span aria-hidden="true">⟶</span></a>
+        <a class="primary demo-start" href="#/demo/alert">Watch the demo <span aria-hidden="true">⟶</span></a>
         <a class="pilot-button-secondary arrow-link" data-pilot href="#/demo/signup">Join the pilot</a>
         <a href="#/dashboard" class="arrow-link">Explore the full dashboard <span aria-hidden="true">⟶</span></a>
       </div>
     </div>
 
-    <section id="home-sample" class="home-sample" aria-labelledby="sample-heading" hidden></section>
-    <div class="pilot-cta pilot-cta-after">
-      <a class="primary pilot-button" data-pilot href="#">Join the pilot</a>
-    </div>
+    <!-- How Mike works: three framed steps, each with a small picture of that part of the app (home-guide.js) -->
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" class="guide-heading">How Mike works</h2>
+      <div class="guide-tabs" role="tablist" aria-label="How Mike works, in three steps">
+        <button type="button" role="tab" class="guide-tab" id="guide-tab-1" aria-controls="guide-panel-1" aria-selected="true">
+          <span class="guide-num">01</span>
+          <span class="guide-tab-title">Describe your product</span>
+          <span class="guide-tab-line">In your own words, or an HTS code</span>
+        </button>
+        <button type="button" role="tab" class="guide-tab" id="guide-tab-2" aria-controls="guide-panel-2" aria-selected="false" tabindex="-1">
+          <span class="guide-num">02</span>
+          <span class="guide-tab-title">See the rules and your exposure</span>
+          <span class="guide-tab-line">What applies, and what it costs you</span>
+        </button>
+        <button type="button" role="tab" class="guide-tab" id="guide-tab-3" aria-controls="guide-panel-3" aria-selected="false" tabindex="-1">
+          <span class="guide-num">03</span>
+          <span class="guide-tab-title">Check sources, review plans</span>
+          <span class="guide-tab-line">Official links and next steps</span>
+        </button>
+      </div>
 
-    <section class="how" aria-labelledby="how-heading">
-      <h2 id="how-heading" class="section-title">How Mike works</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-num" aria-hidden="true">01</span>
-          <h3>Describe your product</h3>
-          <p>Type what you plan to import, in your own words.</p>
-        </li>
-        <li>
-          <span class="step-num" aria-hidden="true">02</span>
-          <h3>See the rules that may apply</h3>
-          <p>Mike matches it to a category and lists the federal agencies, requirements and documents involved.</p>
-        </li>
-        <li>
-          <span class="step-num" aria-hidden="true">03</span>
-          <h3>Check the source</h3>
-          <p>Every requirement links to the official government page, so you can confirm it with your broker.</p>
-        </li>
-      </ol>
-      <p class="more"><a href="#/how-it-works" class="arrow-link">Learn more <span aria-hidden="true">⟶</span></a></p>
+      <div class="guide-stage">
+        <!-- 01 -->
+        <div class="guide-panel" role="tabpanel" id="guide-panel-1" aria-labelledby="guide-tab-1" tabindex="0">
+          <div class="frame" aria-hidden="true">
+            <div class="frame-bar"><i></i><i></i><i></i></div>
+            <div class="frame-body">
+              <div class="mock-search"><span class="mock-typed">Loftie lamp</span><span class="mock-caret"></span></div>
+              <div class="mock-row">
+                <span class="mock-label">Matched to</span>
+                <span class="mock-chip mock-chip-blue">Consumer Electronics</span>
+              </div>
+              <div class="mock-codes">
+                <div class="mock-code"><b>9405.21</b><span>Electric table and bedside lamps</span></div>
+                <div class="mock-code"><b>9405.42</b><span>Other LED lights</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-side">
+            <ul class="guide-points">
+              <li>Plain words work: "sunrise lamp"</li>
+              <li>Or paste a code: 9405.21</li>
+              <li>Mike suggests the matching codes</li>
+            </ul>
+            <button type="button" class="guide-try" data-example="Loftie lamp">Try it: search "Loftie lamp" <span aria-hidden="true">⟶</span></button>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="guide-panel" role="tabpanel" id="guide-panel-2" aria-labelledby="guide-tab-2" tabindex="0" hidden>
+          <div class="frame" aria-hidden="true">
+            <div class="frame-bar"><i></i><i></i><i></i></div>
+            <div class="frame-body frame-split">
+              <div class="mock-steps">
+                <div class="mock-step is-done"><span>✓</span>Identify your product</div>
+                <div class="mock-step"><span>2</span>Before production <em class="mock-ag ag-fcc">FCC</em><em class="mock-ag ag-doe">DOE</em></div>
+                <div class="mock-step"><span>3</span>Before shipping <em class="mock-ag ag-cbp">CBP</em></div>
+                <div class="mock-step"><span>4</span>At customs <em class="mock-ag ag-ustr">USTR</em><em class="mock-ag ag-cbp">CBP</em></div>
+                <div class="mock-step"><span>5</span>After import</div>
+              </div>
+              <div class="mock-exposure">
+                <p class="mock-label">Duty on the Loftie Lamp</p>
+                <div class="mock-bars">
+                  <div class="mock-bar"><span style="width: 13%"></span><b>3.9%</b><i>General rate</i></div>
+                  <div class="mock-bar mock-bar-up"><span style="width: 100%"></span><b>28.9%</b><i>+ Section 301 (China)</i></div>
+                </div>
+                <p class="mock-big">▲ $15.50 <small>a unit</small></p>
+                <p class="mock-sample">Sample: illustrative unit cost</p>
+              </div>
+            </div>
+          </div>
+          <div class="guide-side">
+            <ul class="guide-points">
+              <li>Rules in the order you'll need them</li>
+              <li>Each agency, colour-coded</li>
+              <li>Your extra duty, in dollars</li>
+            </ul>
+            <a class="guide-try" href="#/search?q=Loftie%20lamp">See it for the Loftie Lamp <span aria-hidden="true">⟶</span></a>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="guide-panel" role="tabpanel" id="guide-panel-3" aria-labelledby="guide-tab-3" tabindex="0" hidden>
+          <div class="frame" aria-hidden="true">
+            <div class="frame-bar"><i></i><i></i><i></i></div>
+            <div class="frame-body frame-split">
+              <div class="mock-sources">
+                <p class="mock-label">Official sources</p>
+                <div class="mock-source"><b>47 CFR 15.101</b><span>eCFR</span><i>↗</i></div>
+                <div class="mock-source"><b>19 CFR 134.11</b><span>eCFR</span><i>↗</i></div>
+                <div class="mock-source"><b>HTS 9405.21.80</b><span>USITC</span><i>↗</i></div>
+                <div class="mock-source"><b>Section 301 lists</b><span>USTR</span><i>↗</i></div>
+              </div>
+              <div class="mock-plan">
+                <p class="mock-label">Action plan</p>
+                <div class="mock-task is-done"><span>✓</span>Confirm the code with broker</div>
+                <div class="mock-task"><span></span>Raise price $16, or</div>
+                <div class="mock-task"><span></span>Quote a Vietnam supplier</div>
+                <div class="mock-task"><span></span>Send summary to broker</div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-side">
+            <ul class="guide-points">
+              <li>Every rule links to the official source</li>
+              <li>Options with cost and timing</li>
+              <li>Share the plan with your broker</li>
+            </ul>
+            <a class="guide-try" href="#/dashboard?view=plans">Review a sample plan <span aria-hidden="true">⟶</span></a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="pilot-band" aria-labelledby="pilot-heading">
@@ -178,6 +265,7 @@
 <script src="dashboard/charts.js"></script>
 <script src="dashboard/dashboard.js"></script>
 <script src="home-sample.js"></script>
+<script src="home-guide.js"></script>
 <script src="funnel.js"></script>
 <script src="demo-flow.js"></script>
 <script src="app.js"></script>

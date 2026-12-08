@@ -299,7 +299,7 @@
 
     var card = add(grid, el("section", { class: "dm-form-card", "aria-label": "Book a demo" }));
     makeForm(card, {
-      id: "dm-demo", type: "demo", mint: true, grid: true, button: "Book my demo",
+      id: "dm-demo", type: "demo", grid: true, button: "Book my demo",
       small: "No payment. We reply within 1 business day.",
       thanks: function (e) { return "Thanks" + (e.name ? ", " + e.name.split(" ")[0] : "") + ". We'll email you within 1 business day to pick a time."; },
       fields: [
@@ -314,12 +314,18 @@
 
     var side = add(grid, el("aside", { class: "dm-book-side", "aria-label": "What you'll see in the demo" }));
     add(side, el("h2", { class: "dm-side-title" }, "In your demo"));
-    var ul = add(side, el("ul", { class: "dm-checks" }));
-    ["Alerts set up for your own products",
-     "Your exposure by HTS code, in dollars",
-     "Your options, with cost and timing",
-     "A free sample report to keep",
-     "Works alongside your customs broker"].forEach(function (t) { add(ul, el("li", {}, t)); });
+    var ul = add(side, el("ol", { class: "dm-side-steps" }));
+    [["Add your products", "We set up alerts for them"],
+     ["See your exposure", "By HTS code, in dollars"],
+     ["Compare your options", "With cost and timing"],
+     ["Keep a sample report", "Free, on one product"],
+     ["Loop in your broker", "Mike works alongside them"]].forEach(function (t, i) {
+      var li = add(ul, el("li"));
+      add(li, el("span", { class: "dm-side-num", "aria-hidden": "true" }, String(i + 1)));
+      var tx = add(li, el("span"));
+      add(tx, el("strong", {}, t[0]));
+      add(tx, el("span", {}, t[1]));
+    });
 
     // Not ready for a demo: the two lighter options from before.
     var more = add(wrap, el("div", { class: "dm-lighter" }));
