@@ -4,6 +4,7 @@
   var CATS = [];          // from content/categories.json
   var ENTRIES = [];       // from content/entries.json
   var SOURCES = {};
+  var FUNNEL = null;      // from content/funnel.json: step-by-step layout of the results
   var homeSelected = [];  // filters picked on the landing page before searching
   var lastListHash = "#/";     // where "Back" on a product page goes
   var lastResultsHash = "#/";  // where "Back" on a sample list goes
@@ -306,6 +307,19 @@
         matchLine.textContent = "";
       }
 
+      // Regulated categories (and Import & Export Basics) become one step-by-step funnel.
+      var regulated = shown.filter(function (id) { return cat(id).group !== "Guides"; });
+      if (regulated.length && FUNNEL && window.MikeFunnel) {
+        if (regulated.indexOf("import-basics") === -1) regulated.push("import-basics");
+        window.MikeFunnel.render(body, {
+          funnel: FUNNEL, entries: ENTRIES, categoryIds: regulated,
+          productKey: q || regulated.join(","),
+          helpers: { el: el, sourceLink: sourceLink, niceDate: niceDate }
+        });
+        body.appendChild(funnelFooter(regulated));
+        shown = shown.filter(function (id) { return regulated.indexOf(id) === -1; });
+      }
+
       shown.forEach(function (id) {
         var supporting = q && matched.indexOf(id) === -1 && !active.length;
         var notMatched = q && matched.length && matched.indexOf(id) === -1 && active.length;
@@ -603,6 +617,23 @@
     body.appendChild(box);
   }
 
+  // Under the funnel: when the rules were last reviewed, and links to sample products.
+  function funnelFooter(ids) {
+    var foot = el("div", { class: "fn-footer" });
+    var dates = ENTRIES.filter(function (e) { return ids.indexOf(e.category) !== -1 && e.lastReviewed; })
+      .map(function (e) { return e.lastReviewed; }).sort();
+    if (dates.length) foot.appendChild(el("p", { class: "reviewed" }, "Rules last reviewed " + niceDate(dates[dates.length - 1]) + ". Every item links to its official source."));
+    ids.forEach(function (id) {
+      var c = cat(id);
+      if (!c || !c.sampleProducts || !c.sampleProducts.length) return;
+      var a = el("a", { href: "#/samples/" + c.id, class: "arrow-link" });
+      a.appendChild(document.createTextNode("Sample products: " + c.label + " "));
+      a.appendChild(el("span", { "aria-hidden": "true" }, "⟶"));
+      foot.appendChild(el("p", { class: "samples-link" })).appendChild(a);
+    });
+    return foot;
+  }
+
   function renderCategory(c, opts) {
     var section = el("section", { class: "cat-block" + (opts.supporting ? " is-supporting" : ""), style: accentStyle(c.id), "aria-labelledby": "cat-" + c.id });
     var head = el("div", { class: "cat-head" });
@@ -850,7 +881,7 @@
   function load(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
-  Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json"), load("content/section301.json")])
+  Promise.all([load("content/categories.json"), load("content/entries.json"), load("content/hts.json"), load("content/hts-suggestions.json"), load("content/section301.json"), load("content/funnel.json")])
     .then(function (res) {
       CATS = res[0].categories;
       window.MikeHTS.load(res[2], res[3], CATS);
@@ -858,6 +889,7 @@
       window.MikeContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;
+      FUNNEL = res[5];
       if (window.MikeHomeSample) window.MikeHomeSample.render();
       window.addEventListener("hashchange", route);
       route();

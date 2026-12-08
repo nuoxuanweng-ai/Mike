@@ -1,0 +1,95 @@
+{
+  "_about": "Step-by-step layout for the results page. 'items' maps each requirement (R) or document (D) in entries.json, keyed 'entryId|R|sourceId', to a step, a short title, one plain line, its agency and when it applies. 'fold' puts a document inside another item's More. 'when' lists answers that must not be 'no' for the item to show (wireless, battery, power, kids, china). 'extra' adds items that aren't in entries.json, each with its own official source. The full original wording stays under More.",
+  "steps": [
+    { "id": 1, "title": "Identify your product", "why": "The HTS code and country of origin set your duties and which rules apply." },
+    { "id": 2, "title": "Before production", "why": "Testing and certificates must be done before you make or sell the product." },
+    { "id": 3, "title": "Before shipping", "why": "Labels, marks and packing are hard to fix once goods are on the water." },
+    { "id": 4, "title": "At customs", "why": "Entry, duties and filings that clear your goods into the US." },
+    { "id": 5, "title": "After import", "why": "Keep your records and watch for changes to rules and tariffs." }
+  ],
+  "agencies": {
+    "CBP":   { "label": "CBP",       "name": "U.S. Customs and Border Protection", "explain": "Clears goods into the US and collects duties.", "icon": "shield", "color": "--agency-cbp" },
+    "USITC": { "label": "USITC",     "name": "U.S. International Trade Commission", "explain": "Publishes the HTS: product codes and duty rates.", "icon": "book", "color": "--agency-usitc" },
+    "USTR":  { "label": "USTR",      "name": "Office of the U.S. Trade Representative", "explain": "Sets trade actions like Section 301 tariffs.", "icon": "scale", "color": "--agency-ustr" },
+    "FCC":   { "label": "FCC",       "name": "Federal Communications Commission", "explain": "Approves devices that send or receive radio signals.", "icon": "signal", "color": "--agency-fcc" },
+    "DOE":   { "label": "DOE",       "name": "U.S. Department of Energy", "explain": "Sets energy-efficiency standards, including for chargers.", "icon": "bolt", "color": "--agency-doe" },
+    "PHMSA": { "label": "DOT/PHMSA", "name": "Pipeline and Hazardous Materials Safety Administration (DOT)", "explain": "Sets the rules for shipping hazardous goods like lithium batteries.", "icon": "truck", "color": "--agency-phmsa" },
+    "CPSC":  { "label": "CPSC",      "name": "U.S. Consumer Product Safety Commission", "explain": "Sets safety rules for consumer and children's products.", "icon": "check", "color": "--agency-cpsc" }
+  },
+  "questions": [
+    { "id": "wireless", "icon": "wifi", "text": "Does it use Wi-Fi, Bluetooth or other wireless?" },
+    { "id": "battery", "icon": "battery", "text": "Does it contain or ship with a lithium battery?" },
+    { "id": "power", "icon": "plug", "text": "Does it plug in, or come with a charger or power supply?" },
+    { "id": "kids", "icon": "child", "text": "Is it designed mainly for children 12 or under?" }
+  ],
+  "items": {
+    "basics-hts|R|usitc-hts": { "step": 1, "title": "Find your HTS code", "line": "The code that describes your product sets its duty rate.", "agency": "USITC" },
+    "basics-hts|R|cbp-cross": { "step": 1, "title": "Check similar CBP rulings", "line": "See how CBP classified products like yours.", "agency": "CBP" },
+    "basics-hts|R|19cfr177": { "step": 1, "title": "Binding ruling (optional)", "line": "Unsure of the code? Ask CBP to rule before you import.", "agency": "CBP" },
+    "basics-hts|D|19cfr177": { "fold": "basics-hts|R|19cfr177" },
+
+    "basics-duties|R|cbp-duty": { "step": 4, "title": "Work out the duty", "line": "From your HTS code, value and country of origin.", "agency": "CBP" },
+    "basics-duties|R|ustr-301": { "step": 4, "title": "Check Section 301 duty", "line": "Extra duty on many goods from China.", "agency": "USTR", "when": ["china"] },
+    "basics-duties|R|19cfr141-1": { "step": 4, "title": "Pay the duties owed", "line": "The importer is liable for the duty.", "agency": "CBP" },
+
+    "basics-entry|R|cbp-ace": { "step": 4, "title": "File the customs entry", "line": "Filed electronically in ACE, usually by your broker.", "agency": "CBP" },
+    "basics-entry|R|19cfr143-21": { "step": 4, "title": "Check for informal entry", "line": "Shipments of $2,500 or less may qualify, with exceptions.", "agency": "CBP" },
+    "basics-entry|R|19cfr142-4": { "step": 4, "title": "Have a customs bond", "line": "Generally required before goods are released.", "agency": "CBP" },
+    "basics-entry|R|19cfr141-81": { "step": 3, "title": "Commercial invoice", "line": "One for each shipment.", "agency": "CBP", "doc": true },
+    "basics-entry|D|19cfr141-81": { "fold": "basics-entry|R|19cfr141-81" },
+    "basics-entry|D|19cfr113": { "fold": "basics-entry|R|19cfr142-4" },
+    "basics-entry|D|19cfr142-3": { "step": 3, "title": "Packing list", "line": "Where appropriate, with the shipment.", "agency": "CBP" },
+    "basics-entry|D|19cfr141-11": { "step": 3, "title": "Bill of lading or air waybill", "line": "Shows your right to make entry.", "agency": "CBP" },
+
+    "basics-broker|R|19cfr111-2": { "step": 4, "title": "Use a licensed broker", "line": "Customs brokers must hold a CBP license.", "agency": "CBP" },
+    "basics-broker|R|cbp-brokers": { "fold": "basics-broker|R|19cfr111-2" },
+    "basics-broker|D|19cfr141-46": { "step": 4, "title": "Broker power of attorney", "line": "Your broker needs it before acting for you.", "agency": "CBP" },
+
+    "basics-ior|R|19usc1484": { "step": 4, "title": "Use reasonable care", "line": "The importer of record answers for the entry.", "agency": "CBP" },
+    "basics-ior|R|19cfr24-5": { "step": 4, "title": "Get an importer number", "line": "CBP Form 5106, with your first formal entry.", "agency": "CBP" },
+    "basics-ior|D|19cfr24-5": { "fold": "basics-ior|R|19cfr24-5" },
+
+    "basics-marking|R|19cfr134-11": { "step": 3, "title": "Mark the country of origin", "line": "In English, legible and permanent, on the item or box.", "agency": "CBP" },
+
+    "electronics-overview|R|47cfr15-201": { "step": 2, "title": "FCC certification for radios", "line": "Wi-Fi and Bluetooth devices need it before marketing.", "agency": "FCC", "when": ["wireless"] },
+    "electronics-overview|R|47cfr15-101": { "step": 2, "title": "FCC authorization (digital)", "line": "Most digital electronics need certification or an SDoC.", "agency": "FCC" },
+    "electronics-overview|R|47cfr2-1204": { "step": 4, "title": "FCC import condition", "line": "Radio-frequency devices need a valid authorization to import.", "agency": "FCC" },
+    "electronics-overview|R|47cfr15-19": { "step": 3, "title": "FCC label and FCC ID", "line": "Compliance statement on the device; FCC ID if certified.", "agency": "FCC" },
+    "electronics-overview|R|10cfr430-32": { "step": 2, "title": "Charger energy standards", "line": "Power supplies and chargers must meet DOE standards.", "agency": "DOE", "when": ["power"] },
+    "electronics-overview|R|49cfr173-185": { "step": 3, "title": "Lithium battery shipping", "line": "Hazmat shipping rules, in or packed with the device.", "agency": "PHMSA", "when": ["battery"] },
+    "electronics-overview|R|16cfr1110-7": { "step": 2, "title": "CPSC certificate, if a rule applies", "line": "For foreign-made products, the importer certifies.", "agency": "CPSC" },
+    "electronics-overview|R|ustr-301": { "step": 4, "title": "Check Section 301 duty", "line": "Extra duty on many goods from China.", "agency": "USTR", "when": ["china"] },
+    "electronics-overview|R|19cfr134-11": { "step": 3, "title": "Mark the country of origin", "line": "In English, legible and permanent, on the item or box.", "agency": "CBP" },
+    "electronics-overview|D|47cfr2-907": { "step": 2, "title": "FCC Grant (FCC ID)", "line": "The approval document for certified devices.", "agency": "FCC", "doc": true, "when": ["wireless"] },
+    "electronics-overview|D|47cfr2-906": { "step": 2, "title": "SDoC compliance information", "line": "Where the SDoC path applies.", "agency": "FCC", "doc": true },
+    "electronics-overview|D|49cfr173-185": { "fold": "electronics-overview|R|49cfr173-185" },
+    "electronics-overview|D|47cfr2-948": { "step": 2, "title": "FCC test reports", "line": "From an accredited lab the FCC recognizes.", "agency": "FCC", "doc": true, "when": ["wireless"] },
+    "electronics-overview|D|16cfr1110": { "step": 2, "title": "Certificate of compliance", "line": "Only if a CPSC rule applies.", "agency": "CPSC", "doc": true },
+
+    "childrens-overview|R|16cfr1200-2": { "step": 1, "title": "Is it a children's product?", "line": "Designed or intended mainly for children 12 or under.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1107-20": { "step": 2, "title": "Third-party lab testing", "line": "Tested at a CPSC-accepted lab.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1110-7": { "step": 2, "title": "Issue the certificate", "line": "For foreign-made products, the importer certifies.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|15usc1278a": { "step": 2, "title": "Lead content limit", "line": "100 ppm in any part, with some exceptions.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1303": { "step": 2, "title": "Lead in paint limit", "line": "Paint and coatings: 90 ppm (0.009%) or less.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1307": { "step": 2, "title": "Phthalates limit", "line": "Toys and child care articles: 0.1% or less.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|15usc2063": { "step": 3, "title": "Tracking labels", "line": "Permanent marks on product and packaging.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1250": { "step": 2, "title": "Toy safety standard", "line": "Toys must meet ASTM F963.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1501": { "step": 2, "title": "No small parts (under 3)", "line": "For toys and articles for children under 3.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1500-19": { "step": 3, "title": "Choking-hazard warnings", "line": "Some toys for older children need them.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1615": { "step": 2, "title": "Sleepwear flammability", "line": "Children's sleepwear, sizes 0 to 14.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1130": { "step": 3, "title": "Product registration card", "line": "For durable infant or toddler products.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|R|16cfr1110-13": { "step": 4, "title": "CPSC eFiling at entry", "line": "Certificate data filed with the entry, from Jul 8, 2026.", "agency": "CPSC", "when": ["kids"] },
+    "childrens-overview|D|16cfr1110": { "step": 2, "title": "Children's Product Certificate", "line": "Issued by the importer.", "agency": "CPSC", "doc": true, "when": ["kids"] },
+    "childrens-overview|D|16cfr1107-20": { "fold": "childrens-overview|R|16cfr1107-20" },
+    "childrens-overview|D|cpsc-labs": { "fold": "childrens-overview|R|16cfr1107-20" },
+    "childrens-overview|D|15usc2063": { "fold": "childrens-overview|R|15usc2063" },
+    "childrens-overview|D|16cfr1130": { "fold": "childrens-overview|R|16cfr1130" }
+  },
+  "extra": [
+    { "key": "x-origin", "step": 1, "title": "Confirm country of origin", "line": "Where it's made, or substantially transformed.", "more": "Country of origin is the country of manufacture, production or growth. Further work in another country must be a substantial transformation to change it.", "agency": "CBP", "source": "19cfr134-1" },
+    { "key": "x-cpsc-efiling", "category": "consumer-electronics", "step": 4, "title": "CPSC eFiling, if a rule applies", "line": "If it needs a CPSC certificate, file its data at entry.", "more": "Certificate data must be eFiled with CBP at entry. This applies from Jul 8, 2026, and from Jan 8, 2027 for goods entered from a foreign trade zone.", "agency": "CPSC", "source": "16cfr1110-13" },
+    { "key": "x-ior-declaration", "step": 4, "title": "Declare U.S. importer status", "line": "From Jan 5, 2027, every entry says Yes or No.", "more": "At the time of filing each entry and entry summary, the importer of record (or its broker) declares whether it qualifies as a U.S. importer of record under the new 19 CFR 110.2.", "date": "2027-01-05", "agency": "CBP", "source": "fr-2026-22735" },
+    { "key": "x-records", "step": 5, "title": "Keep import records", "line": "Keep them 5 years from the date of entry.", "more": "Records required by CBP are kept 5 years from the date of entry, with some exceptions (for example, packing lists for 60 days after release).", "agency": "CBP", "source": "19cfr163-4" },
+    { "key": "x-alerts", "step": 5, "title": "Watch for changes", "line": "Get alerts when a rule or tariff for this product changes.", "link": "#/dashboard?view=alerts", "linkText": "Open alerts" }
+  ]
+}

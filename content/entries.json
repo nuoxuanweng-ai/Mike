@@ -13,6 +13,8 @@
     "19cfr24-5": { "label": "19 CFR 24.5: Filing identification number (CBP Form 5106)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-24.5", "verified": true },
     "19cfr111-2": { "label": "19 CFR 111.2: Broker license required", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-111.2", "verified": true },
     "19cfr113": { "label": "19 CFR Part 113: CBP bonds", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/part-113", "verified": true },
+    "19cfr134-1": { "label": "19 CFR 134.1: Definitions (country of origin, substantial transformation)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-134.1", "verified": true },
+    "19cfr163-4": { "label": "19 CFR 163.4: Record retention period (5 years from the date of entry)", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-163.4", "verified": true },
     "19cfr134-11": { "label": "19 CFR 134.11: Country of origin marking", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-134.11", "verified": true },
     "19cfr141-1": { "label": "19 CFR 141.1: Liability of importer for duties", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.1", "verified": true },
     "19cfr141-81": { "label": "19 CFR 141.81: Invoice for each shipment", "agency": "eCFR", "url": "https://www.ecfr.gov/current/title-19/section-141.81", "verified": true },

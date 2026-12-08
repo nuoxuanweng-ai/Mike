@@ -71,6 +71,15 @@
   --card-radius: 14px;
   --card-shadow: 0 1px 2px rgba(31, 42, 51, 0.04), 0 8px 24px rgba(31, 42, 51, 0.05);
 
+  /* ---- Agency badges on the results steps (text colours pass 4.5:1 on white and their tint) ---- */
+  --agency-cbp: #0C6760;
+  --agency-usitc: #2F4B6E;
+  --agency-ustr: #8A5317;
+  --agency-fcc: #3451C4;
+  --agency-doe: #735A18;
+  --agency-phmsa: #9C3F6C;
+  --agency-cpsc: #24724A;
+
   /* ---- Highlights for changes (text passes 4.5:1 on both the page and the tint) ----
      cost-up: costs or duties going up, with ▲.  cost-down: going down, with ▼.  date: when something happens. */
   --cost-up: #A33A2B;   --cost-up-bg: #F7E9E5;
