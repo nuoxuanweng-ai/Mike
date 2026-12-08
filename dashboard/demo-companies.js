@@ -106,6 +106,10 @@
     return { source: "sample", company: "loftie", name: LOFTIE_NAME + " (class demo)", rows: rows, savedAt: new Date().toISOString() };
   }
 
+  // Start dates checked in the notice itself (83 FR 47974, DATES: "September 24, 2018").
+  // Other lists have no checked date here, so none is shown for them.
+  var S301_START = { "9903.88.03": "2018-09-24" };
+
   // The real changes Mike tracks, as they touch Loftie's products. Built from the official data in content/.
   function loftieScenarios() {
     var list = [];
@@ -123,7 +127,7 @@
         id: "t-s301-" + digits(k), kind: "tracked", type: "duty", inEffect: true,
         title: "Section 301 " + g.d.s301Name + " tariff on goods from China (+" + pts + "%)",
         short: "Section 301 " + g.d.s301Name + ", +" + pts + "%",
-        skus: g.skus, points: pts, effective: null,
+        skus: g.skus, points: pts, effective: null, startedOn: S301_START[g.d.s301Heading] || null,
         impactText: "Already in your landed cost",
         what: "An extra " + pts + "% duty on top of the general rate, for these codes when the goods are from China. It is in force now, so it's part of what you pay today, not a future rise.",
         link: g.d.s301Notice ? g.d.s301Notice.url : null, linkLabel: g.d.s301Notice ? g.d.s301Notice.label : null,
@@ -176,7 +180,7 @@
     loftie: {
       id: "loftie", label: "Loftie (class demo)", realBrand: true,
       tag: ILLUSTRATIVE, credit: CREDIT, pricesChecked: PRICES_CHECKED,
-      generate: generateLoftie, scenarios: loftieScenarios,
+      generate: generateLoftie, scenarios: loftieScenarios, featured: "LF-LAMP",
       skus: LOFTIE_SKUS, bundle: LOFTIE_BUNDLE, dutyAssumptions: LOFTIE_DUTY_ASSUMPTIONS,
       blurb: "NYC-based sleep-wellness brand selling smart bedside products."
     },
@@ -184,7 +188,8 @@
       id: "brightpath", label: "Brightpath Goods Co. (fictional)",
       tag: "Sample / illustrative data",
       generate: function () { return window.MikeSampleCompany.generate(); },
-      scenarios: null      // uses the sample notices from the illustrative product pages
+      scenarios: null,     // uses the sample notices from the illustrative product pages
+      featured: "BP-EAR-02"
     }
   };
 

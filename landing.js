@@ -858,6 +858,7 @@
       window.MikeContent = { categories: CATS, entries: res[1].entries, sources: res[1].sources, hts: res[2] };
       ENTRIES = res[1].entries;
       SOURCES = res[1].sources;
+      if (window.MikeHomeSample) window.MikeHomeSample.render();
       window.addEventListener("hashchange", route);
       route();
     })
