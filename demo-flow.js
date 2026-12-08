@@ -5,6 +5,7 @@
 // HTS and Section 301 data in content/ (via MikeDemo.dutyParts).
 (function () {
   var SIGNUPS_KEY = "mike.signups.v1";
+  var TYPE_LABEL = { demo: "Demo request", alerts: "Alerts", "sample-report": "Sample report" };
 
   // ---- The sample scenario ----
   var SCENARIO = {
@@ -21,7 +22,7 @@
     { slug: "alert", num: "1", title: "Know before it hits" },
     { slug: "exposure", num: "2", title: "See your exposure" },
     { slug: "decide", num: "3", title: "Decide with confidence" },
-    { slug: "signup", num: "4", title: "Sign up" }
+    { slug: "signup", num: "4", title: "Book a demo" }
   ];
 
   function el(tag, attrs, text) {
@@ -213,7 +214,7 @@
       add(note, el("p", { class: "dm-note-title" }, "We'll find the right partners and make the intro."));
       add(note, el("p", {}, "Suppliers outside China for the Lamp and Night Lights, or buyers in other markets. You close the deal."));
       var p = add(note, el("p", {}));
-      nextLink(p, "#/demo/signup", "Sign up to get introductions");
+      nextLink(p, "#/demo/signup", "Book a demo to get introductions");
       note.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     broker.addEventListener("click", function () {
@@ -229,7 +230,7 @@
       note.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    var nx = add(acts, el("a", { href: "#/demo/signup", class: "arrow-link dm-next-quiet" }, "Next: sign up "));
+    var nx = add(acts, el("a", { href: "#/demo/signup", class: "arrow-link dm-next-quiet" }, "Next: book a demo "));
     add(nx, el("span", { "aria-hidden": "true" }, "⟶"));
     tags(wrap, true);
   }
@@ -246,65 +247,105 @@
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
   function field(form, id, label, opts) {
-    var w = add(form, el("div", { class: "dm-field" }));
+    var w = add(form, el("div", { class: "dm-field" + (opts.half ? " dm-half" : "") }));
     var l = add(w, el("label", { for: id }, label));
     if (opts.optional) add(l, el("span", { class: "dm-optional" }, " (optional)"));
-    var input = add(w, el("input", { id: id, name: id, type: opts.type || "text", autocomplete: opts.autocomplete || "off", placeholder: opts.placeholder || null, required: opts.optional ? null : true }));
+    var input;
+    if (opts.options) {
+      input = add(w, el("select", { id: id, name: id }));
+      opts.options.forEach(function (o) { add(input, el("option", { value: o }, o)); });
+    } else {
+      input = add(w, el("input", { id: id, name: id, type: opts.type || "text", autocomplete: opts.autocomplete || "off", placeholder: opts.placeholder || null, required: opts.optional ? null : true }));
+    }
     add(w, el("p", { class: "dm-error", id: id + "-err", role: "alert" }));
     input.setAttribute("aria-describedby", id + "-err");
     return input;
   }
 
-  function signupScreen(wrap) {
-    add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, "Try Mike on your products"));
-    add(wrap, el("p", { class: "dm-lead" }, "Free during our pilot. Pick one, or both."));
-
-    var grid = add(wrap, el("div", { class: "dm-forms" }));
-
-    function makeForm(cfg) {
-      var card = add(grid, el("section", { class: "dm-form-card", "aria-labelledby": cfg.id + "-h" }));
-      add(card, el("h2", { class: "dm-form-title", id: cfg.id + "-h" }, cfg.title));
-      add(card, el("p", { class: "dm-form-sub" }, cfg.sub));
-      var form = add(card, el("form", { novalidate: true, id: cfg.id }));
-      var inputs = cfg.fields.map(function (f) { return field(form, cfg.id + "-" + f.name, f.label, f); });
-      add(form, el("button", { type: "submit", class: cfg.mint ? "dm-btn dm-btn-mint" : "dm-btn" }, cfg.button));
-      var done = add(card, el("p", { class: "dm-done", role: "status" }));
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var ok = true, entry = { type: cfg.type };
-        cfg.fields.forEach(function (f, i) {
-          var v = inputs[i].value.trim();
-          var err = document.getElementById(inputs[i].id + "-err");
-          var msg = "";
-          if (!f.optional && !v) msg = "Please fill this in.";
-          else if (f.type === "email" && v && !validEmail(v)) msg = "Please enter an email like name@company.com.";
-          err.textContent = msg;
-          inputs[i].setAttribute("aria-invalid", msg ? "true" : "false");
-          if (msg && ok) { inputs[i].focus(); ok = false; }
-          entry[f.name] = v;
-        });
-        if (!ok) return;
-        saveSignup(entry);
-        form.reset();
-        done.textContent = cfg.thanks;
+  // A form that checks its fields, saves the entry in this browser and says thank you.
+  function makeForm(parent, cfg) {
+    var form = add(parent, el("form", { novalidate: true, id: cfg.id, class: "dm-form" + (cfg.grid ? " dm-form-grid" : "") }));
+    var inputs = cfg.fields.map(function (f) { return field(form, cfg.id + "-" + f.name, f.label, f); });
+    var row = add(form, el("div", { class: "dm-form-submit" }));
+    add(row, el("button", { type: "submit", class: cfg.mint ? "dm-btn dm-btn-mint" : "dm-btn" }, cfg.button));
+    if (cfg.small) add(row, el("p", { class: "dm-form-small" }, cfg.small));
+    var done = add(parent, el("p", { class: "dm-done", role: "status" }));
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true, entry = { type: cfg.type };
+      cfg.fields.forEach(function (f, i) {
+        var v = inputs[i].value.trim();
+        var err = document.getElementById(inputs[i].id + "-err");
+        var msg = "";
+        if (!f.optional && !f.options && !v) msg = "Please fill this in.";
+        else if (f.type === "email" && v && !validEmail(v)) msg = "Please enter an email like name@company.com.";
+        err.textContent = msg;
+        inputs[i].setAttribute("aria-invalid", msg ? "true" : "false");
+        if (msg && ok) { inputs[i].focus(); ok = false; }
+        entry[f.name] = v;
       });
-    }
+      if (!ok) return;
+      saveSignup(entry);
+      form.reset();
+      done.textContent = typeof cfg.thanks === "function" ? cfg.thanks(entry) : cfg.thanks;
+    });
+  }
 
-    makeForm({ id: "dm-alerts", type: "alerts", title: "Sign up for alerts", mint: true, button: "Sign up for alerts",
-      sub: "Get an email when a rule or tariff changes for your products.",
+  function signupScreen(wrap) {
+    add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, "Book a demo"));
+    add(wrap, el("p", { class: "dm-lead" }, "20 minutes on your own products. Free during our pilot."));
+
+    var grid = add(wrap, el("div", { class: "dm-book" }));
+
+    var card = add(grid, el("section", { class: "dm-form-card", "aria-label": "Book a demo" }));
+    makeForm(card, {
+      id: "dm-demo", type: "demo", mint: true, grid: true, button: "Book my demo",
+      small: "No payment. We reply within 1 business day.",
+      thanks: function (e) { return "Thanks" + (e.name ? ", " + e.name.split(" ")[0] : "") + ". We'll email you within 1 business day to pick a time."; },
+      fields: [
+        { name: "name", label: "Your name", autocomplete: "name", half: true },
+        { name: "email", label: "Work email", type: "email", autocomplete: "email", placeholder: "name@company.com", half: true },
+        { name: "company", label: "Company", autocomplete: "organization", half: true },
+        { name: "products", label: "How many products do you import?", options: ["1–10", "11–50", "51–200", "More than 200"], half: true },
+        { name: "imports", label: "What do you import?", optional: true, placeholder: "e.g. alarm clocks", half: true },
+        { name: "when", label: "When works for you?", options: ["This week", "Next week", "In 2–4 weeks"], half: true }
+      ]
+    });
+
+    var side = add(grid, el("aside", { class: "dm-book-side", "aria-label": "What you'll see in the demo" }));
+    add(side, el("h2", { class: "dm-side-title" }, "In your demo"));
+    var ul = add(side, el("ul", { class: "dm-checks" }));
+    ["Alerts set up for your own products",
+     "Your exposure by HTS code, in dollars",
+     "Your options, with cost and timing",
+     "A free sample report to keep",
+     "Works alongside your customs broker"].forEach(function (t) { add(ul, el("li", {}, t)); });
+
+    // Not ready for a demo: the two lighter options from before.
+    var more = add(wrap, el("div", { class: "dm-lighter" }));
+    add(more, el("h2", { class: "dm-lighter-title" }, "Not ready for a demo?"));
+    var opts = add(more, el("div", { class: "dm-lighter-grid" }));
+    function lighter(cfg) {
+      var d = add(opts, el("details", { class: "dm-lighter-item" }));
+      var sm = add(d, el("summary"));
+      add(sm, el("span", { class: "dm-lighter-name" }, cfg.title));
+      add(sm, el("span", { class: "dm-lighter-sub" }, cfg.sub));
+      makeForm(d, cfg);
+    }
+    lighter({ id: "dm-alerts", type: "alerts", title: "Sign up for alerts", button: "Sign up for alerts",
+      sub: "An email when a rule or tariff changes for your products.",
       thanks: "You're on the list. We'll email you when a change touches your products.",
       fields: [{ name: "email", label: "Work email", type: "email", autocomplete: "email", placeholder: "name@company.com" },
                { name: "company", label: "Company", optional: true, autocomplete: "organization" }] });
-    makeForm({ id: "dm-report", type: "sample-report", title: "Get a free sample report", button: "Get my free report",
-      sub: "On one of your products: the rules, duty and exposure, like the screens you just saw.",
+    lighter({ id: "dm-report", type: "sample-report", title: "Get a free sample report", button: "Get my free report",
+      sub: "On one product: its rules, duty and exposure.",
       thanks: "Thanks. We'll send your sample report within 2 business days.",
       fields: [{ name: "product", label: "Product name", placeholder: "e.g. Sunrise alarm clock" },
                { name: "hts", label: "HTS code, if you know it", optional: true, placeholder: "e.g. 9105.11.40" },
                { name: "email", label: "Work email", type: "email", autocomplete: "email", placeholder: "name@company.com" }] });
 
     var foot = add(wrap, el("p", { class: "dm-foot dm-foot-links" }));
-    var a = add(foot, el("a", { href: "#/demo/alert" }, "↺ Start the demo again"));
-    a.className = "arrow-link";
+    add(foot, el("a", { href: "#/demo/alert", class: "arrow-link" }, "↺ Start the demo again"));
     foot.appendChild(document.createTextNode("  ·  "));
     add(foot, el("a", { href: "#/demo/signups", class: "dm-quiet" }, "Sign-ups saved on this device"));
   }
@@ -314,10 +355,11 @@
     var all = readSignups();
     add(wrap, el("p", { class: "dm-eyebrow" }, "For the team"));
     add(wrap, el("h1", { class: "dm-title", id: "dm-heading", tabindex: "-1" }, "Sign-ups"));
+    var demos = all.filter(function (s) { return s.type === "demo"; }).length;
     var alerts = all.filter(function (s) { return s.type === "alerts"; }).length;
     var reports = all.filter(function (s) { return s.type === "sample-report"; }).length;
     var stats = add(wrap, el("div", { class: "dm-stats" }));
-    [["Alert sign-ups", alerts], ["Sample report requests", reports], ["Total", all.length]].forEach(function (s) {
+    [["Demo requests", demos], ["Alert sign-ups", alerts], ["Sample report requests", reports], ["Total", all.length]].forEach(function (s) {
       var d = add(stats, el("div", { class: "dm-stat" }));
       add(d, el("p", { class: "dm-stat-n" }, String(s[1])));
       add(d, el("p", { class: "dm-stat-l" }, s[0]));
@@ -327,17 +369,17 @@
       var scroll = add(wrap, el("div", { class: "dm-table-wrap" }));
       var table = add(scroll, el("table", { class: "dm-table dm-table-small" }));
       var hr = add(add(table, el("thead")), el("tr"));
-      ["When", "Type", "Email", "Company", "Product", "HTS code"].forEach(function (h) { add(hr, el("th", { scope: "col" }, h)); });
+      ["When", "Type", "Name", "Email", "Company", "Products", "Imports / product", "HTS code", "Demo timing"].forEach(function (h) { add(hr, el("th", { scope: "col" }, h)); });
       var tb = add(table, el("tbody"));
       all.slice().reverse().forEach(function (s) {
         var tr = add(tb, el("tr"));
-        [new Date(s.at).toLocaleString("en-US"), s.type === "alerts" ? "Alerts" : "Sample report", s.email, s.company, s.product, s.hts].forEach(function (v) { add(tr, el("td", {}, v || "")); });
+        [new Date(s.at).toLocaleString("en-US"), TYPE_LABEL[s.type] || s.type, s.name, s.email, s.company, s.products, s.imports || s.product, s.hts, s.when].forEach(function (v) { add(tr, el("td", {}, v || "")); });
       });
     }
     var acts = add(wrap, el("p", { class: "dm-actions" }));
     var dl = add(acts, el("button", { type: "button", class: "dm-btn", disabled: all.length ? null : true }, "Download as a spreadsheet (CSV)"));
     dl.addEventListener("click", function () {
-      var cols = ["at", "type", "email", "company", "product", "hts"];
+      var cols = ["at", "type", "name", "email", "company", "products", "imports", "product", "hts", "when"];
       var csv = [cols.join(",")].concat(all.map(function (s) {
         return cols.map(function (c) { return '"' + String(s[c] || "").replace(/"/g, '""') + '"'; }).join(",");
       })).join("\n");
